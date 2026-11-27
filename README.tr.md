@@ -17,8 +17,8 @@ PDF, EPUB, çizgiroman ve notların için yerel-öncelikli bir masaüstü okuyuc
 
 [![Windows için indir](https://img.shields.io/badge/Windows%20i%C3%A7in%20indir-4b6a78?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.0_x64-setup.exe)
 [![macOS için indir](https://img.shields.io/badge/macOS%20i%C3%A7in%20indir-8a5a2b?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.0_universal.dmg)
-[![Linux için indir .deb](https://img.shields.io/badge/Linux%20i%C3%A7in%20indir%20.deb-c28a2c?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.0_amd64.deb)
-[![Linux için indir AppImage](https://img.shields.io/badge/Linux%20i%C3%A7in%20indir%20AppImage-5b7a4a?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.0_amd64.AppImage)
+[![Linux .deb indir](https://img.shields.io/badge/Linux%20.deb%20indir-c28a2c?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.0_amd64.deb)
+[![Linux AppImage indir](https://img.shields.io/badge/Linux%20AppImage%20indir-5b7a4a?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.0_amd64.AppImage)
 
 <sub>v0.1.0 · imzasız erken önizleme · [tüm indirmeler ve sağlama toplamları](https://github.com/Elfonius/booksmith/releases/latest)</sub>
 
