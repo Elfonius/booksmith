@@ -1,0 +1,262 @@
+[
+  {
+    "id": "library-empty",
+    "from": "B0"
+  },
+  {
+    "id": "library",
+    "from": "B0"
+  },
+  {
+    "id": "reader",
+    "from": "B0"
+  },
+  {
+    "id": "library-importing",
+    "from": "B1"
+  },
+  {
+    "id": "library-card-missing",
+    "from": "B1"
+  },
+  {
+    "id": "library-shelf",
+    "from": "B1"
+  },
+  {
+    "id": "reader-file-changed",
+    "from": "B2"
+  },
+  {
+    "id": "relink-prompt",
+    "from": "B2"
+  },
+  {
+    "id": "reader-selection-bar",
+    "from": "B3"
+  },
+  {
+    "id": "reader-popover",
+    "from": "B3"
+  },
+  {
+    "id": "reader-panel-notes",
+    "from": "B3"
+  },
+  {
+    "id": "notes",
+    "from": "B4"
+  },
+  {
+    "id": "notes-empty",
+    "from": "B4"
+  },
+  {
+    "id": "notes-search",
+    "from": "B4"
+  },
+  {
+    "id": "reader-toc",
+    "from": "B5"
+  },
+  {
+    "id": "reader-no-text",
+    "from": "B5"
+  },
+  {
+    "id": "reader-shortcuts",
+    "from": "B5"
+  },
+  {
+    "id": "reader-spread",
+    "from": "B5"
+  },
+  {
+    "id": "library-continue",
+    "from": "B6"
+  },
+  {
+    "id": "library-loading",
+    "from": "B8"
+  },
+  {
+    "id": "error-banner",
+    "from": "B8"
+  },
+  {
+    "id": "personalize",
+    "from": "B8"
+  },
+  {
+    "id": "onboarding",
+    "from": "B8"
+  },
+  {
+    "id": "components",
+    "from": "B8"
+  },
+  {
+    "id": "reader-search-open",
+    "from": "U0"
+  },
+  {
+    "id": "reader-no-selection",
+    "from": "U0"
+  },
+  {
+    "id": "reader-highlight-hint",
+    "from": "U0"
+  },
+  {
+    "id": "reader-page-note",
+    "from": "U0"
+  },
+  {
+    "id": "reader-page-note-marker",
+    "from": "U0"
+  },
+  {
+    "id": "reader-selection",
+    "from": "U0"
+  },
+  {
+    "id": "reader-note-box",
+    "from": "U0"
+  },
+  {
+    "id": "reader-personalize-hover",
+    "from": "U0"
+  },
+  {
+    "id": "reader-personalize-selected",
+    "from": "U0"
+  },
+  {
+    "id": "reader-zoom-list-open",
+    "from": "U0"
+  },
+  {
+    "id": "reader-zoomed",
+    "from": "U0"
+  },
+  {
+    "id": "reader-theme-paper",
+    "from": "U0"
+  },
+  {
+    "id": "reader-theme-sepia",
+    "from": "U0"
+  },
+  {
+    "id": "reader-theme-dark",
+    "from": "U0"
+  },
+  {
+    "id": "reader-theme-eink",
+    "from": "U0"
+  },
+  {
+    "id": "reader-theme-lantern",
+    "from": "U0"
+  },
+  {
+    "id": "reader-theme-selection-dark",
+    "from": "U0"
+  },
+  {
+    "id": "reader-theme-selection-lantern",
+    "from": "U0"
+  },
+  {
+    "id": "library-menu-filters",
+    "from": "U0"
+  },
+  {
+    "id": "library-menu-sort",
+    "from": "U0"
+  },
+  {
+    "id": "library-menu-view",
+    "from": "U0"
+  },
+  {
+    "id": "library-menu-card",
+    "from": "U0"
+  },
+  {
+    "id": "library-empty-wide",
+    "from": "U0"
+  },
+  {
+    "id": "sidebar-all",
+    "from": "U0"
+  },
+  {
+    "id": "sidebar-all-8",
+    "from": "U0"
+  },
+  {
+    "id": "reader-quiet",
+    "from": "U0"
+  },
+  {
+    "id": "library-card-fresh",
+    "from": "U0"
+  },
+  {
+    "id": "bookmarks",
+    "from": "B9"
+  },
+  {
+    "id": "collections",
+    "from": "B9"
+  },
+  {
+    "id": "library-grid",
+    "from": "B9"
+  },
+  {
+    "id": "library-list",
+    "from": "B9"
+  },
+  {
+    "id": "notebook",
+    "from": "B9"
+  },
+  {
+    "id": "notebook-journal",
+    "from": "B9"
+  },
+  {
+    "id": "settings-about",
+    "from": "B9"
+  },
+  {
+    "id": "settings-appearance",
+    "from": "B9"
+  },
+  {
+    "id": "settings-cirak",
+    "from": "B9"
+  },
+  {
+    "id": "settings-data",
+    "from": "B9"
+  },
+  {
+    "id": "settings-language",
+    "from": "B9"
+  },
+  {
+    "id": "settings-reading",
+    "from": "B9"
+  },
+  {
+    "id": "stats",
+    "from": "B9"
+  },
+  {
+    "id": "workshop",
+    "from": "B9"
+  }
+]

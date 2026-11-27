@@ -1,0 +1,40 @@
+[package]
+name = "booksmith-ai"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+publish = false
+description = "BookSmith Apprentice provider layer: the single network gate, provider adapters and the credential store."
+
+[dependencies]
+booksmith-core = { path = "../booksmith-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+# The only network gate: the HTTP client lives in this crate alone.
+# rustls (ring provider); system proxy and redirect following are disabled.
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+tokio = { version = "1", features = ["rt", "macros", "time", "net", "io-util", "sync"] }
+uuid = { version = "1", default-features = false, features = ["v4"] }
+tokio-util = { version = "0.7", default-features = false }
+url = "2"
+bytes = "1"
+keyring-core = "1"
+zeroize = "1"
+
+[target.'cfg(windows)'.dependencies]
+windows-native-keyring-store = "1"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+apple-native-keyring-store = { version = "1", features = ["keychain"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus-secret-service-keyring-store = { version = "1", features = ["rt-tokio-crypto-rust"] }
+
+[features]
+# Exposes the local loopback fake server (`testsupport`) to other crates' tests.
+test-support = []

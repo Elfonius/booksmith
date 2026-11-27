@@ -1,0 +1,27 @@
+* text=auto eol=lf
+
+# Windows scripts want CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary files
+*.png binary
+*.db binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.pdf binary
+*.epub binary
+*.cbz binary
+*.cbr binary
+*.zip binary
+
+# Keep diffs quiet
+pnpm-lock.yaml -diff
+Cargo.lock -diff

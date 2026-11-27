@@ -1,0 +1,132 @@
+/*
+ * PDF page and text layer — the structural rules the PDF.js `TextLayer` API requires.
+ * pdf_viewer.css is not taken whole; only the variables the text layer uses
+ * and selection visibility are defined.
+ *
+ * Colors are theme tokens: selection `--bs-reader-selection`, highlight
+ * `--bs-hl-*` (five meanings), search hit `--bs-reader-search-*`. No fixed color;
+ * when the reading theme changes the layer follows on its own.
+ *
+ * Sizes are written inline by PDF.js (CSSOM); this file has no fixed
+ * px/font/duration (the token rule does not cover this structural layer).
+ */
+
+.bs-page {
+  position: relative;
+}
+
+.bs-page-canvas {
+  display: block;
+}
+
+.bs-text-layer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  line-height: 1;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  z-index: 1;
+
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+
+/*
+ * Page `/Rotate`: PDF.js `TextLayer` places text in UNROTATED page space and builds the container at the unrotated size (`rawDims`);
+ * it only writes the container's
+ * `data-main-rotation` attribute. Rotating the container the same as the canvas is left to
+ * the app (PDF.js `pdf_viewer.css`: the `[data-main-rotation]`
+ * rules). `transform-origin: 0 0` + translation fits the rotated container into the `.bs-page`
+ * (display size) box; selection/highlight/search are
+ * measured in this display space (`selection.ts`, `getClientRects`). No rule is needed for 0°.
+ */
+.bs-text-layer[data-main-rotation='90'] {
+  transform: rotate(90deg) translateY(-100%);
+}
+
+.bs-text-layer[data-main-rotation='180'] {
+  transform: rotate(180deg) translate(-100%, -100%);
+}
+
+.bs-text-layer[data-main-rotation='270'] {
+  transform: rotate(270deg) translateX(-100%);
+}
+
+.bs-text-layer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+  user-select: text;
+}
+
+.bs-text-layer > :not(.markedContent),
+.bs-text-layer .markedContent span:not(.markedContent) {
+  z-index: 1;
+
+  --font-height: 0;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+
+  --scale-x: 1;
+  --rotate: 0deg;
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+
+.bs-text-layer .markedContent {
+  display: contents;
+}
+
+.bs-text-layer span[role='img'] {
+  user-select: none;
+  cursor: default;
+}
+
+/*
+ * The selection is translucent (`--bs-reader-selection` alpha < 1) and glyphs stay transparent:
+ * the PDF ink below (black or colored) stays readable while selecting.
+ */
+.bs-text-layer ::selection {
+  background: var(--bs-reader-selection);
+  color: transparent;
+}
+
+.bs-highlight-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/*
+ * Meaningful highlight (fill + styled underline + note hint): `../highlight.css` (the single source for all three
+ * engines). Color alone does not carry meaning — the label and icon are always written.
+ */
+
+/*
+ * Search-hit layer. `pointer-events: none`: text selection and clicking
+ * are not affected. Colors derive from the reading theme tokens (app.css).
+ */
+.bs-search-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.bs-search-hit {
+  position: absolute;
+  pointer-events: none;
+  background: var(--bs-reader-search-hit);
+  opacity: var(--bs-reader-hit-opacity);
+}
+
+.bs-search-hit[data-bs-search-active='true'] {
+  background: var(--bs-reader-search-active);
+  opacity: var(--bs-reader-hit-active-opacity);
+}

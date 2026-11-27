@@ -1,0 +1,111 @@
+<!doctype html>
+<!--
+  Positive-control fixture for step 56 (page theme).
+  Implements the EXPECTED behaviour: the `[data-bs-page]` surface carries the `--bs-reader-bg` background
+  and the `--bs-reader-text` text in all five reading themes. The step sets `data-reading-theme` on the root,
+  captures the surface with CDP `Page.captureScreenshot` and decodes the pixels from the PNG. No external resources.
+-->
+<html lang="en" data-theme="smithy-night" data-reading-theme="paper">
+  <head>
+    <meta charset="utf-8" />
+    <title>U0.4b fixture 56 — page theme</title>
+    <style>
+      :root,
+      [data-reading-theme='paper'] {
+        --bs-reader-bg: #faf9f6;
+        --bs-reader-text: #1a1a1a;
+        --bs-reader-muted: #5a5752;
+        --bs-reader-rule: #e2ded5;
+      }
+      [data-reading-theme='sepia'] {
+        --bs-reader-bg: #f4ecd8;
+        --bs-reader-text: #3b2f2f;
+        --bs-reader-muted: #7a6a5d;
+        --bs-reader-rule: #ddd0b4;
+      }
+      [data-reading-theme='dark'] {
+        --bs-reader-bg: #161514;
+        --bs-reader-text: #d8d4cc;
+        --bs-reader-muted: #8f8b84;
+        --bs-reader-rule: #2e2c29;
+      }
+      [data-reading-theme='eink'] {
+        --bs-reader-bg: #f2f2f0;
+        --bs-reader-text: #111111;
+        --bs-reader-muted: #555555;
+        --bs-reader-rule: #c9c9c5;
+      }
+      [data-reading-theme='lantern'] {
+        --bs-reader-bg: #16100a;
+        --bs-reader-text: #e6b86f;
+        --bs-reader-muted: #9b7b4d;
+        --bs-reader-rule: #3a2a18;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #2b2b2b;
+      }
+      [data-bs-page] {
+        position: absolute;
+        left: 40px;
+        top: 40px;
+        width: 480px;
+        height: 620px;
+        padding: 48px;
+        overflow: hidden;
+        background: var(--bs-reader-bg);
+        color: var(--bs-reader-text);
+        font:
+          16px/1.6 Georgia,
+          'Times New Roman',
+          serif;
+      }
+      [data-bs-page] h1 {
+        margin: 0 0 18px;
+        font:
+          700 24px/1.3 Georgia,
+          'Times New Roman',
+          serif;
+        text-align: center;
+      }
+      [data-bs-page] p {
+        margin: 0 0 12px;
+        text-indent: 1.2em;
+      }
+    </style>
+  </head>
+  <body>
+    <div data-bs-page data-bs-page-width="480" data-bs-page-height="620">
+      <h1>The Quiet Forge</h1>
+      <p>
+        The forge is quiet in the early morning, and the anvil waits beside the cold hearth while
+        the lantern burns above the workbench with a slow orange glow.
+      </p>
+      <p>
+        Sparks remember every hammer blow, and paper pages turn without a sound as the reader
+        follows the long column of text down the page.
+      </p>
+      <p>
+        A good reading surface disappears: the margins are generous, the lines are calm, and nothing
+        moves unless the reader asks it to move.
+      </p>
+      <p>
+        The book keeps its place, the notes keep their anchors, and the evening settles over the
+        workshop like a warm and welcome blanket.
+      </p>
+      <p>
+        Every page carries the color of its theme, from bright paper to deep lantern light, so the
+        reader always knows where the story lives.
+      </p>
+      <p>
+        When the last line is read, the forge is still quiet, and the anvil still waits beside the
+        hearth for the next morning of work.
+      </p>
+    </div>
+  </body>
+</html>

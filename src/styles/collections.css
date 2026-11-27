@@ -1,0 +1,258 @@
+/*
+ * collections.css — Shelf dialogs and fields.
+ *
+ * Dialogs of the Shelves selector in the library: create shelf, add book to shelf, add-to-shelf list, inline
+ * rename. The rail/detail/invite rules of the old Collections screen were removed (unused).
+ * Only tokens (--bs-*) and calc(var(--bs-px) * n); no fixed color/px/duration.
+ */
+
+/* ---------------------------------------------------------------- skeleton */
+
+.bs-col-skel-row {
+  display: block;
+  height: calc(var(--bs-px) * 12);
+  width: 100%;
+  margin-bottom: calc(var(--bs-px) * 4);
+}
+
+.bs-col-skel-row.short {
+  width: 62%;
+}
+
+/* ---------------------------------------------------------------- rename, error */
+
+.bs-col-rename {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 2);
+}
+
+.bs-col-rename-input {
+  max-width: calc(var(--bs-px) * 170);
+  height: calc(var(--bs-px) * 18);
+  font: var(--bs-font-display-weight) var(--bs-font-size-pixel-1) / 1 var(--bs-font-display);
+}
+
+.bs-col-error {
+  color: var(--bs-color-danger);
+  font-size: var(--bs-font-size-ui-small);
+  line-height: var(--bs-line-height-ui);
+}
+
+/* ---------------------------------------------------------------- form and selection lists */
+
+.bs-col-form {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 5);
+  color: var(--bs-color-text);
+}
+
+.bs-col-label {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 2);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  color: var(--bs-color-text-secondary);
+}
+
+.bs-col-input {
+  width: 100%;
+  height: calc(var(--bs-px) * 18);
+  padding: 0 calc(var(--bs-px) * 5);
+  background: var(--bs-color-surface-inset);
+  color: var(--bs-color-text);
+  border: 0;
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui) / 1 var(--bs-font-ui);
+  box-shadow:
+    inset 0 var(--bs-border-width) 0 var(--bs-color-shade-1),
+    inset 0 calc(var(--bs-border-width) * -1) 0 var(--bs-color-border),
+    inset 0 0 0 var(--bs-border-width) var(--bs-color-border);
+  outline: none;
+  border-radius: var(--bs-radius-md);
+}
+
+.bs-col-input:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+
+.bs-col-input::placeholder {
+  color: var(--bs-color-text-secondary);
+  opacity: 1;
+}
+
+.bs-col-hint {
+  color: var(--bs-color-text-secondary);
+  font-size: var(--bs-font-size-ui-small);
+  line-height: var(--bs-line-height-ui);
+}
+
+.bs-col-add {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 4);
+  min-width: 0;
+}
+
+.bs-col-search {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 3);
+  padding: 0 calc(var(--bs-px) * 4);
+  background: var(--bs-color-surface-inset);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border);
+  border-radius: var(--bs-radius-md);
+}
+
+.bs-col-search .bs-svg {
+  flex: none;
+  width: calc(var(--bs-px) * 8);
+  height: calc(var(--bs-px) * 8);
+  color: var(--bs-color-text-secondary);
+}
+
+.bs-col-search .bs-col-input {
+  box-shadow: none;
+  background: none;
+  padding: 0;
+}
+
+.bs-col-addlist {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(var(--bs-px) * 118);
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--bs-color-surface-inset);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border);
+}
+
+.bs-col-addrow {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 5);
+  padding: calc(var(--bs-px) * 2) calc(var(--bs-px) * 4);
+  color: var(--bs-color-text);
+}
+
+.bs-col-addrow:hover {
+  background: var(--bs-color-state-hover);
+}
+
+.bs-col-addrow input {
+  width: calc(var(--bs-px) * 8);
+  height: calc(var(--bs-px) * 8);
+  accent-color: var(--bs-color-accent-text);
+}
+
+.bs-col-addcover {
+  flex: none;
+  width: calc(var(--bs-px) * 12);
+  height: calc(var(--bs-px) * 18);
+  background-size: 100% 100%;
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+}
+
+.bs-col-addtext {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 1);
+  min-width: 0;
+  color: var(--bs-color-text-secondary);
+  font-size: var(--bs-font-size-ui-small);
+}
+
+.bs-col-addtext b {
+  color: var(--bs-color-text);
+  font-size: var(--bs-font-size-ui);
+  font-weight: var(--bs-font-weight-semibold);
+}
+
+.bs-col-addnone {
+  padding: calc(var(--bs-px) * 6);
+  color: var(--bs-color-text-secondary);
+}
+
+.bs-col-picker {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 4);
+  min-width: 0;
+}
+
+.bs-col-picklist {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bs-border-width);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bs-col-pick {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 4);
+  width: 100%;
+  min-height: calc(var(--bs-px) * 16);
+  padding: 0 calc(var(--bs-px) * 4);
+  text-align: left;
+  color: var(--bs-color-text);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui) / 1 var(--bs-font-ui);
+  background: var(--bs-color-surface-inset);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border);
+  outline: none;
+  border-radius: var(--bs-radius-sm);
+}
+
+.bs-col-pick:hover:not(:disabled) {
+  background: var(--bs-color-state-hover);
+}
+
+.bs-col-pick:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+
+.bs-col-pick:disabled {
+  opacity: 0.7;
+}
+
+.bs-col-pick-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bs-col-pick-count {
+  flex: none;
+  color: var(--bs-color-text-secondary);
+  font-size: var(--bs-font-size-ui-small);
+}
+
+.bs-col-pick-in {
+  flex: none;
+  color: var(--bs-color-text-faint);
+  font-size: var(--bs-font-size-ui-small);
+}
+
+.bs-col-newinline {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 3);
+}
+
+.bs-col-newinline .bs-col-input {
+  flex: 1;
+}
+
+@media (forced-colors: active) {
+  .bs-col-pick,
+  .bs-col-input {
+    outline: var(--bs-border-width) solid CanvasText;
+    outline-offset: calc(var(--bs-border-width) * -1);
+  }
+}

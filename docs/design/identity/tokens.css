@@ -1,0 +1,683 @@
+/* BookSmith design tokens — identity pack v2.
+   Three layers:
+   1. :root — theme-independent base: art pixel, typography, spacing, size, z, motion + raw palette (--bs-pal-*).
+   2. [data-theme="…"] — four app variants; each defines the SAME semantic token set completely (no silent inheritance).
+   3. [data-reading-theme="…"] — five reading themes; chosen independently of the app theme.
+   Components use ONLY --bs-color-*, --bs-hl-*, --bs-reader-* and tokens derived from them; --bs-pal-* is not used in components.
+   Source and contrast proof: palette.md, contrast-report.txt (node docs/design/tools/check-contrast.mjs).
+   Smithy colors derive from the real palette of the F exploration (explorations/f-shelves-sidebar/src/lib.mjs + pal.mjs);
+   colors marked "extra" do not exist in the scene and were added for legibility (rationale in palette.md). */
+
+/* ===== 1. Theme-independent base ===== */
+:root {
+  /* Art pixel: target 2 CSS px; at runtime rewritten to round(2·dpr)/dpr px.
+     Spacing, size and pixel-font measures derive from it: each is a whole number of device pixels at every scale. */
+  --bs-px: 2px;
+
+  /* Typography. "BookSmith Pixel" is an alias for the chosen OFL pixel font.
+     --bs-font-display lives in the theme blocks (Smithy: pixel; Minimal: Inter). */
+  --bs-font-ui: "Inter", "Segoe UI", system-ui, sans-serif;
+  --bs-font-reading: "Source Serif 4", "Literata", Georgia, serif;
+  --bs-font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace; /* code blocks only; paths/shortcuts use Inter + tabular-nums; JetBrains Mono is not bundled */
+  --bs-font-size-ui: 14px;               /* vector type: px is free */
+  --bs-font-size-ui-small: 12px;
+  --bs-font-size-ui-large: 16px;
+  --bs-font-size-title: 22px;
+  --bs-font-size-headline: 32px;
+  --bs-font-size-reading: 18px;
+  --bs-line-height-ui: 1.5;
+  --bs-line-height-tight: 1.25;
+  --bs-line-height-reading: 1.6;
+  --bs-line-height-reading-tight: 1.4;   /* reading surface line height: Tight */
+  --bs-line-height-reading-loose: 1.8;   /* Comfortable */
+  --bs-font-weight-regular: 400;
+  --bs-font-weight-medium: 500;
+  --bs-font-weight-semibold: 600;
+  --bs-tracking-tight: -0.011em;         /* headings */
+  --bs-tracking-label: 0.04em;           /* small labels (CSS text-transform is not used: the dotted/dotless I trap) */
+  /* Pixel font: em = the font's grid (font pixel) */
+  --bs-pixel-font-grid: 8;
+  --bs-font-size-pixel-1: calc(var(--bs-px) * var(--bs-pixel-font-grid));       /* 1 font pixel = 1 art pixel */
+  --bs-font-size-pixel-2: calc(var(--bs-px) * var(--bs-pixel-font-grid) * 2);   /* headings */
+
+  /* Spacing — multiples of the art pixel (4/8/12/16/24/32/48/64 px at 100%) */
+  --bs-space-1: calc(var(--bs-px) * 2);  --bs-space-2: calc(var(--bs-px) * 4);
+  --bs-space-3: calc(var(--bs-px) * 6);  --bs-space-4: calc(var(--bs-px) * 8);
+  --bs-space-6: calc(var(--bs-px) * 12); --bs-space-8: calc(var(--bs-px) * 16);
+  --bs-space-12: calc(var(--bs-px) * 24); --bs-space-16: calc(var(--bs-px) * 32);
+
+  /* Sizes */
+  --bs-size-icon: calc(var(--bs-px) * 12);         /* 12×12 icon grid; 24 px at 100% */
+  --bs-size-icon-large: calc(var(--bs-px) * 16);   /* 16×16 grid: large icon and empty state; 32 px at 100% */
+  --bs-size-control: calc(var(--bs-px) * 16);      /* button/input height */
+  --bs-size-toolbar: calc(var(--bs-px) * 24);
+  --bs-size-sidebar: calc(var(--bs-px) * 128);
+  --bs-size-reading-measure: 66ch;                 /* reading line length (medium) */
+  --bs-size-reading-measure-narrow: 55ch;          /* narrow column */
+  --bs-size-reading-measure-wide: 80ch;            /* wide column */
+  --bs-size-reading-pad-narrow: calc(var(--bs-px) * 4);   /* text surface horizontal margin */
+  --bs-size-reading-pad: calc(var(--bs-px) * 8);
+  --bs-size-reading-pad-wide: calc(var(--bs-px) * 14);
+
+  /* Layer order */
+  --bs-z-toolbar: 10; --bs-z-panel: 20; --bs-z-popover: 30; --bs-z-dialog: 40; --bs-z-toast: 50;
+
+  /* Motion */
+  --bs-motion-fast: 120ms;
+  --bs-motion-base: 160ms;
+  --bs-motion-slow: 200ms;
+  --bs-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --bs-ease-pixel: steps(3, end);
+
+  /* ---- Raw palette (referenced only by theme blocks) ---------------------------------------------------------- */
+  /* Smithy · soot and dark wood (F night; lib.mjs/pal.mjs keys alongside) */
+  --bs-pal-outline-night: #1E0903;   /* 0 */
+  --bs-pal-soot-1: #0B0401;          /* z */
+  --bs-pal-soot-2: #0E0603;          /* 9 */
+  --bs-pal-soot-3: #140905;          /* Q */
+  --bs-pal-soot-4: #1B0D09;          /* Z, f, À */
+  --bs-pal-oak-1: #2F180F;           /* Y, a */
+  --bs-pal-oak-2: #4A2216;           /* U */
+  --bs-pal-oak-3: #5A2C18;           /* Ì (hover plate) */
+  --bs-pal-oak-4: #6B2A0D;           /* y (inner line) */
+  --bs-pal-oak-5: #73391B;           /* V, c */
+  /* Smithy · wall boards (night) 4–8 */
+  --bs-pal-wall-night-1: #180B07;
+  --bs-pal-wall-night-2: #20100A;
+  --bs-pal-wall-night-3: #2A150D;
+  --bs-pal-wall-night-4: #341B10;
+  --bs-pal-wall-night-5: #402415;
+  /* Smithy · mid wood (walnut) b, h, d, e */
+  --bs-pal-walnut-1: #4D2111;
+  --bs-pal-walnut-2: #5F2C15;
+  --bs-pal-walnut-3: #A84E13;
+  --bs-pal-walnut-4: #D27B22;
+  /* Smithy · ember (M N O P) and night accent text (night.css --bs-accent) */
+  --bs-pal-ember-1: #A8330C;
+  --bs-pal-ember-2: #DE640B;
+  --bs-pal-ember-3: #F59A2C;
+  --bs-pal-ember-4: #FFE38A;
+  --bs-pal-ember-text: #F5A742;
+  --bs-pal-ember-hover: #FFB04D;     /* extra: one step lighter than ember-3 (hover) */
+  /* Smithy · lantern yellow and brass (u v w x) */
+  --bs-pal-lantern-1: #7A4414;
+  --bs-pal-lantern-2: #C0791F;
+  --bs-pal-lantern-3: #F2B52F;
+  --bs-pal-lantern-4: #FBDE80;
+  /* Smithy · parchment (p q r s) and night text (night.css --bs-text-2) */
+  --bs-pal-parch-1: #B98F62;
+  --bs-pal-parch-2: #D6B27C;
+  --bs-pal-parch-3: #EBD2A0;
+  --bs-pal-parch-4: #F7E8C4;
+  --bs-pal-tan: #D9B27A;
+  --bs-pal-tan-dim: #B88F5E;         /* extra: faint text (night), for 4.5:1 on the raised surface */
+  --bs-pal-tan-line: #A8764A;        /* extra: night strong border and scroll handle (3:1) */
+  /* Smithy · night light and shadow steps (dither): !@# and 9QW */
+  --bs-pal-glow-night-1: #4A2412;
+  --bs-pal-glow-night-2: #633116;
+  --bs-pal-glow-night-3: #8A4519;
+  /* Smithy · honey wood (day) */
+  --bs-pal-honey-wall-1: #CF9C63;    /* 4 */
+  --bs-pal-honey-wall-2: #D6A56C;    /* 5 */
+  --bs-pal-honey-wall-3: #DCAE75;    /* 6 */
+  --bs-pal-honey-wall-4: #E3B87F;    /* 7 */
+  --bs-pal-honey-wall-5: #EBC48D;    /* 8 */
+  --bs-pal-honey-1: #C28B52;         /* Y (day frame wood) */
+  --bs-pal-honey-2: #D6A868;         /* U */
+  --bs-pal-honey-3: #E5BF84;         /* Ì */
+  --bs-pal-honey-4: #ECD3A0;         /* Z (day panel) */
+  --bs-pal-honey-5: #F5DFAE;         /* y */
+  --bs-pal-honey-6: #FBE7B0;         /* Æ */
+  --bs-pal-honey-sun: #F9BC4B;       /* V (day selected plate) */
+  --bs-pal-honey-umber-1: #8A4A22;   /* Á */
+  --bs-pal-honey-umber-0: #6A3214;   /* extra: day strong border (3:1 on the outer ground too) */
+  --bs-pal-honey-umber-2: #7A3D18;   /* z */
+  --bs-pal-honey-umber-3: #4A230D;   /* day text-2 */
+  --bs-pal-honey-umber-4: #6E1F04;   /* day --bs-accent (text ember) */
+  --bs-pal-honey-umber-5: #6B3A1C;   /* extra: day faint text */
+  --bs-pal-honey-ink: #2A1208;       /* day --bs-text */
+  --bs-pal-outline-day: #290C04;     /* 0 (day) */
+  --bs-pal-shade-day-1: #8E5426;     /* 9 */
+  --bs-pal-shade-day-2: #A8682F;     /* Q */
+  --bs-pal-shade-day-3: #C07F42;     /* W */
+  --bs-pal-glow-day-1: #E8C78E;
+  --bs-pal-glow-day-2: #F0D6A0;
+  --bs-pal-glow-day-3: #F8E6B8;
+  /* Smithy · night blue (window, E F G), steel (1 2 3), carpet red (A B C), green (R S T), plum (I J K) */
+  --bs-pal-nightblue-1: #132651;
+  --bs-pal-nightblue-2: #214875;
+  --bs-pal-nightblue-3: #4F8FB0;
+  --bs-pal-steel-1: #262A38;
+  --bs-pal-steel-2: #3F4D54;
+  --bs-pal-steel-3: #7F929A;
+  --bs-pal-rug-1: #4E1C28;
+  --bs-pal-rug-2: #8C2A1E;
+  --bs-pal-rug-3: #B84A2A;
+  --bs-pal-moss-1: #23402D;
+  --bs-pal-moss-2: #3D6B3A;
+  --bs-pal-moss-3: #7DA24A;
+  --bs-pal-plum-1: #3A2447;
+  --bs-pal-plum-2: #5E3A66;
+  --bs-pal-plum-3: #8D5C8A;
+  /* Smithy · extra status colors (not in the scene; light/dark counterparts derived from the palette ramps) */
+  --bs-pal-status-night-danger: #FF9A86;
+  --bs-pal-status-night-success: #9BC46A;
+  --bs-pal-status-night-info: #7FB3D1;
+  --bs-pal-status-night-warning-soft: #4A2E0C;
+  --bs-pal-status-day-warning: #7A4A00;
+  --bs-pal-status-day-success: #2F5F2A;
+  --bs-pal-status-day-soft-danger: #F0C9B4;
+  --bs-pal-status-day-soft-warning: #F9E0A0;
+  --bs-pal-status-day-soft-success: #D5E3B5;
+  --bs-pal-status-day-soft-info: #CFE0E8;
+
+  /* Minimal · warm paper (light) */
+  --bs-pal-paper-1: #F4F2ED;
+  --bs-pal-paper-2: #FBFAF7;
+  --bs-pal-paper-3: #EDEAE3;
+  --bs-pal-paper-4: #FFFFFF;
+  --bs-pal-paper-hover: #EAE6DD;
+  --bs-pal-paper-active: #E0DBD0;
+  --bs-pal-paper-line: #E2DED5;
+  --bs-pal-paper-line-strong: #7E786D;
+  --bs-pal-paper-track: #DDD8CD;
+  --bs-pal-ink-1: #1F1D1A;
+  --bs-pal-ink-2: #4F4B45;
+  --bs-pal-ink-3: #6A655C;
+  /* Minimal · soft charcoal (dark) */
+  --bs-pal-charcoal-1: #171614;
+  --bs-pal-charcoal-2: #1F1E1B;
+  --bs-pal-charcoal-3: #121110;
+  --bs-pal-charcoal-4: #292724;
+  --bs-pal-charcoal-hover: #2A2825;
+  --bs-pal-charcoal-active: #333029;
+  --bs-pal-charcoal-line: #2E2C28;
+  --bs-pal-charcoal-track: #3D3B37;
+  --bs-pal-charcoal-line-strong: #7F796F;
+  --bs-pal-charcoal-thumb: #77716A;
+  --bs-pal-bone-1: #ECE8E1;
+  --bs-pal-bone-2: #B9B3A8;
+  --bs-pal-bone-3: #9C968B;
+  /* Minimal · single accent: clay (a calm relative of the Smithy ember) */
+  --bs-pal-clay-light: #A94B23;
+  --bs-pal-clay-light-hover: #92401C;
+  --bs-pal-clay-light-active: #7B3517;
+  --bs-pal-clay-light-soft: #F3E4DA;
+  --bs-pal-clay-dark: #DA8359;
+  --bs-pal-clay-dark-hover: #E89B74;
+  --bs-pal-clay-dark-active: #C9714A;
+  --bs-pal-clay-dark-soft: #3A2A22;
+  /* Minimal · state colors */
+  --bs-pal-sade-light-danger: #B3261E;
+  --bs-pal-sade-light-warning: #8A5A00;
+  --bs-pal-sade-light-success: #2B6F2F;
+  --bs-pal-sade-light-info: #1F5FA8;
+  --bs-pal-sade-light-danger-soft: #FBE3E0;
+  --bs-pal-sade-light-warning-soft: #FBEBC8;
+  --bs-pal-sade-light-success-soft: #DDEEDD;
+  --bs-pal-sade-light-info-soft: #DCE8F5;
+  --bs-pal-sade-dark-danger: #F2A29B;
+  --bs-pal-sade-dark-warning: #E6B450;
+  --bs-pal-sade-dark-success: #8CCB8F;
+  --bs-pal-sade-dark-info: #8DB8E8;
+  --bs-pal-sade-dark-danger-soft: #3A1F1D;
+  --bs-pal-sade-dark-warning-soft: #35291A;
+  --bs-pal-sade-dark-success-soft: #1F3322;
+  --bs-pal-sade-dark-info-soft: #1C2B3D;
+  /* Minimal · still-neutral decor (a plain line wherever it is already used) and shadow steps */
+  --bs-pal-sade-warm-gray-1: #E3DFD6;
+  --bs-pal-sade-warm-gray-2: #CFC8BA;
+  --bs-pal-sade-warm-gray-3: #B5AD9D;
+  --bs-pal-sade-warm-gray-4: #8E887D;
+  --bs-pal-sade-shade-light-1: #EFECE5;
+  --bs-pal-sade-shade-light-2: #E5E1D8;
+  --bs-pal-sade-shade-light-3: #D9D4C9;
+  --bs-pal-sade-shade-dark-1: #1B1A18;
+  --bs-pal-sade-shade-dark-2: #141311;
+  --bs-pal-sade-shade-dark-3: #0F0E0D;
+  --bs-pal-sade-glow-dark-1: #24231F;
+  --bs-pal-sade-glow-dark-2: #292724;
+  --bs-pal-sade-glow-dark-3: #2F2D2A;
+
+  /* Semantic highlight: the solid color (badge/dot/chip) is theme independent; text on top uses --bs-hl-ink.
+     Reading surface fills (translucent) belong to the reading theme. Color alone never carries meaning: the chip/note
+     card always carries a label ("Important", "Idea", "Definition", "Question", "Quote") and an icon. */
+  --bs-hl-yellow-solid: #F5C518;     /* Important */
+  --bs-hl-green-solid:  #5BBF7A;     /* Idea */
+  --bs-hl-blue-solid:   #5B9BD5;     /* Definition */
+  --bs-hl-pink-solid:   #E87AA4;     /* Question */
+  --bs-hl-purple-solid: #A685E2;     /* Quote */
+  --bs-hl-ink: #1E1A16;              /* text on top of the solid highlight color */
+}
+
+/* ===== 2. App themes — the same semantic token set ===== */
+
+/* Smithy Day — default: sunny workshop, honey wood */
+:root, :root[data-theme="smithy-day"] {
+  --bs-color-bg: var(--bs-pal-honey-1);                 /* frame wood: outer ground */
+  --bs-color-surface: var(--bs-pal-honey-4);            /* panel */
+  --bs-color-surface-inset: var(--bs-pal-honey-5);      /* input field, groove */
+  --bs-color-surface-raised: var(--bs-pal-honey-6);     /* popover, card */
+  --bs-color-surface-inverse: var(--bs-pal-honey-ink);  /* hint */
+
+  --bs-color-text: var(--bs-pal-honey-ink);
+  --bs-color-text-secondary: var(--bs-pal-honey-umber-3);
+  --bs-color-text-faint: var(--bs-pal-honey-umber-5);
+  --bs-color-text-inverse: var(--bs-pal-honey-6);
+
+  --bs-color-accent: var(--bs-pal-ember-3);             /* ember: fill */
+  --bs-color-accent-hover: var(--bs-pal-ember-hover);
+  --bs-color-accent-active: var(--bs-pal-ember-2);
+  --bs-color-on-accent: var(--bs-pal-outline-day);
+  --bs-color-accent-text: var(--bs-pal-honey-umber-4);  /* ember: text/icon on a light ground */
+  --bs-color-accent-soft: var(--bs-pal-honey-sun);
+
+  --bs-color-state-hover: var(--bs-pal-honey-3);
+  --bs-color-state-selected: var(--bs-pal-honey-sun);
+  --bs-color-state-active: var(--bs-pal-honey-2);
+  --bs-color-on-selected: var(--bs-pal-outline-day);
+  --bs-color-marker: var(--bs-pal-honey-umber-2);       /* selected marker, left bar */
+  /* Personalize radio rows: selected/hover ground + text on top.
+     Rule: the row ground's average color differs from an ordinary row by >= 12/255
+     (matrix `selected-distinct`). Default: the shared state tokens. */
+  --bs-color-row-hover: var(--bs-color-state-hover);
+  --bs-color-row-selected: var(--bs-color-state-selected);
+  --bs-color-on-row-selected: var(--bs-color-on-selected);
+
+  --bs-color-border: var(--bs-pal-honey-2);
+  --bs-color-border-strong: var(--bs-pal-honey-umber-0);
+  --bs-color-focus: var(--bs-pal-outline-day);
+  --bs-color-focus-inner: var(--bs-pal-lantern-4);
+
+  --bs-color-danger: var(--bs-pal-rug-2);
+  --bs-color-warning: var(--bs-pal-status-day-warning);
+  --bs-color-success: var(--bs-pal-status-day-success);
+  --bs-color-info: var(--bs-pal-nightblue-2);
+  --bs-color-danger-soft: var(--bs-pal-status-day-soft-danger);
+  --bs-color-warning-soft: var(--bs-pal-status-day-soft-warning);
+  --bs-color-success-soft: var(--bs-pal-status-day-soft-success);
+  --bs-color-info-soft: var(--bs-pal-status-day-soft-info);
+
+  --bs-color-badge-bg: var(--bs-pal-honey-umber-2);
+  --bs-color-badge-text: var(--bs-pal-honey-6);
+  --bs-color-seal: var(--bs-pal-lantern-3);             /* "Forged" brass seal */
+  --bs-color-on-seal: var(--bs-pal-outline-day);
+
+  --bs-color-progress-track: var(--bs-pal-soot-4);
+  --bs-color-progress-start: var(--bs-pal-lantern-2);   /* cold tip */
+  --bs-color-progress-mid: var(--bs-pal-lantern-3);
+  --bs-color-progress-end: var(--bs-pal-lantern-4);     /* heated tip */
+  --bs-color-progress-done: var(--bs-pal-lantern-4);
+
+  --bs-color-shadow: var(--bs-pal-outline-day);         /* hard shadow */
+  --bs-color-shade-1: var(--bs-pal-shade-day-1);        /* under-shelf dither: darkest */
+  --bs-color-shade-2: var(--bs-pal-shade-day-2);
+  --bs-color-shade-3: var(--bs-pal-shade-day-3);
+  --bs-color-glow-1: var(--bs-pal-glow-day-1);          /* window light dither: faintest */
+  --bs-color-glow-2: var(--bs-pal-glow-day-2);
+  --bs-color-glow-3: var(--bs-pal-glow-day-3);
+
+  --bs-color-scrollbar-track: var(--bs-pal-honey-4);
+  --bs-color-scrollbar-thumb: var(--bs-pal-honey-umber-2);
+  --bs-color-scrollbar-thumb-hover: var(--bs-pal-honey-umber-3);
+
+  /* Decor (colors of shelves, frames and ornaments; carries no information) */
+  --bs-color-wood: var(--bs-pal-honey-wall-4);
+  --bs-color-wood-dark: var(--bs-pal-honey-umber-1);
+  --bs-color-wood-light: var(--bs-pal-honey-wall-5);
+  --bs-color-brass: var(--bs-pal-lantern-2);
+  --bs-color-iron: var(--bs-pal-steel-2);
+  --bs-color-ember: var(--bs-pal-ember-2);
+  --bs-color-lantern: var(--bs-pal-lantern-3);
+  --bs-color-sky: var(--bs-pal-nightblue-3);
+  --bs-color-rug: var(--bs-pal-rug-3);
+
+  /* Shape */
+  --bs-font-display: "BookSmith Pixel", "Inter", system-ui, sans-serif;
+  --bs-font-display-weight: 400;      /* no weight is applied to the pixel font (font-synthesis: none) */
+  --bs-font-display-tracking: 0;
+  --bs-radius-sm: 0; --bs-radius-md: 0; --bs-radius-lg: 0;
+  --bs-border-width: var(--bs-px);
+  --bs-shadow-1: calc(var(--bs-px) * 1) calc(var(--bs-px) * 1) 0 var(--bs-color-shadow);
+  --bs-shadow-2: calc(var(--bs-px) * 2) calc(var(--bs-px) * 2) 0 var(--bs-color-shadow);
+  --bs-shadow-cover: 0 calc(var(--bs-px) * 2) 0 var(--bs-color-shade-2);
+  --bs-focus-ring: 0 0 0 var(--bs-px) var(--bs-color-focus-inner), 0 0 0 calc(var(--bs-px) * 3) var(--bs-color-focus);
+}
+
+/* Smithy Night — hearth and lantern light; warm soot tones, not blue */
+:root[data-theme="smithy-night"] {
+  --bs-color-bg: var(--bs-pal-oak-1);
+  --bs-color-surface: var(--bs-pal-soot-4);
+  --bs-color-surface-inset: var(--bs-pal-soot-3);
+  --bs-color-surface-raised: var(--bs-pal-oak-2);
+  --bs-color-surface-inverse: var(--bs-pal-parch-4);
+
+  --bs-color-text: var(--bs-pal-parch-4);
+  --bs-color-text-secondary: var(--bs-pal-tan);
+  --bs-color-text-faint: var(--bs-pal-tan-dim);
+  --bs-color-text-inverse: var(--bs-pal-outline-night);
+
+  --bs-color-accent: var(--bs-pal-ember-3);
+  --bs-color-accent-hover: var(--bs-pal-ember-hover);
+  --bs-color-accent-active: var(--bs-pal-ember-2);
+  --bs-color-on-accent: var(--bs-pal-outline-night);
+  --bs-color-accent-text: var(--bs-pal-ember-text);
+  --bs-color-accent-soft: var(--bs-pal-oak-5);
+
+  --bs-color-state-hover: var(--bs-pal-oak-3);
+  --bs-color-state-selected: var(--bs-pal-ember-3);
+  --bs-color-state-active: var(--bs-pal-wall-night-4);
+  --bs-color-on-selected: var(--bs-pal-outline-night);
+  --bs-color-marker: var(--bs-pal-lantern-4);
+  /* Personalize radio rows: see Smithy Day. */
+  --bs-color-row-hover: var(--bs-color-state-hover);
+  --bs-color-row-selected: var(--bs-color-state-selected);
+  --bs-color-on-row-selected: var(--bs-color-on-selected);
+
+  --bs-color-border: var(--bs-pal-oak-4);
+  --bs-color-border-strong: var(--bs-pal-tan-line);
+  --bs-color-focus: var(--bs-pal-lantern-4);
+  --bs-color-focus-inner: var(--bs-pal-outline-night);
+
+  --bs-color-danger: var(--bs-pal-status-night-danger);
+  --bs-color-warning: var(--bs-pal-lantern-3);
+  --bs-color-success: var(--bs-pal-status-night-success);
+  --bs-color-info: var(--bs-pal-status-night-info);
+  --bs-color-danger-soft: var(--bs-pal-rug-1);
+  --bs-color-warning-soft: var(--bs-pal-status-night-warning-soft);
+  --bs-color-success-soft: var(--bs-pal-moss-1);
+  --bs-color-info-soft: var(--bs-pal-nightblue-1);
+
+  --bs-color-badge-bg: var(--bs-pal-walnut-1);
+  --bs-color-badge-text: var(--bs-pal-parch-4);
+  --bs-color-seal: var(--bs-pal-lantern-4);
+  --bs-color-on-seal: var(--bs-pal-outline-night);
+
+  --bs-color-progress-track: var(--bs-pal-soot-1);
+  --bs-color-progress-start: var(--bs-pal-lantern-2);
+  --bs-color-progress-mid: var(--bs-pal-lantern-3);
+  --bs-color-progress-end: var(--bs-pal-lantern-4);
+  --bs-color-progress-done: var(--bs-pal-lantern-4);
+
+  --bs-color-shadow: var(--bs-pal-soot-1);
+  --bs-color-shade-1: var(--bs-pal-soot-2);
+  --bs-color-shade-2: var(--bs-pal-soot-3);
+  --bs-color-shade-3: var(--bs-pal-soot-4);
+  --bs-color-glow-1: var(--bs-pal-glow-night-1);
+  --bs-color-glow-2: var(--bs-pal-glow-night-2);
+  --bs-color-glow-3: var(--bs-pal-glow-night-3);
+
+  --bs-color-scrollbar-track: var(--bs-pal-soot-4);
+  --bs-color-scrollbar-thumb: var(--bs-pal-tan-line);
+  --bs-color-scrollbar-thumb-hover: var(--bs-pal-tan);
+
+  --bs-color-wood: var(--bs-pal-oak-5);
+  --bs-color-wood-dark: var(--bs-pal-walnut-1);
+  --bs-color-wood-light: var(--bs-pal-walnut-3);
+  --bs-color-brass: var(--bs-pal-lantern-4);
+  --bs-color-iron: var(--bs-pal-steel-2);
+  --bs-color-ember: var(--bs-pal-ember-3);
+  --bs-color-lantern: var(--bs-pal-lantern-3);
+  --bs-color-sky: var(--bs-pal-nightblue-2);
+  --bs-color-rug: var(--bs-pal-rug-2);
+
+  --bs-font-display: "BookSmith Pixel", "Inter", system-ui, sans-serif;
+  --bs-font-display-weight: 400;
+  --bs-font-display-tracking: 0;
+  --bs-radius-sm: 0; --bs-radius-md: 0; --bs-radius-lg: 0;
+  --bs-border-width: var(--bs-px);
+  --bs-shadow-1: calc(var(--bs-px) * 1) calc(var(--bs-px) * 1) 0 var(--bs-color-shadow);
+  --bs-shadow-2: calc(var(--bs-px) * 2) calc(var(--bs-px) * 2) 0 var(--bs-color-shadow);
+  --bs-shadow-cover: 0 calc(var(--bs-px) * 2) 0 var(--bs-color-shade-2);
+  --bs-focus-ring: 0 0 0 var(--bs-px) var(--bs-color-focus-inner), 0 0 0 calc(var(--bs-px) * 3) var(--bs-color-focus);
+}
+
+/* Minimal Light — warm neutral paper, one subtle accent (clay); flat surface, 1 px line, small corners */
+:root[data-theme="minimal-light"] {
+  --bs-color-bg: var(--bs-pal-paper-1);
+  --bs-color-surface: var(--bs-pal-paper-2);
+  --bs-color-surface-inset: var(--bs-pal-paper-3);
+  --bs-color-surface-raised: var(--bs-pal-paper-4);
+  --bs-color-surface-inverse: var(--bs-pal-ink-1);
+
+  --bs-color-text: var(--bs-pal-ink-1);
+  --bs-color-text-secondary: var(--bs-pal-ink-2);
+  --bs-color-text-faint: var(--bs-pal-ink-3);
+  --bs-color-text-inverse: var(--bs-pal-paper-2);
+
+  --bs-color-accent: var(--bs-pal-clay-light);
+  --bs-color-accent-hover: var(--bs-pal-clay-light-hover);
+  --bs-color-accent-active: var(--bs-pal-clay-light-active);
+  --bs-color-on-accent: var(--bs-pal-paper-4);
+  --bs-color-accent-text: var(--bs-pal-clay-light);
+  --bs-color-accent-soft: var(--bs-pal-clay-light-soft);
+
+  --bs-color-state-hover: var(--bs-pal-paper-hover);
+  --bs-color-state-selected: var(--bs-pal-clay-light-soft);
+  --bs-color-state-active: var(--bs-pal-paper-active);
+  --bs-color-on-selected: var(--bs-pal-ink-1);
+  --bs-color-marker: var(--bs-pal-clay-light);
+  /* Personalize radio rows: see Smithy Day. */
+  --bs-color-row-hover: var(--bs-color-state-hover);
+  --bs-color-row-selected: var(--bs-color-state-selected);
+  --bs-color-on-row-selected: var(--bs-color-on-selected);
+
+  --bs-color-border: var(--bs-pal-paper-line);
+  --bs-color-border-strong: var(--bs-pal-paper-line-strong);
+  --bs-color-focus: var(--bs-pal-clay-light);
+  --bs-color-focus-inner: var(--bs-pal-paper-1);
+
+  --bs-color-danger: var(--bs-pal-sade-light-danger);
+  --bs-color-warning: var(--bs-pal-sade-light-warning);
+  --bs-color-success: var(--bs-pal-sade-light-success);
+  --bs-color-info: var(--bs-pal-sade-light-info);
+  --bs-color-danger-soft: var(--bs-pal-sade-light-danger-soft);
+  --bs-color-warning-soft: var(--bs-pal-sade-light-warning-soft);
+  --bs-color-success-soft: var(--bs-pal-sade-light-success-soft);
+  --bs-color-info-soft: var(--bs-pal-sade-light-info-soft);
+
+  --bs-color-badge-bg: var(--bs-pal-paper-active);
+  --bs-color-badge-text: var(--bs-pal-ink-2);
+  --bs-color-seal: var(--bs-pal-clay-light);
+  --bs-color-on-seal: var(--bs-pal-paper-4);
+
+  --bs-color-progress-track: var(--bs-pal-paper-track);
+  --bs-color-progress-start: var(--bs-pal-clay-light);  /* single color in Minimal: no heating */
+  --bs-color-progress-mid: var(--bs-pal-clay-light);
+  --bs-color-progress-end: var(--bs-pal-clay-light);
+  --bs-color-progress-done: var(--bs-pal-clay-light);
+
+  --bs-color-shadow: var(--bs-pal-sade-shade-light-3);
+  --bs-color-shade-1: var(--bs-pal-sade-shade-light-1);
+  --bs-color-shade-2: var(--bs-pal-sade-shade-light-2);
+  --bs-color-shade-3: var(--bs-pal-sade-shade-light-3);
+  --bs-color-glow-1: var(--bs-pal-paper-2);
+  --bs-color-glow-2: var(--bs-pal-paper-2);
+  --bs-color-glow-3: var(--bs-pal-paper-4);
+
+  --bs-color-scrollbar-track: var(--bs-pal-paper-3);
+  --bs-color-scrollbar-thumb: var(--bs-pal-paper-line-strong);
+  --bs-color-scrollbar-thumb-hover: var(--bs-pal-ink-3);
+
+  --bs-color-wood: var(--bs-pal-sade-warm-gray-2);
+  --bs-color-wood-dark: var(--bs-pal-sade-warm-gray-3);
+  --bs-color-wood-light: var(--bs-pal-sade-warm-gray-1);
+  --bs-color-brass: var(--bs-pal-clay-light);
+  --bs-color-iron: var(--bs-pal-sade-warm-gray-4);
+  --bs-color-ember: var(--bs-pal-clay-light);
+  --bs-color-lantern: var(--bs-pal-sade-light-warning);
+  --bs-color-sky: var(--bs-pal-sade-light-info);
+  --bs-color-rug: var(--bs-pal-sade-light-danger);
+
+  --bs-font-display: "Inter", "Segoe UI", system-ui, sans-serif;  /* no pixel font in Minimal */
+  --bs-font-display-weight: 600;
+  --bs-font-display-tracking: var(--bs-tracking-tight);
+  --bs-radius-sm: 4px; --bs-radius-md: 6px; --bs-radius-lg: 10px;
+  --bs-border-width: 1px;
+  --bs-shadow-1: 0 1px 0 var(--bs-color-shade-2);
+  --bs-shadow-2: 0 0 0 1px var(--bs-color-border), 0 2px 0 var(--bs-color-shade-2), 0 3px 0 var(--bs-color-shade-1);
+  --bs-shadow-cover: 0 0 0 1px var(--bs-color-shade-3), 0 1px 0 1px var(--bs-color-shade-2);
+  --bs-focus-ring: 0 0 0 2px var(--bs-color-focus-inner), 0 0 0 4px var(--bs-color-focus);
+}
+
+/* Minimal Dark — soft charcoal */
+:root[data-theme="minimal-dark"] {
+  --bs-color-bg: var(--bs-pal-charcoal-1);
+  --bs-color-surface: var(--bs-pal-charcoal-2);
+  --bs-color-surface-inset: var(--bs-pal-charcoal-3);
+  --bs-color-surface-raised: var(--bs-pal-charcoal-4);
+  --bs-color-surface-inverse: var(--bs-pal-bone-1);
+
+  --bs-color-text: var(--bs-pal-bone-1);
+  --bs-color-text-secondary: var(--bs-pal-bone-2);
+  --bs-color-text-faint: var(--bs-pal-bone-3);
+  --bs-color-text-inverse: var(--bs-pal-charcoal-1);
+
+  --bs-color-accent: var(--bs-pal-clay-dark);
+  --bs-color-accent-hover: var(--bs-pal-clay-dark-hover);
+  --bs-color-accent-active: var(--bs-pal-clay-dark-active);
+  --bs-color-on-accent: var(--bs-pal-charcoal-1);
+  --bs-color-accent-text: var(--bs-pal-clay-dark);
+  --bs-color-accent-soft: var(--bs-pal-clay-dark-soft);
+
+  --bs-color-state-hover: var(--bs-pal-charcoal-hover);
+  --bs-color-state-selected: var(--bs-pal-clay-dark-soft);
+  --bs-color-state-active: var(--bs-pal-charcoal-active);
+  --bs-color-on-selected: var(--bs-pal-bone-1);
+  --bs-color-marker: var(--bs-pal-clay-dark);
+  /* Personalize radio rows: in Minimal Dark the shared state
+     tokens are one palette step away from the raised surface (surface-raised #292724)
+     (hover 1.0/255, selected 7.3/255 < 12). So the row states are defined
+     separately here: hover darkens (#121110, 21.7/255), selected is a clay fill
+     (#DA8359, 107.0/255) with dark text on it (#121110, 6.7:1). */
+  --bs-color-row-hover: var(--bs-pal-charcoal-3);
+  --bs-color-row-selected: var(--bs-pal-clay-dark);
+  --bs-color-on-row-selected: var(--bs-color-text-inverse);
+
+  --bs-color-border: var(--bs-pal-charcoal-line);
+  --bs-color-border-strong: var(--bs-pal-charcoal-line-strong);
+  --bs-color-focus: var(--bs-pal-clay-dark);
+  --bs-color-focus-inner: var(--bs-pal-charcoal-1);
+
+  --bs-color-danger: var(--bs-pal-sade-dark-danger);
+  --bs-color-warning: var(--bs-pal-sade-dark-warning);
+  --bs-color-success: var(--bs-pal-sade-dark-success);
+  --bs-color-info: var(--bs-pal-sade-dark-info);
+  --bs-color-danger-soft: var(--bs-pal-sade-dark-danger-soft);
+  --bs-color-warning-soft: var(--bs-pal-sade-dark-warning-soft);
+  --bs-color-success-soft: var(--bs-pal-sade-dark-success-soft);
+  --bs-color-info-soft: var(--bs-pal-sade-dark-info-soft);
+
+  --bs-color-badge-bg: var(--bs-pal-charcoal-line);
+  --bs-color-badge-text: var(--bs-pal-bone-2);
+  --bs-color-seal: var(--bs-pal-clay-dark);
+  --bs-color-on-seal: var(--bs-pal-charcoal-1);
+
+  --bs-color-progress-track: var(--bs-pal-charcoal-track);
+  --bs-color-progress-start: var(--bs-pal-clay-dark);
+  --bs-color-progress-mid: var(--bs-pal-clay-dark);
+  --bs-color-progress-end: var(--bs-pal-clay-dark);
+  --bs-color-progress-done: var(--bs-pal-clay-dark);
+
+  --bs-color-shadow: var(--bs-pal-sade-shade-dark-3);
+  --bs-color-shade-1: var(--bs-pal-sade-shade-dark-1);
+  --bs-color-shade-2: var(--bs-pal-sade-shade-dark-2);
+  --bs-color-shade-3: var(--bs-pal-sade-shade-dark-3);
+  --bs-color-glow-1: var(--bs-pal-sade-glow-dark-1);
+  --bs-color-glow-2: var(--bs-pal-sade-glow-dark-2);
+  --bs-color-glow-3: var(--bs-pal-sade-glow-dark-3);
+
+  --bs-color-scrollbar-track: var(--bs-pal-charcoal-2);
+  --bs-color-scrollbar-thumb: var(--bs-pal-charcoal-thumb);
+  --bs-color-scrollbar-thumb-hover: var(--bs-pal-bone-3);
+
+  --bs-color-wood: var(--bs-pal-charcoal-line);
+  --bs-color-wood-dark: var(--bs-pal-charcoal-hover);
+  --bs-color-wood-light: var(--bs-pal-charcoal-active);
+  --bs-color-brass: var(--bs-pal-clay-dark);
+  --bs-color-iron: var(--bs-pal-charcoal-thumb);
+  --bs-color-ember: var(--bs-pal-clay-dark);
+  --bs-color-lantern: var(--bs-pal-sade-dark-warning);
+  --bs-color-sky: var(--bs-pal-sade-dark-info);
+  --bs-color-rug: var(--bs-pal-sade-dark-danger);
+
+  --bs-font-display: "Inter", "Segoe UI", system-ui, sans-serif;
+  --bs-font-display-weight: 600;
+  --bs-font-display-tracking: var(--bs-tracking-tight);
+  --bs-radius-sm: 4px; --bs-radius-md: 6px; --bs-radius-lg: 10px;
+  --bs-border-width: 1px;
+  --bs-shadow-1: 0 1px 0 var(--bs-color-shade-2);
+  --bs-shadow-2: 0 0 0 1px var(--bs-color-border), 0 2px 0 var(--bs-color-shade-2), 0 3px 0 var(--bs-color-shade-1);
+  --bs-shadow-cover: 0 0 0 1px var(--bs-color-shade-3), 0 1px 0 1px var(--bs-color-shade-2);
+  --bs-focus-ring: 0 0 0 2px var(--bs-color-focus-inner), 0 0 0 4px var(--bs-color-focus);
+}
+
+/* ===== 3. Reading themes (independent of the app theme; the name "Night" belongs to the Smithy variant) ===== */
+/* Paper — default */
+:root, [data-reading-theme="paper"] {
+  --bs-reader-bg: #FAF9F6;
+  --bs-reader-text: #1A1A1A;
+  --bs-reader-muted: #5C5A55;
+  --bs-reader-link: #1F5A99;
+  --bs-reader-selection: rgb(31 90 153 / 0.32); /* translucent: PDF ink stays readable, distinct in TXT/EPUB */
+  --bs-reader-rule: #E2DED5;
+  --bs-hl-yellow: rgb(245 197 24 / 0.40);
+  --bs-hl-green:  rgb(91 191 122 / 0.40);
+  --bs-hl-blue:   rgb(91 155 213 / 0.40);
+  --bs-hl-pink:   rgb(232 122 164 / 0.40);
+  --bs-hl-purple: rgb(166 133 226 / 0.40);
+}
+[data-reading-theme="sepia"] {
+  --bs-reader-bg: #F4ECD8;
+  --bs-reader-text: #3B2F2F;
+  --bs-reader-muted: #6B5A4A;
+  --bs-reader-link: #8A3A12;
+  --bs-reader-selection: rgb(45 88 132 / 0.30);
+  --bs-reader-rule: #DDD0B4;
+  --bs-hl-yellow: rgb(245 197 24 / 0.40);
+  --bs-hl-green:  rgb(91 191 122 / 0.40);
+  --bs-hl-blue:   rgb(91 155 213 / 0.40);
+  --bs-hl-pink:   rgb(232 122 164 / 0.40);
+  --bs-hl-purple: rgb(166 133 226 / 0.40);
+}
+[data-reading-theme="dark"] {
+  --bs-reader-bg: #161514;
+  --bs-reader-text: #D8D4CC;
+  --bs-reader-muted: #A39E94;
+  --bs-reader-link: #8DB8E8;
+  --bs-reader-selection: rgb(120 168 220 / 0.34);
+  --bs-reader-rule: #2E2C29;
+  /* On a dark ground, 0.40 alpha yellow falls under the threshold; 0.32 passes */
+  --bs-hl-yellow: rgb(245 197 24 / 0.32);
+  --bs-hl-green:  rgb(91 191 122 / 0.32);
+  --bs-hl-blue:   rgb(91 155 213 / 0.32);
+  --bs-hl-pink:   rgb(232 122 164 / 0.32);
+  --bs-hl-purple: rgb(166 133 226 / 0.32);
+}
+[data-reading-theme="eink"] {
+  --bs-reader-bg: #F2F2F0;
+  --bs-reader-text: #111111;
+  --bs-reader-muted: #444444;
+  --bs-reader-link: #111111;           /* On e-ink, links are told apart by an underline, not by color */
+  --bs-reader-selection: rgb(40 48 60 / 0.28);
+  --bs-reader-rule: #C9C9C5;
+  --bs-hl-yellow: rgb(245 197 24 / 0.40);
+  --bs-hl-green:  rgb(91 191 122 / 0.40);
+  --bs-hl-blue:   rgb(91 155 213 / 0.40);
+  --bs-hl-pink:   rgb(232 122 164 / 0.40);
+  --bs-hl-purple: rgb(166 133 226 / 0.40);
+}
+/* Lantern: amber text like hearth light; low blue share (check-contrast also checks the blue share) */
+[data-reading-theme="lantern"] {
+  --bs-reader-bg: #16100A;
+  --bs-reader-text: #E6B86F;
+  --bs-reader-muted: #B88F5A;
+  --bs-reader-link: #FFC76B;
+  --bs-reader-selection: rgb(210 130 42 / 0.34);
+  --bs-reader-rule: #3A2A18;
+  --bs-hl-yellow: rgb(245 197 24 / 0.32);
+  --bs-hl-green:  rgb(91 191 122 / 0.32);
+  --bs-hl-blue:   rgb(91 155 213 / 0.32);
+  --bs-hl-pink:   rgb(232 122 164 / 0.32);
+  --bs-hl-purple: rgb(166 133 226 / 0.32);
+}

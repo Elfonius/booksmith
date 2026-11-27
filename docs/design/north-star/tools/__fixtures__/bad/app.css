@@ -1,0 +1,17 @@
+/* Deliberately violating fixture: at least one violation for every rule. Values in comments do not count. */
+.a { color: #ff0000; }
+.b { background: rgb(1 2 3); }
+.c { color: red; }
+.d { font-family: "Comic Sans", var(--bs-font-ui); }
+.e { transition: opacity 200ms ease; }
+.f { padding: 12px; }
+.g { font-size: 14px; }
+.h { border: 2px solid var(--bs-color-border); }
+.k { color: var(--bs-color-text); transition: all 0.3s; }
+.j { background: url(https://example.com/a.png); }
+@import url("https://fonts.example.com/x.css");
+@media (min-width: 800px) { .i { color: var(--bs-color-text); } }
+@media (min-width: var(--bs-bp)) { .m { color: var(--bs-color-text); } }
+.ok { padding: 0; border: 1px solid var(--bs-color-border); }
+@container cq (max-width: 500px) { .cq { color: var(--bs-color-text); } }
+.zi { z-index: 10; }

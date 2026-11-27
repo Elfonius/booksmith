@@ -1,0 +1,139 @@
+/*
+ * resume.css — Return slip and "Leave a note for later".
+ * Source: docs/design/north-star/views/reader.css (Return section). Only tokens (--bs-*) and
+ * calc(var(--bs-px) * n); no fixed color, px, font or duration.
+ * The slip does not push the flow (absolute), does not swallow clicks (only the Close button is clickable) and
+ * has no animation under prefers-reduced-motion.
+ */
+
+.bs-rd-slip {
+  position: absolute;
+  top: calc(var(--bs-px) * 26);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--bs-z-toolbar);
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--bs-px) * 4);
+  max-width: calc(var(--bs-px) * 190);
+  padding: calc(var(--bs-px) * 3) calc(var(--bs-px) * 6);
+  pointer-events: none;
+  color: var(--bs-color-text);
+  background: var(--bs-color-surface);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+  animation: bs-rd-slip calc(var(--bs-motion-slow) * 25) steps(10, end) forwards;
+}
+
+.bs-rd-slip-h {
+  flex: none;
+  color: var(--bs-color-accent-text);
+  font-weight: var(--bs-font-weight-semibold);
+}
+
+.bs-rd-slip-t {
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+  font-family: var(--bs-font-reading);
+  font-style: italic;
+}
+
+.bs-rd-slip-x {
+  flex: none;
+  pointer-events: auto;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: calc(var(--bs-px) * 9);
+  height: calc(var(--bs-px) * 9);
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--bs-color-text-secondary);
+  cursor: pointer;
+}
+
+.bs-rd-slip-x:hover {
+  background: var(--bs-color-state-hover);
+}
+
+.bs-rd-slip-x:focus-visible {
+  outline: none;
+  box-shadow: var(--bs-focus-ring);
+}
+
+.bs-rd-slip-x .bs-svg {
+  width: calc(var(--bs-px) * 5);
+  height: calc(var(--bs-px) * 5);
+}
+
+html[data-style='minimal'] .bs-rd-slip {
+  background: var(--bs-color-surface-raised);
+  border: var(--bs-border-width) solid var(--bs-color-border-strong);
+  border-radius: var(--bs-radius-lg);
+  box-shadow: var(--bs-shadow-1);
+}
+
+@keyframes bs-rd-slip {
+  0%,
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bs-rd-slip {
+    animation: none;
+  }
+}
+
+html[data-animations='off'] .bs-rd-slip {
+  animation: none;
+}
+
+/* "Leave a note for later" dialog */
+.bs-rd-next {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 3);
+  min-width: calc(var(--bs-px) * 120);
+}
+
+.bs-rd-next-l {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 2);
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+.bs-rd-next-in {
+  width: 100%;
+  padding: calc(var(--bs-px) * 2);
+  background: var(--bs-color-surface-inset);
+  border: 0;
+  outline: none;
+  color: var(--bs-color-text);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border);
+}
+
+.bs-rd-next-in:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+
+.bs-rd-next-h {
+  margin: 0;
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}

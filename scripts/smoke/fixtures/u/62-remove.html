@@ -1,0 +1,573 @@
+<!doctype html>
+<!--
+  Positive-control fixture for step 62 (book removal + Undo + re-adding).
+  Implements the EXPECTED behaviour: "Remove from library" in the card menu; when selected, the
+  card is hidden and the toast carries an Undo button; Undo brings the card back; when a book is removed
+  `bs.lastBook` is cleared; "Add books" registers the same file again and the notes + progress
+  (the same path_key row) come back. Mutation hooks: deleting the menu item (`62.no-remove-item`),
+  deleting the toast Undo button (`62.undo-missing`), setting `window.__u62.lossyReadd = true`
+  (`62.readd-lost-notes`). No external resources (0 network requests).
+-->
+<html lang="en" data-theme="smithy-night">
+  <head>
+    <meta charset="utf-8" />
+    <title>U0.4d fixture 62 — remove, undo, re-add</title>
+    <style>
+      :root {
+        --bs-px: 2px;
+        --panel: #211a12;
+        --line: #3a2a18;
+        --ink: #e6b86f;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #16100a;
+        color: var(--ink);
+        font-family: system-ui, sans-serif;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .bs-lib {
+        padding: 16px;
+      }
+      .bs-lib-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        min-height: 48px;
+        border-bottom: 1px solid var(--line);
+      }
+      .bs-btn {
+        min-height: 32px;
+        padding: 6px 12px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: var(--panel);
+        color: inherit;
+        font:
+          600 13px/1.2 system-ui,
+          sans-serif;
+        cursor: pointer;
+      }
+      .bs-btn:hover,
+      .bs-btn:focus-visible {
+        background: #2a2014;
+        outline: 2px solid var(--ink);
+        outline-offset: 1px;
+      }
+      .bs-bk {
+        position: relative;
+        display: block;
+        width: 260px;
+        margin-top: 24px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--panel);
+      }
+      .bs-bk-cover {
+        display: block;
+        width: 100%;
+        height: 110px;
+        background: #2a2014;
+      }
+      .bs-bk-title {
+        display: block;
+        margin-top: 8px;
+        font:
+          600 15px/1.3 Georgia,
+          'Times New Roman',
+          serif;
+        color: #f4ecd8;
+      }
+      .bs-bk-prog {
+        display: block;
+        margin-top: 6px;
+        font:
+          12px/1.3 system-ui,
+          sans-serif;
+        color: #b9b2a6;
+      }
+      .bs-bk-link {
+        color: inherit;
+        text-decoration: none;
+      }
+      .bs-bk-more {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        display: none;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: #2a2014;
+        color: inherit;
+        font:
+          700 16px/1 system-ui,
+          sans-serif;
+        cursor: pointer;
+      }
+      .bs-bk:hover .bs-bk-more,
+      .bs-bk:focus-within .bs-bk-more,
+      .bs-bk[data-menu='1'] .bs-bk-more {
+        display: grid;
+      }
+      [role='menu'] {
+        position: fixed;
+        z-index: 20;
+        width: 220px;
+        margin: 0;
+        padding: 4px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: #2a2014;
+        box-shadow: 0 8px 24px rgb(0 0 0 / 55%);
+      }
+      [role='menuitem'] {
+        display: block;
+        width: 100%;
+        padding: 8px;
+        border: 0;
+        border-radius: 3px;
+        background: transparent;
+        color: #f4ecd8;
+        font:
+          13px/1.3 system-ui,
+          sans-serif;
+        text-align: start;
+        cursor: pointer;
+      }
+      [role='menuitem']:hover,
+      [role='menuitem']:focus {
+        background: var(--line);
+        outline: 2px solid var(--ink);
+        outline-offset: -2px;
+      }
+      .bs-toast {
+        position: fixed;
+        z-index: 30;
+        left: 50%;
+        bottom: 28px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 44px;
+        padding: 8px 14px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #2a2014;
+        color: #f4ecd8;
+        font:
+          13px/1.3 system-ui,
+          sans-serif;
+        transform: translateX(-50%);
+        box-shadow: 0 8px 24px rgb(0 0 0 / 55%);
+      }
+      .bs-toast button {
+        min-height: 28px;
+        padding: 4px 10px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: #3a2a18;
+        color: var(--ink);
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .bs-rd {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      .bs-rd-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 52px;
+        padding: 0 12px;
+        border-bottom: 1px solid var(--line);
+        background: var(--panel);
+      }
+      .bs-rd-bar button {
+        min-height: 32px;
+        min-width: 32px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: #2a2014;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+      .bs-rd-view {
+        padding: 76px 24px 24px;
+      }
+      .bs-rd-page {
+        position: relative;
+        min-height: 420px;
+        padding: 24px;
+        border: 1px solid var(--line);
+        background: #1d1810;
+        color: #d8d4cc;
+        font:
+          16px/1.6 Georgia,
+          'Times New Roman',
+          serif;
+      }
+      .bs-rd-pagemark {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 18px;
+        height: 18px;
+        border: 2px solid var(--ink);
+        border-radius: 50%;
+        background: transparent;
+        cursor: pointer;
+      }
+      .bs-rd-pagemark::after {
+        content: '';
+        position: absolute;
+        inset: -6px;
+      }
+      .bs-note-box {
+        position: fixed;
+        z-index: 40;
+        left: 50%;
+        top: 30%;
+        width: 360px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #2a2014;
+        transform: translateX(-50%);
+        box-shadow: 0 8px 24px rgb(0 0 0 / 60%);
+      }
+      .bs-note-box textarea {
+        width: 100%;
+        min-height: 84px;
+        padding: 8px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: #1d1810;
+        color: #f4ecd8;
+        font: inherit;
+      }
+      .bs-note-row {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <section id="u62-library" class="bs-lib" aria-label="Library">
+      <div class="bs-lib-toolbar">
+        <button type="button" class="bs-btn bs-lib-add" data-bs-add-books>Add books</button>
+      </div>
+      <div class="bs-bk" data-id="b1" data-state="reading">
+        <a class="bs-bk-link" href="#reader">
+          <span class="bs-bk-cover" aria-hidden="true"></span>
+          <span class="bs-bk-plate bs-plate">
+            <span class="bs-bk-title">The Quiet Forge</span>
+            <span class="bs-bk-prog" data-bs-card-progress hidden></span>
+          </span>
+        </a>
+        <button
+          type="button"
+          class="bs-bk-more"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-label="More actions for The Quiet Forge"
+        >
+          …
+        </button>
+      </div>
+      <div id="u62-menu" role="menu" aria-label="Card actions" hidden>
+        <button type="button" role="menuitem" data-u62-open>Open</button>
+        <button type="button" role="menuitem" data-bs-card-remove>Remove from library</button>
+      </div>
+      <div class="bs-toast" data-bs-toast role="status" hidden>
+        <span id="u62-toast-text"
+          >The Quiet Forge removed from the library. The file was not touched.</span
+        >
+        <button type="button" data-bs-toast-undo data-bs-toast-action="undo">Undo</button>
+      </div>
+    </section>
+
+    <section id="u62-reader" class="bs-rd" aria-label="Reader" hidden>
+      <div class="bs-rd-bar">
+        <button type="button" data-bs-library aria-label="Back to library">‹</button>
+        <button type="button" data-act="note">Page note</button>
+      </div>
+      <div class="bs-rd-view">
+        <div class="bs-rd-page" data-bs-page tabindex="0">
+          <span class="bs-rd-fpage" data-bs-page-readout>Page 1 of 10</span>
+          <p>
+            The forge breathes slowly at the edge of the workshop, and the quiet hum of the bellows
+            settles into the text like a warm hand on the shoulder.
+          </p>
+          <div id="u62-markers"></div>
+        </div>
+      </div>
+      <div class="bs-note-box" data-bs-page-note-box role="dialog" aria-label="Page note" hidden>
+        <textarea data-bs-note-text aria-label="Page note text"></textarea>
+        <div class="bs-note-row">
+          <button type="button" data-bs-note-cancel>Cancel</button>
+          <button type="button" data-bs-note-save>Save</button>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      (function () {
+        'use strict';
+        var S = {
+          page: 1,
+          pages: 10,
+          notes: {},
+          removed: false,
+          lossyReadd: false,
+        };
+        window.__u62 = S;
+
+        // Step 62 reads the store evidence over READ-ONLY IPC (progress_get + annotation_list).
+        // The fixture answers the same contract from its state instead of the real Tauri bridge.
+        window.__TAURI_INTERNALS__ = {
+          invoke: async function (command, args) {
+            if (command === 'progress_get') {
+              return {
+                book_id: 'b1',
+                locator_json: JSON.stringify({ v: 1, type: 'pdf', page: S.page }),
+                anchored_hash: 'fixture',
+                percent: S.page / S.pages,
+                page_label: null,
+                updated_at: '2026-11-05T00:00:00Z',
+              };
+            }
+            if (command === 'annotation_list') {
+              return Object.keys(S.notes).map(function (page) {
+                return {
+                  id: 'u62-note-' + page,
+                  book_id: 'b1',
+                  kind: 'page_note',
+                  color: null,
+                  quote: null,
+                  note: S.notes[page],
+                  locator_json: JSON.stringify({ v: 1, type: 'pdf', page: Number(page) }),
+                  anchored_hash: 'fixture',
+                  created_at: '2026-11-05T00:00:00Z',
+                };
+              });
+            }
+            throw new Error('unknown command: ' + command + ' ' + JSON.stringify(args ?? null));
+          },
+        };
+
+        var libraryView = document.getElementById('u62-library');
+        var readerView = document.getElementById('u62-reader');
+        var card = document.querySelector('.bs-bk');
+        var more = document.querySelector('.bs-bk-more');
+        var menu = document.getElementById('u62-menu');
+        var toast = document.querySelector('[data-bs-toast]');
+        var progress = document.querySelector('[data-bs-card-progress]');
+        var readout = document.querySelector('[data-bs-page-readout]');
+        var markers = document.getElementById('u62-markers');
+        var noteBox = document.querySelector('[data-bs-page-note-box]');
+        var noteField = document.querySelector('[data-bs-note-text]');
+        var root = document.documentElement;
+
+        function show(el) {
+          el.hidden = false;
+        }
+        function hide(el) {
+          el.hidden = true;
+        }
+
+        function renderCard() {
+          card.hidden = S.removed;
+          if (!S.removed && S.page > 1) {
+            show(progress);
+            progress.textContent = 'Page ' + S.page + ' of ' + S.pages;
+          } else {
+            hide(progress);
+          }
+        }
+
+        function renderMarkers() {
+          markers.replaceChildren();
+          var text = S.notes[S.page];
+          if (!text) return;
+          var marker = document.createElement('button');
+          marker.type = 'button';
+          marker.className = 'bs-rd-pagemark';
+          marker.setAttribute('data-bs-page-note-marker', '');
+          marker.setAttribute('aria-label', 'Page note: ' + text);
+          marker.title = text;
+          marker.addEventListener('click', function () {
+            noteField.value = S.notes[S.page] || '';
+            show(noteBox);
+            noteField.focus();
+          });
+          markers.appendChild(marker);
+        }
+
+        function renderPage() {
+          readout.textContent = 'Page ' + S.page + ' of ' + S.pages;
+          root.dataset.bsPage = String(S.page);
+          renderMarkers();
+          // Progress is written debounced (product createProgressSaver): the diagnostic attribute is delayed.
+          setTimeout(function () {
+            if (readerView.hidden) return;
+            root.dataset.bsProgressPage = String(S.page);
+            root.dataset.bsSaveCount = String(Number(root.dataset.bsSaveCount || '0') + 1);
+          }, 200);
+        }
+
+        function openReader() {
+          hide(libraryView);
+          show(readerView);
+          root.dataset.bsBook = 'b1';
+          try {
+            window.localStorage.setItem('bs.lastBook', 'b1');
+          } catch (error) {
+            /* no storage: the step reports the precondition */
+          }
+          renderPage();
+          card.setAttribute('data-menu', '1');
+          menu.hidden = true;
+        }
+
+        function backToLibrary() {
+          hide(readerView);
+          show(libraryView);
+          renderCard();
+          renderMarkers();
+        }
+
+        function clearLastBook() {
+          try {
+            if (window.localStorage.getItem('bs.lastBook') === 'b1') {
+              window.localStorage.removeItem('bs.lastBook');
+            }
+          } catch (error) {
+            /* no storage */
+          }
+        }
+
+        function openMenu() {
+          card.setAttribute('data-menu', '1');
+          more.setAttribute('aria-expanded', 'true');
+          var rect = more.getBoundingClientRect();
+          menu.style.left = Math.min(rect.left, window.innerWidth - 232) + 'px';
+          menu.style.top = rect.bottom + 4 + 'px';
+          show(menu);
+        }
+
+        function closeMenu() {
+          hide(menu);
+          more.setAttribute('aria-expanded', 'false');
+          card.removeAttribute('data-menu');
+        }
+
+        more.addEventListener('click', function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+          if (menu.hidden) openMenu();
+          else closeMenu();
+        });
+
+        menu.addEventListener('click', function (event) {
+          var item = event.target.closest('[role="menuitem"]');
+          if (item === null) return;
+          event.preventDefault();
+          if (item.hasAttribute('data-bs-card-remove')) {
+            S.removed = true;
+            renderCard();
+            clearLastBook();
+            show(toast);
+          } else {
+            openReader();
+          }
+          closeMenu();
+        });
+
+        toast.querySelector('[data-bs-toast-undo]').addEventListener('click', function () {
+          S.removed = false;
+          renderCard();
+          hide(toast);
+        });
+
+        document.querySelector('[data-bs-add-books]').addEventListener('click', function () {
+          // Instead of the Open dialog the same file is registered again (the same path_key comes back to life).
+          if (!S.removed) return;
+          S.removed = false;
+          if (S.lossyReadd) {
+            S.notes = {};
+            S.page = 1;
+          }
+          renderCard();
+          hide(toast);
+        });
+
+        document.querySelector('.bs-bk-link').addEventListener('click', function (event) {
+          event.preventDefault();
+          openReader();
+        });
+
+        document.querySelector('[data-bs-library]').addEventListener('click', function () {
+          backToLibrary();
+        });
+
+        document.querySelector('[data-act="note"]').addEventListener('click', function () {
+          noteField.value = S.notes[S.page] || '';
+          show(noteBox);
+          noteField.focus();
+        });
+
+        document.querySelector('[data-bs-note-cancel]').addEventListener('click', function () {
+          hide(noteBox);
+        });
+
+        document.querySelector('[data-bs-note-save]').addEventListener('click', function () {
+          S.notes[S.page] = noteField.value;
+          hide(noteBox);
+          renderMarkers();
+        });
+
+        document.addEventListener('keydown', function (event) {
+          if (readerView.hidden) {
+            if (event.key === 'Escape') closeMenu();
+            return;
+          }
+          if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            S.page = Math.min(S.pages, S.page + 1);
+            renderPage();
+          } else if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            S.page = Math.max(1, S.page - 1);
+            renderPage();
+          } else if (event.key === 'Escape') {
+            hide(noteBox);
+          }
+        });
+
+        renderCard();
+      })();
+    </script>
+  </body>
+</html>

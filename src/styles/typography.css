@@ -1,0 +1,54 @@
+/*
+ * Reading-surface settings and book details: the text layout section in the View window,
+ * the Settings > Reading preview and the "Edit details" form.
+ * Only `--bs-*` tokens. Option buttons use the existing `.bs-rd-look-opt` / `.bs-rd-look-wheel` language
+ * (reader.css); here there is only group spacing, the disabled look and the preview paper.
+ */
+
+.bs-bd-form {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 3);
+  min-width: min(calc(var(--bs-px) * 170), 100%);
+}
+
+.bs-rd-typo-group {
+  margin-bottom: calc(var(--bs-px) * 2);
+}
+
+.bs-rd-typo-group .bs-rd-look-wheel .bs-rd-look-opt {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.bs-rd-typo-label {
+  display: block;
+  margin-bottom: calc(var(--bs-px) * 1);
+  color: var(--bs-color-text-secondary);
+  font-size: var(--bs-font-size-ui-small);
+}
+
+/* Fixed page (PDF/comics): controls are visible but inactive; the hint says why. */
+.bs-rd-typo[data-bs-typography-supported='false'] .bs-rd-look-opt {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* Settings > Reading: live preview. The paper comes from the reading theme, the text layout from the `.bs-text-article` rules. */
+.bs-typo-preview {
+  position: relative;
+  overflow: hidden;
+  background: var(--bs-reader-bg);
+  color: var(--bs-reader-text);
+  border: var(--bs-border-width) solid var(--bs-color-border);
+  border-radius: var(--bs-radius-sm);
+}
+
+.bs-typo-preview .bs-text-article {
+  /* The preview is a single page: font-size multiplier 1 (in the reader it varies per book). */
+  --bs-text-font-scale: 1;
+}
+
+.bs-typo-preview .bs-text-article > :last-child {
+  margin-block-end: 0;
+}

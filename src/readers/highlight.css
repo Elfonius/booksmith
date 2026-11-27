@@ -1,0 +1,124 @@
+/*
+ * Highlight "ember paint" layer — the SINGLE source for PDF, text and EPUB.
+ *
+ * All three engines paint the highlight as absolutely positioned line rectangles above the page
+ * (`.bs-highlight` PDF, `.bs-text-highlight` text/EPUB); the book's text is never touched, so
+ * the text never shifts. The look has three parts:
+ *  1. Fill: `--bs-hl-*` (alpha tuned in the reading theme, contrast checked) + a pixel band with corners
+ *     "carved" by 1 art pixel; three layers are laid out without overlap so the translucent fill is not painted twice.
+ *  2. Underline: a repeating pattern mask 2 art pixels high (`art-v2/common/hl/ul-*.png`),
+ *     its color derived via `color-mix` from the meaning color and the reading text color
+ *     (darkens on a light page, lightens on a dark one); the style is tied to meaning so that color alone
+ *     does not carry it: Important solid, Idea dotted, Definition dashed, Question wavy, Quote double line.
+ *  3. Note hint: a small ember square on the last line of a highlight that has a note (`data-bs-highlight-note`).
+ * Only `--bs-*` tokens; no fixed color/px/duration. The color → style mapping is only a visual layer.
+ */
+
+:is(.bs-highlight, .bs-text-highlight) {
+  --bs-hl-c: var(--bs-hl-yellow-solid);
+  --bs-hl-fill: var(--bs-hl-yellow);
+  --bs-hl-form: var(--bs-art-hl-ul-solid);
+  --bs-hl-fw: 4;
+  --bs-hl-fh: 2;
+  --bs-hl-n: calc(var(--bs-px) * 1);
+  position: absolute;
+  pointer-events: none;
+  forced-color-adjust: none;
+  /* Carved corner: top band, middle band, bottom band (no overlap). */
+  background-image:
+    linear-gradient(var(--bs-hl-fill), var(--bs-hl-fill)),
+    linear-gradient(var(--bs-hl-fill), var(--bs-hl-fill)),
+    linear-gradient(var(--bs-hl-fill), var(--bs-hl-fill));
+  background-repeat: no-repeat;
+  background-position:
+    var(--bs-hl-n) 0,
+    0 var(--bs-hl-n),
+    var(--bs-hl-n) 100%;
+  background-size:
+    calc(100% - var(--bs-hl-n) * 2) var(--bs-hl-n),
+    100% calc(100% - var(--bs-hl-n) * 2),
+    calc(100% - var(--bs-hl-n) * 2) var(--bs-hl-n);
+}
+
+:is(.bs-highlight, .bs-text-highlight)[data-bs-highlight-color='green'] {
+  --bs-hl-c: var(--bs-hl-green-solid);
+  --bs-hl-fill: var(--bs-hl-green);
+  --bs-hl-form: var(--bs-art-hl-ul-dotted);
+}
+
+:is(.bs-highlight, .bs-text-highlight)[data-bs-highlight-color='blue'] {
+  --bs-hl-c: var(--bs-hl-blue-solid);
+  --bs-hl-fill: var(--bs-hl-blue);
+  --bs-hl-form: var(--bs-art-hl-ul-dashed);
+  --bs-hl-fw: 8;
+}
+
+:is(.bs-highlight, .bs-text-highlight)[data-bs-highlight-color='pink'] {
+  --bs-hl-c: var(--bs-hl-pink-solid);
+  --bs-hl-fill: var(--bs-hl-pink);
+  --bs-hl-form: var(--bs-art-hl-ul-wavy);
+  --bs-hl-fw: 8;
+}
+
+:is(.bs-highlight, .bs-text-highlight)[data-bs-highlight-color='purple'] {
+  --bs-hl-c: var(--bs-hl-purple-solid);
+  --bs-hl-fill: var(--bs-hl-purple);
+  --bs-hl-form: var(--bs-art-hl-ul-double);
+  --bs-hl-fh: 3;
+}
+
+/* Minimal: no carved corner, rounded flat fill; underline styles (an accessibility hint) stay as they are. */
+html[data-style='minimal'] :is(.bs-highlight, .bs-text-highlight) {
+  --bs-hl-n: calc(var(--bs-px) * 0);
+  border-radius: var(--bs-radius-sm);
+}
+
+/* Underline: pattern mask + ink derived from the meaning color. Sits at the bottom edge of the line box. */
+:is(.bs-highlight, .bs-text-highlight)::after {
+  content: '';
+  position: absolute;
+  inset: auto var(--bs-hl-n) var(--bs-hl-off, 0) var(--bs-hl-n);
+  height: calc(var(--bs-px) * var(--bs-hl-fh));
+  background: color-mix(in srgb, var(--bs-hl-c) 62%, var(--bs-reader-text));
+  mask-image: var(--bs-hl-form);
+  mask-repeat: repeat-x;
+  mask-position: left bottom;
+  mask-size: calc(var(--bs-px) * var(--bs-hl-fw)) calc(var(--bs-px) * var(--bs-hl-fh));
+  image-rendering: pixelated;
+}
+
+/*
+ * The PDF line rectangle is the glyph box (ends at the baseline): the underline sits just BELOW the box, otherwise it
+ * would cut through the letters and read as strikethrough. The text/EPUB rectangle is the line box; the line stays inside.
+ */
+.bs-highlight {
+  --bs-hl-off: calc(var(--bs-px) * var(--bs-hl-fh) * -1);
+}
+
+/*
+ * Rotated PDF page: at 180° the bottom of the line is at the top on screen; at 90/270 the line is vertical and
+ * the horizontal pattern does not fit it, so only the fill remains (no text shift and no wrong line).
+ */
+:is(.bs-highlight, .bs-text-highlight)[data-bs-highlight-rot='180']::after {
+  inset: var(--bs-hl-off, 0) var(--bs-hl-n) auto var(--bs-hl-n);
+  transform: scaleY(-1);
+}
+
+:is(.bs-highlight, .bs-text-highlight):is(
+    [data-bs-highlight-rot='90'],
+    [data-bs-highlight-rot='270']
+  )::after {
+  display: none;
+}
+
+/* Note hint: a small ember square at the top right corner of the last line (same as NS `rd-hl[data-note]`). */
+:is(.bs-highlight, .bs-text-highlight)[data-bs-highlight-note]::before {
+  content: '';
+  position: absolute;
+  right: calc(var(--bs-px) * -3);
+  top: calc(var(--bs-px) * -3);
+  width: calc(var(--bs-px) * 2);
+  height: calc(var(--bs-px) * 2);
+  background: var(--bs-color-ember);
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-reader-bg);
+}

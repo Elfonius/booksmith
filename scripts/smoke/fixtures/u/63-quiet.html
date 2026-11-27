@@ -1,0 +1,224 @@
+<!doctype html>
+<!--
+  Positive-control fixture for step 63 (quiet reading).
+  Implements the EXPECTED behaviour: after 2.5 s without pointer/keyboard/focus activity the bar is withdrawn
+  (`opacity:0; pointer-events:none`, stays in the DOM, the page area does NOT shift); mouse movement and Tab
+  bring it back; under `prefers-reduced-motion` the transition is 0 ms; it is not withdrawn while search or a panel is open.
+  Mutation: `window.__u63.quiet = false` -> the bar is never withdrawn (`63.toolbar-never-hides`).
+  No external resources (0 network requests).
+-->
+<html lang="en" data-theme="smithy-night">
+  <head>
+    <meta charset="utf-8" />
+    <title>U0.4d fixture 63 — quiet reading</title>
+    <style>
+      :root {
+        --bs-px: 2px;
+        --panel: #211a12;
+        --line: #3a2a18;
+        --ink: #e6b86f;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #16100a;
+        color: var(--ink);
+        font-family: system-ui, sans-serif;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .bs-rd-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 56px;
+        padding: 0 12px;
+        border-bottom: 1px solid var(--line);
+        background: var(--panel);
+        opacity: 1;
+        transition: opacity 180ms ease;
+      }
+      .bs-rd-bar.quiet {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .bs-rd-bar button {
+        min-height: 32px;
+        min-width: 32px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: #2a2014;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+      .bs-rd-view {
+        padding: 56px 0 0;
+      }
+      .bs-rd-page {
+        min-height: 640px;
+        padding: 24px;
+        background: #1d1810;
+        color: #d8d4cc;
+        font:
+          16px/1.7 Georgia,
+          'Times New Roman',
+          serif;
+      }
+      .bs-rd-find {
+        position: fixed;
+        top: 64px;
+        right: 16px;
+        z-index: 9;
+        display: flex;
+        gap: 8px;
+        padding: 8px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #2a2014;
+      }
+      .bs-rd-find input {
+        min-width: 200px;
+        padding: 6px 8px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: #1d1810;
+        color: #f4ecd8;
+        font: inherit;
+      }
+      .bs-rd-find button {
+        min-height: 30px;
+        min-width: 30px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: #3a2a18;
+        color: inherit;
+        cursor: pointer;
+      }
+      .bs-pers-panel {
+        position: fixed;
+        top: 64px;
+        right: 16px;
+        z-index: 9;
+        width: 260px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #2a2014;
+        color: #f4ecd8;
+        font:
+          13px/1.4 system-ui,
+          sans-serif;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bs-rd-bar {
+          transition-duration: 0s;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bs-rd-bar" role="toolbar" aria-label="Reader toolbar">
+      <button type="button" data-act="search" aria-label="Search">Search</button>
+      <button type="button" data-act="look" aria-label="Personalize">Personalize</button>
+    </div>
+    <div class="bs-rd-view">
+      <div class="bs-rd-page" data-bs-page tabindex="0">
+        <p>
+          The workshop is quiet in the evening. Only the small crackle of the hearth keeps the
+          silence company while the pages turn slowly under the lamp.
+        </p>
+        <p>
+          Each line is a small breath, and the reader lets the warm room settle around the words
+          without asking anything of them.
+        </p>
+      </div>
+    </div>
+    <div class="bs-rd-find" data-bs-search-bar role="search" hidden>
+      <input type="text" aria-label="Search text" />
+      <button type="button" data-bs-search-close aria-label="Close search">×</button>
+    </div>
+    <div class="bs-pers-panel" data-bs-look-panel role="dialog" aria-label="Personalize" hidden>
+      <p>Reading theme</p>
+      <p>Page margins</p>
+    </div>
+    <script>
+      (function () {
+        'use strict';
+        var bar = document.querySelector('.bs-rd-bar');
+        var searchBar = document.querySelector('[data-bs-search-bar]');
+        var lookPanel = document.querySelector('[data-bs-look-panel]');
+        var timer = null;
+        var state = { quiet: true, searchOpen: false, lookOpen: false };
+        window.__u63 = state;
+
+        function activeOverlay() {
+          return state.searchOpen || state.lookOpen;
+        }
+
+        function hideBar() {
+          if (!state.quiet || activeOverlay()) return;
+          bar.classList.add('quiet');
+        }
+
+        function schedule() {
+          clearTimeout(timer);
+          timer = setTimeout(hideBar, 2500);
+        }
+
+        function wake() {
+          clearTimeout(timer);
+          bar.classList.remove('quiet');
+          schedule();
+        }
+
+        document.addEventListener('pointermove', wake, true);
+        document.addEventListener('keydown', wake, true);
+        document.addEventListener('touchstart', wake, true);
+        document.addEventListener('focusin', wake, true);
+
+        document.querySelector('[data-act="search"]').addEventListener('click', function () {
+          state.searchOpen = true;
+          searchBar.hidden = false;
+          wake();
+          searchBar.querySelector('input').focus();
+        });
+
+        document.querySelector('[data-bs-search-close]').addEventListener('click', function () {
+          state.searchOpen = false;
+          searchBar.hidden = true;
+          wake();
+          document.querySelector('[data-act="search"]').focus();
+        });
+
+        document.querySelector('[data-act="look"]').addEventListener('click', function () {
+          state.lookOpen = true;
+          lookPanel.hidden = false;
+          wake();
+        });
+
+        document.addEventListener('keydown', function (event) {
+          if (event.key !== 'Escape') return;
+          if (state.lookOpen) {
+            state.lookOpen = false;
+            lookPanel.hidden = true;
+            wake();
+            document.querySelector('[data-act="look"]').focus();
+          }
+        });
+
+        schedule();
+      })();
+    </script>
+  </body>
+</html>

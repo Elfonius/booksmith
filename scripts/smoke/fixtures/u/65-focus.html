@@ -1,0 +1,315 @@
+<!doctype html>
+<!--
+  Positive-control fixture for step 65 (focus timer).
+  Implements the EXPECTED behaviour: 15/25/45/unlimited presets; on start the visible remaining
+  time (m:ss, `aria-live="polite"`) DECREASES with the real/fake clock; cancel stops the timer; when the time
+  is up a calm summary appears. The step uses `page.clock.install()` + `fastForward`; since the fixture
+  timer is `Date.now` + `setInterval`, it runs deterministically with the fake clock.
+  Mutation: deleting the `[data-act="focus"]` node produces the `65.no-focus-control` signature.
+  No external resources (0 network requests).
+-->
+<html lang="en" data-theme="smithy-night">
+  <head>
+    <meta charset="utf-8" />
+    <title>U0.4d fixture 65 — focus timer</title>
+    <style>
+      :root {
+        --bs-px: 2px;
+        --panel: #211a12;
+        --line: #3a2a18;
+        --ink: #e6b86f;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #16100a;
+        color: var(--ink);
+        font-family: system-ui, sans-serif;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .bs-rd-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 56px;
+        padding: 0 12px;
+        border-bottom: 1px solid var(--line);
+        background: var(--panel);
+      }
+      .bs-rd-bar button {
+        min-height: 32px;
+        min-width: 32px;
+        padding: 0 8px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: #2a2014;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+      .bs-rd-view {
+        padding: 76px 24px 24px;
+      }
+      .bs-rd-page {
+        min-height: 480px;
+        padding: 24px;
+        background: #1d1810;
+        color: #d8d4cc;
+        font:
+          16px/1.7 Georgia,
+          'Times New Roman',
+          serif;
+      }
+      .bs-focus-pop {
+        position: fixed;
+        top: 64px;
+        right: 16px;
+        z-index: 12;
+        width: 280px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #2a2014;
+        color: #f4ecd8;
+        font:
+          13px/1.4 system-ui,
+          sans-serif;
+      }
+      .bs-focus-pop [role='radio'] {
+        display: inline-block;
+        margin: 3px 4px 3px 0;
+        padding: 6px 10px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+      .bs-focus-pop [role='radio'][aria-checked='true'] {
+        background: #3a2a18;
+        border-color: var(--ink);
+        color: #f4ecd8;
+      }
+      .bs-focus-pop .bs-focus-start {
+        display: block;
+        width: 100%;
+        margin-top: 10px;
+        padding: 8px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: #3a2a18;
+        color: var(--ink);
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .bs-focus-chip {
+        position: fixed;
+        top: 64px;
+        left: 16px;
+        z-index: 11;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 5px 10px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #2a2014;
+        color: var(--ink);
+        font:
+          600 12px/1.2 system-ui,
+          sans-serif;
+      }
+      .bs-focus-chip [data-bs-focus-cancel] {
+        min-height: 24px;
+        padding: 2px 8px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: #3a2a18;
+        color: #f4ecd8;
+        font: inherit;
+        cursor: pointer;
+      }
+      .bs-focus-summary {
+        position: fixed;
+        left: 50%;
+        top: 40%;
+        z-index: 20;
+        width: 320px;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #2a2014;
+        color: #f4ecd8;
+        font:
+          14px/1.5 system-ui,
+          sans-serif;
+        transform: translateX(-50%);
+        box-shadow: 0 8px 24px rgb(0 0 0 / 60%);
+      }
+      .bs-focus-summary button {
+        margin-top: 10px;
+        padding: 7px 12px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: #3a2a18;
+        color: var(--ink);
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bs-rd-bar" role="toolbar" aria-label="Reader toolbar">
+      <button type="button" data-bs-library aria-label="Back to library">‹</button>
+      <button type="button" data-act="focus" aria-pressed="false" aria-haspopup="true">
+        Focus session
+      </button>
+    </div>
+    <div class="bs-rd-view">
+      <div class="bs-rd-page" data-bs-page>
+        <p>
+          A focus session asks only for attention: one page at a time, one quiet minute after the
+          next, until the small summary arrives.
+        </p>
+      </div>
+    </div>
+
+    <div class="bs-focus-pop" data-bs-focus-panel role="dialog" aria-label="Focus session" hidden>
+      <div role="radiogroup" aria-label="Session length">
+        <button type="button" role="radio" aria-checked="true" data-bs-focus-preset="15">
+          15 min
+        </button>
+        <button type="button" role="radio" aria-checked="false" data-bs-focus-preset="25">
+          25 min
+        </button>
+        <button type="button" role="radio" aria-checked="false" data-bs-focus-preset="45">
+          45 min
+        </button>
+        <button type="button" role="radio" aria-checked="false" data-bs-focus-preset="open">
+          Open
+        </button>
+      </div>
+      <button type="button" class="bs-focus-start" data-bs-focus-start>Start focus</button>
+    </div>
+
+    <div class="bs-focus-chip" data-bs-focus-remaining aria-live="polite" hidden>
+      <span id="u65-clock">15:00</span>
+      <button type="button" data-bs-focus-cancel>Cancel</button>
+    </div>
+
+    <div class="bs-focus-summary" data-bs-focus-summary role="status" hidden>
+      <p id="u65-summary-text">Focus complete: 2 pages, 0 notes.</p>
+      <button type="button" data-u65-done>Done</button>
+    </div>
+
+    <script>
+      (function () {
+        'use strict';
+        var button = document.querySelector('[data-act="focus"]');
+        var panel = document.querySelector('[data-bs-focus-panel]');
+        var startButton = document.querySelector('[data-bs-focus-start]');
+        var chip = document.querySelector('[data-bs-focus-remaining]');
+        var clock = document.getElementById('u65-clock');
+        var cancelButton = document.querySelector('[data-bs-focus-cancel]');
+        var summary = document.querySelector('[data-bs-focus-summary]');
+        var summaryText = document.getElementById('u65-summary-text');
+        var selected = 15; // minutes; 0 = unlimited
+        var session = null;
+
+        function format(ms) {
+          var total = Math.max(0, Math.round(ms / 1000));
+          var minutes = Math.floor(total / 60);
+          var seconds = total % 60;
+          return minutes + ':' + (seconds < 10 ? '0' : '') + seconds;
+        }
+
+        function stopInterval() {
+          if (session !== null && session.timer !== null) {
+            clearInterval(session.timer);
+            session.timer = null;
+          }
+        }
+
+        function tick() {
+          if (session === null) return;
+          var remaining = session.endAt === null ? null : session.endAt - Date.now();
+          if (remaining === null) {
+            clock.textContent = format(Date.now() - session.startedAt);
+            return;
+          }
+          clock.textContent = format(remaining);
+          if (remaining <= 0) {
+            stopInterval();
+            session = null;
+            chip.hidden = true;
+            button.setAttribute('aria-pressed', 'false');
+            summaryText.textContent = 'Focus complete: 2 pages, 0 notes.';
+            summary.hidden = false;
+          }
+        }
+
+        function start(minutes) {
+          stopInterval();
+          summary.hidden = true;
+          session = {
+            startedAt: Date.now(),
+            endAt: minutes === 0 ? null : Date.now() + minutes * 60000,
+            timer: null,
+          };
+          panel.hidden = true;
+          chip.hidden = false;
+          button.setAttribute('aria-pressed', 'true');
+          clock.textContent = minutes === 0 ? '0:00' : format(minutes * 60000);
+          session.timer = setInterval(tick, 1000);
+          tick();
+        }
+
+        function cancel() {
+          stopInterval();
+          session = null;
+          chip.hidden = true;
+          button.setAttribute('aria-pressed', 'false');
+          summary.hidden = true;
+        }
+
+        button.addEventListener('click', function () {
+          panel.hidden = !panel.hidden;
+        });
+
+        panel.addEventListener('click', function (event) {
+          var radio = event.target.closest('[data-bs-focus-preset]');
+          if (radio === null) return;
+          for (const option of panel.querySelectorAll('[data-bs-focus-preset]')) {
+            option.setAttribute('aria-checked', option === radio ? 'true' : 'false');
+          }
+          var raw = radio.getAttribute('data-bs-focus-preset');
+          selected = raw === 'open' ? 0 : Number(raw);
+        });
+
+        startButton.addEventListener('click', function () {
+          start(selected);
+        });
+
+        cancelButton.addEventListener('click', cancel);
+
+        document.querySelector('[data-u65-done]').addEventListener('click', function () {
+          summary.hidden = true;
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+{
+  "schema": "booksmith.corpus",
+  "version": 1,
+  "entries": [
+    {
+      "id": "synthetic-pdf-tr-10p",
+      "kind": "synthetic",
+      "format": "pdf",
+      "path": "test-corpus/synthetic/synthetic-pdf-tr-10p.pdf",
+      "sha256": "53205c4c14326ab6815f6b80a6890927d0ccf1f86c3836054cce793a0656eca3",
+      "size_bytes": 26698,
+      "license": "MIT",
+      "regenerable": true,
+      "generator": "scripts/corpus/generate-pdf.mjs --profile synthetic-pdf-tr-10p",
+      "seed": 20261025,
+      "notes": "Embedded Source Serif 4 subset with a ToUnicode map; page 3 holds a test sentence and page 5 a search sentence; 3 outline entries; page labels i, ii, 1-8; classic xref table."
+    },
+    {
+      "id": "synthetic-pdf-500p-200mb",
+      "kind": "synthetic",
+      "format": "pdf",
+      "path": "test-corpus/synthetic/synthetic-pdf-500p-200mb.pdf",
+      "sha256": "cb490ecb30a98ac57397c3f23a635dd5dab6f0dd7a1b05bb59e471c9e7f543a0",
+      "size_bytes": 198925269,
+      "license": "MIT",
+      "regenerable": true,
+      "generator": "scripts/corpus/generate-pdf.mjs --profile synthetic-pdf-500p-200mb",
+      "seed": 20261025,
+      "notes": "500 pages; each page has a 630x630 seeded grey-noise image (Flate) plus an invisible text layer (Tr 3). Large file: kept local only, regenerate it when needed."
+    },
+    {
+      "id": "synthetic-pdf-scanned-5p",
+      "kind": "synthetic",
+      "format": "pdf",
+      "path": "test-corpus/synthetic/synthetic-pdf-scanned-5p.pdf",
+      "sha256": "f9c10e3d154895ba3fda86e36890c53d6024ca6317daec00c5b02037f92e9189",
+      "size_bytes": 402441,
+      "license": "MIT",
+      "regenerable": true,
+      "generator": "scripts/corpus/generate-pdf.mjs --profile synthetic-pdf-scanned-5p",
+      "seed": 20261025,
+      "notes": "Image only; no text operators and no font objects."
+    },
+    {
+      "id": "synthetic-pdf-broken-xref",
+      "kind": "synthetic",
+      "format": "pdf",
+      "path": "test-corpus/synthetic/synthetic-pdf-broken-xref.pdf",
+      "sha256": "28166bd60c9cea50a645e26fa0a593f423fdf358825b3b4076e6ef167afd771f",
+      "size_bytes": 26698,
+      "license": "MIT",
+      "regenerable": true,
+      "generator": "scripts/corpus/generate-pdf.mjs --profile synthetic-pdf-broken-xref",
+      "seed": 20261025,
+      "notes": "Copy of synthetic-pdf-tr-10p with corrupted xref table offsets and startxref value; same size."
+    },
+    {
+      "id": "synthetic-pdf-truncated",
+      "kind": "synthetic",
+      "format": "pdf",
+      "path": "test-corpus/synthetic/synthetic-pdf-truncated.pdf",
+      "sha256": "11ed4d414c060486b91499e51c52be586fa678fe4f7b1fae5c302334fb5356b3",
+      "size_bytes": 4096,
+      "license": "MIT",
+      "regenerable": true,
+      "generator": "scripts/corpus/generate-pdf.mjs --profile synthetic-pdf-truncated",
+      "seed": 20261025,
+      "notes": "First 4096 bytes of synthetic-pdf-tr-10p; no body and no trailer."
+    },
+    {
+      "id": "synthetic-path-tr-long",
+      "kind": "synthetic",
+      "format": "pdf",
+      "path": "test-corpus/synthetic/Türkçe Klasör Çok Uzun Yol/İkinci Düzey Şiir Dinleti/Üçüncü Katman Öğleden Sonra/Ğüzel Şehir Işıkları Çağrı Öğretmen Ğüzel Şehir Işıkları Çağrı Öğretmen Ğüzel Şehir Işıkları Çağrı Öğretmen Ğüzelx/şiir defteri çağrı.pdf",
+      "sha256": "53205c4c14326ab6815f6b80a6890927d0ccf1f86c3836054cce793a0656eca3",
+      "size_bytes": 26698,
+      "license": "MIT",
+      "regenerable": true,
+      "generator": "scripts/corpus/generate-pdf.mjs --profile synthetic-path-tr-long",
+      "seed": 20261025,
+      "notes": "Folder chain with Turkish characters and spaces; relative path of 240 characters (target 240); absolute path = root + 240. With a root of at least 20 characters the absolute path exceeds 260.",
+      "duplicate_of": "synthetic-pdf-tr-10p"
+    }
+  ]
+}

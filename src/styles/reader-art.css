@@ -1,0 +1,179 @@
+/* reader-art.css — GENERATED FILE (scripts/sync-art.mjs). Do not edit by hand.
+ * Source: docs/design/north-star/reader-art.css (tools/gen-reader-art.mjs); icons art-v2/.
+ * Path prefix `../identity/art-v2/` -> `/art/`. Reader style rules: src/styles/reader.css.
+ */
+/* reader-art.css — GENERATED FILE (tools/gen-reader-art.mjs). Do not edit by hand.
+   16×16 multi-color icon sprites for the reader toolbar and panel tabs: per-theme URL tokens.
+   Same language as the sidebar sprites (theme-art.css `--bs-art-icon-*`); names do not collide. There are no sprites in the Minimal theme. */
+@property --bs-art-icon-arrowl{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-arrowr{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-x{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-chevd{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-panel{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-aa{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-markline{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-thumbs{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-toc{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-pagenote{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-region{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-quill{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-marker{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-spark{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-more{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-language{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-data{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-sound{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-timer{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-notebook{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-zoomin{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-zoomout{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-dropyellow{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-dropgreen{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-dropblue{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-droppink{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-droppurple{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-workshop{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-keys{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-import{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-check{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-you{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-apprentice{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-leave-note{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-hl-ul-solid{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-hl-ul-dotted{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-hl-ul-dashed{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-hl-ul-wavy{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-hl-ul-double{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-stitch-h{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-stitch-v{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-seal{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-cover-skin{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-menu-open{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-menu-shelf{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-menu-queue{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-menu-folder{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-menu-bin{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-menu-info{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-seal-local{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-seal-offline{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-seal-yours{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-prop-candle{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-prop-hourglass{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-prop-anvil{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-prop-scrolls{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-prop-vase{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-prop-ivy{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-prop-mug{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-prop-bookends{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-prop-owl{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-prop-catsit{syntax:'<url> | none';inherits:true;initial-value:none}
+
+:root[data-theme="smithy-night"]{
+  --bs-art-icon-arrowl:url(/art/night/icon-arrowl.png);
+  --bs-art-icon-arrowr:url(/art/night/icon-arrowr.png);
+  --bs-art-icon-x:url(/art/night/icon-x.png);
+  --bs-art-icon-chevd:url(/art/night/icon-chevd.png);
+  --bs-art-icon-panel:url(/art/night/icon-panel.png);
+  --bs-art-icon-aa:url(/art/night/icon-aa.png);
+  --bs-art-icon-markline:url(/art/night/icon-markline.png);
+  --bs-art-icon-thumbs:url(/art/night/icon-thumbs.png);
+  --bs-art-icon-toc:url(/art/night/icon-toc.png);
+  --bs-art-icon-pagenote:url(/art/night/icon-pagenote.png);
+  --bs-art-icon-region:url(/art/night/icon-region.png);
+  --bs-art-icon-quill:url(/art/night/icon-quill.png);
+  --bs-art-icon-marker:url(/art/night/icon-marker.png);
+  --bs-art-icon-spark:url(/art/night/icon-spark.png);
+  --bs-art-icon-more:url(/art/night/icon-more.png);
+  --bs-art-icon-language:url(/art/night/icon-language.png);
+  --bs-art-icon-data:url(/art/night/icon-data.png);
+  --bs-art-icon-sound:url(/art/night/icon-sound.png);
+  --bs-art-icon-timer:url(/art/night/icon-timer.png);
+  --bs-art-icon-notebook:url(/art/night/icon-notebook.png);
+  --bs-art-icon-zoomin:url(/art/night/icon-zoomin.png);
+  --bs-art-icon-zoomout:url(/art/night/icon-zoomout.png);
+  --bs-art-icon-dropyellow:url(/art/night/icon-dropyellow.png);
+  --bs-art-icon-dropgreen:url(/art/night/icon-dropgreen.png);
+  --bs-art-icon-dropblue:url(/art/night/icon-dropblue.png);
+  --bs-art-icon-droppink:url(/art/night/icon-droppink.png);
+  --bs-art-icon-droppurple:url(/art/night/icon-droppurple.png);
+  --bs-art-icon-workshop:url(/art/night/icon-workshop.png);
+  --bs-art-icon-keys:url(/art/night/icon-keys.png);
+  --bs-art-icon-import:url(/art/night/icon-import.png);
+  --bs-art-icon-check:url(/art/night/icon-check.png);
+  --bs-art-icon-you:url(/art/night/icon-you.png);
+  --bs-art-icon-apprentice:url(/art/night/icon-apprentice.png);
+  --bs-art-icon-leave-note:url(/art/night/icon-leave-note.png);
+  --bs-art-stitch-h:url(/art/night/stitch-t.png);
+  --bs-art-stitch-v:url(/art/night/stitch-l.png);
+  --bs-art-seal:url(/art/night/seal.png);
+  --bs-art-cover-skin:url(/art/night/cover-skin.png);
+  --bs-art-menu-open:url(/art/night/menu-open.png);
+  --bs-art-menu-shelf:url(/art/night/menu-shelf.png);
+  --bs-art-menu-queue:url(/art/night/menu-queue.png);
+  --bs-art-menu-folder:url(/art/night/menu-folder.png);
+  --bs-art-menu-bin:url(/art/night/menu-bin.png);
+  --bs-art-menu-info:url(/art/night/menu-info.png);
+}
+:root,:root[data-theme="smithy-day"]{
+  --bs-art-icon-arrowl:url(/art/day/icon-arrowl.png);
+  --bs-art-icon-arrowr:url(/art/day/icon-arrowr.png);
+  --bs-art-icon-x:url(/art/day/icon-x.png);
+  --bs-art-icon-chevd:url(/art/day/icon-chevd.png);
+  --bs-art-icon-panel:url(/art/day/icon-panel.png);
+  --bs-art-icon-aa:url(/art/day/icon-aa.png);
+  --bs-art-icon-markline:url(/art/day/icon-markline.png);
+  --bs-art-icon-thumbs:url(/art/day/icon-thumbs.png);
+  --bs-art-icon-toc:url(/art/day/icon-toc.png);
+  --bs-art-icon-pagenote:url(/art/day/icon-pagenote.png);
+  --bs-art-icon-region:url(/art/day/icon-region.png);
+  --bs-art-icon-quill:url(/art/day/icon-quill.png);
+  --bs-art-icon-marker:url(/art/day/icon-marker.png);
+  --bs-art-icon-spark:url(/art/day/icon-spark.png);
+  --bs-art-icon-more:url(/art/day/icon-more.png);
+  --bs-art-icon-language:url(/art/day/icon-language.png);
+  --bs-art-icon-data:url(/art/day/icon-data.png);
+  --bs-art-icon-sound:url(/art/day/icon-sound.png);
+  --bs-art-icon-timer:url(/art/day/icon-timer.png);
+  --bs-art-icon-notebook:url(/art/day/icon-notebook.png);
+  --bs-art-icon-zoomin:url(/art/day/icon-zoomin.png);
+  --bs-art-icon-zoomout:url(/art/day/icon-zoomout.png);
+  --bs-art-icon-dropyellow:url(/art/day/icon-dropyellow.png);
+  --bs-art-icon-dropgreen:url(/art/day/icon-dropgreen.png);
+  --bs-art-icon-dropblue:url(/art/day/icon-dropblue.png);
+  --bs-art-icon-droppink:url(/art/day/icon-droppink.png);
+  --bs-art-icon-droppurple:url(/art/day/icon-droppurple.png);
+  --bs-art-icon-workshop:url(/art/day/icon-workshop.png);
+  --bs-art-icon-keys:url(/art/day/icon-keys.png);
+  --bs-art-icon-import:url(/art/day/icon-import.png);
+  --bs-art-icon-check:url(/art/day/icon-check.png);
+  --bs-art-icon-you:url(/art/day/icon-you.png);
+  --bs-art-icon-apprentice:url(/art/day/icon-apprentice.png);
+  --bs-art-icon-leave-note:url(/art/day/icon-leave-note.png);
+  --bs-art-stitch-h:url(/art/day/stitch-t.png);
+  --bs-art-stitch-v:url(/art/day/stitch-l.png);
+  --bs-art-seal:url(/art/day/seal.png);
+  --bs-art-cover-skin:url(/art/day/cover-skin.png);
+  --bs-art-menu-open:url(/art/day/menu-open.png);
+  --bs-art-menu-shelf:url(/art/day/menu-shelf.png);
+  --bs-art-menu-queue:url(/art/day/menu-queue.png);
+  --bs-art-menu-folder:url(/art/day/menu-folder.png);
+  --bs-art-menu-bin:url(/art/day/menu-bin.png);
+  --bs-art-menu-info:url(/art/day/menu-info.png);
+}
+:root{
+  --bs-art-hl-ul-solid:url(/art/common/hl/ul-solid.png);
+  --bs-art-hl-ul-dotted:url(/art/common/hl/ul-dotted.png);
+  --bs-art-hl-ul-dashed:url(/art/common/hl/ul-dashed.png);
+  --bs-art-hl-ul-wavy:url(/art/common/hl/ul-wavy.png);
+  --bs-art-hl-ul-double:url(/art/common/hl/ul-double.png);
+  --bs-art-prop-candle:url(/art/common/props/candle.png);
+  --bs-art-prop-hourglass:url(/art/common/props/hourglass.png);
+  --bs-art-prop-anvil:url(/art/common/props/anvil.png);
+  --bs-art-prop-scrolls:url(/art/common/props/scrolls.png);
+  --bs-art-prop-vase:url(/art/common/props/vase.png);
+  --bs-art-prop-ivy:url(/art/common/props/ivy.png);
+  --bs-art-prop-mug:url(/art/common/props/mug.png);
+  --bs-art-prop-bookends:url(/art/common/props/bookends.png);
+  --bs-art-prop-owl:url(/art/common/props/owl.png);
+  --bs-art-prop-catsit:url(/art/common/props/catsit.png);
+}

@@ -1,0 +1,408 @@
+<!doctype html>
+<!--
+  Positive-control fixture for step 64 (ambience UI).
+  Implements the CURRENT product contract: if there is no setting, ambience is requested ON and waits in `ready`
+  (the ⋯ button has no `data-has`, the switch is off, the volume is low: 0.18); the first user gesture
+  (the click that opens the panel) starts the sound by itself. While on, the ⋯ button carries `data-has="1"`; the panel has
+  a `role="switch"` Ambience switch (`data-bs-amb-toggle`, `aria-checked`; `data-bs-amb-off` while on) and a `role=slider`
+  volume slider. Turning it off calls `stop()` on the sources and stores the preference as `false`. Ambience is APP-LEVEL:
+  leaving the reader does NOT cut the sound. No network (0 requests; synthesis).
+  Mutation: deleting the `[data-act="amb"]` node produces the `64.no-amb-control` signature.
+-->
+<html lang="en" data-theme="smithy-night">
+  <head>
+    <meta charset="utf-8" />
+    <title>U0.4d fixture 64 — ambience</title>
+    <style>
+      :root {
+        --bs-px: 2px;
+        --panel: #211a12;
+        --line: #3a2a18;
+        --ink: #e6b86f;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #16100a;
+        color: var(--ink);
+        font-family: system-ui, sans-serif;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .bs-rd-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 56px;
+        padding: 0 12px;
+        border-bottom: 1px solid var(--line);
+        background: var(--panel);
+      }
+      .bs-rd-bar button {
+        min-height: 32px;
+        min-width: 32px;
+        padding: 0 8px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: #2a2014;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+      .bs-rd-bar button[aria-pressed='true'] {
+        border-color: var(--ink);
+        background: #3a2a18;
+        color: #f4ecd8;
+      }
+      .bs-rd-view {
+        padding: 76px 24px 24px;
+      }
+      .bs-rd-page {
+        min-height: 480px;
+        padding: 24px;
+        background: #1d1810;
+        color: #d8d4cc;
+        font:
+          16px/1.7 Georgia,
+          'Times New Roman',
+          serif;
+      }
+      .bs-amb-pop {
+        position: fixed;
+        top: 64px;
+        right: 16px;
+        z-index: 12;
+        width: 280px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #2a2014;
+        color: #f4ecd8;
+        font:
+          13px/1.4 system-ui,
+          sans-serif;
+      }
+      .bs-amb-pop [role='radio'],
+      .bs-amb-pop button {
+        display: block;
+        width: 100%;
+        margin: 3px 0;
+        padding: 7px 8px;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        text-align: start;
+        cursor: pointer;
+      }
+      .bs-amb-pop [role='radio']:hover,
+      .bs-amb-pop [role='radio'][aria-checked='true'],
+      .bs-amb-pop button:hover {
+        border-color: var(--line);
+        background: #3a2a18;
+      }
+      .bs-amb-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      .bs-amb-row input[type='range'] {
+        flex: 1;
+      }
+      .bs-amb-chip {
+        position: fixed;
+        top: 64px;
+        left: 16px;
+        z-index: 11;
+        padding: 5px 10px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #2a2014;
+        color: var(--ink);
+        font:
+          600 12px/1.2 system-ui,
+          sans-serif;
+      }
+      .bs-lib {
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <section id="u64-reader">
+      <div class="bs-rd-bar" role="toolbar" aria-label="Reader toolbar">
+        <button type="button" data-bs-library aria-label="Back to library">‹</button>
+        <button type="button" data-act="amb" aria-haspopup="true">Ambience</button>
+        <button type="button" data-act="more" aria-label="More">⋯</button>
+      </div>
+      <div class="bs-rd-view">
+        <div class="bs-rd-page" data-bs-page>
+          <p>
+            The forge is warm, the rain is soft on the workshop roof, and the pages turn without
+            hurry.
+          </p>
+        </div>
+      </div>
+      <div class="bs-amb-pop" data-bs-amb-panel role="dialog" aria-label="Ambience" hidden>
+        <button
+          type="button"
+          role="switch"
+          aria-checked="false"
+          aria-label="Ambience on or off"
+          data-bs-amb-toggle
+        >
+          Off
+        </button>
+        <p class="bs-amb-confirm" role="status" aria-live="polite" hidden></p>
+        <div class="bs-amb-row">
+          <label for="u64-vol">Volume</label>
+          <input
+            id="u64-vol"
+            type="range"
+            role="slider"
+            data-bs-amb-volume
+            min="0"
+            max="1"
+            step="0.05"
+            value="0.18"
+            aria-label="Volume"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section id="u64-library" class="bs-lib" hidden>
+      <p>Library</p>
+    </section>
+
+    <script>
+      (function () {
+        'use strict';
+        // Fake Web Audio: the step observer wraps this class (running / start / stop / close are counted).
+        class FakeNode {
+          connect() {
+            return this;
+          }
+          disconnect() {}
+        }
+        class FakeGain extends FakeNode {
+          constructor() {
+            super();
+            this.gain = {
+              value: 0,
+              setTargetAtTime() {},
+              linearRampToValueAtTime() {},
+            };
+          }
+        }
+        class FakeSource extends FakeNode {
+          constructor() {
+            super();
+            this.__started = false;
+            this.__stopped = false;
+          }
+          start() {
+            this.__started = true;
+          }
+          stop() {
+            this.__stopped = true;
+          }
+        }
+        class FakeOscillator extends FakeSource {}
+        class FakeAudioContext {
+          constructor() {
+            this.state = 'suspended';
+            this.currentTime = 0;
+            this.sampleRate = 48000;
+            this.destination = new FakeNode();
+          }
+          resume() {
+            this.state = 'running';
+            return Promise.resolve();
+          }
+          suspend() {
+            this.state = 'suspended';
+            return Promise.resolve();
+          }
+          close() {
+            this.state = 'closed';
+            return Promise.resolve();
+          }
+          createGain() {
+            return new FakeGain();
+          }
+          createBufferSource() {
+            return new FakeSource();
+          }
+          createOscillator() {
+            return new FakeOscillator();
+          }
+          createBiquadFilter() {
+            return new FakeNode();
+          }
+          createBuffer() {
+            return {
+              getChannelData() {
+                return new Float32Array(1024);
+              },
+            };
+          }
+        }
+        window.AudioContext = FakeAudioContext;
+
+        var reader = document.getElementById('u64-reader');
+        var library = document.getElementById('u64-library');
+        var button = document.querySelector('[data-act="amb"]');
+        var panel = document.querySelector('[data-bs-amb-panel]');
+        var more = document.querySelector('[data-act="more"]');
+        var toggle = document.querySelector('[data-bs-amb-toggle]');
+        var confirmLine = document.querySelector('.bs-amb-confirm');
+        var volumeInput = document.querySelector('[data-bs-amb-volume]');
+        var engine = { ctx: null, sources: [], running: false, kind: null };
+        var volume = 0.18;
+        // New default: if there is no setting, ON is requested; a stored `false` stays off.
+        var wanted = true;
+        try {
+          wanted = window.localStorage.getItem('u64.enabled') !== 'false';
+        } catch (error) {
+          /* if localStorage is restricted on file://, the default stays ON */
+        }
+
+        function remember(enabled) {
+          try {
+            window.localStorage.setItem('u64.enabled', enabled ? 'true' : 'false');
+          } catch (error) {
+            /* without storage, in-session behaviour is enough */
+          }
+        }
+
+        function setView(view) {
+          try {
+            var url = new URL(window.location.href);
+            if (view === null) url.searchParams.delete('view');
+            else url.searchParams.set('view', view);
+            window.history.replaceState(null, '', url.href);
+          } catch (error) {
+            /* if replaceState is restricted on file://, the URL does not change */
+          }
+        }
+
+        function syncState() {
+          if (engine.running) {
+            more.setAttribute('data-has', '1');
+            toggle.setAttribute('aria-checked', 'true');
+            toggle.setAttribute('data-bs-amb-off', '');
+            toggle.textContent = 'On';
+          } else {
+            more.removeAttribute('data-has');
+            toggle.setAttribute('aria-checked', 'false');
+            toggle.removeAttribute('data-bs-amb-off');
+            toggle.textContent = 'Off';
+            confirmLine.hidden = true;
+          }
+        }
+
+        function start(kind) {
+          if (engine.ctx === null) engine.ctx = new window.AudioContext();
+          engine.ctx.resume();
+          var gain = engine.ctx.createGain();
+          gain.gain.value = volume;
+          var source = engine.ctx.createBufferSource();
+          source.connect(gain);
+          gain.connect(engine.ctx.destination);
+          source.buffer = engine.ctx.createBuffer(1, 1024, 48000);
+          source.loop = true;
+          source.start();
+          engine.sources.push(source);
+          engine.running = true;
+          engine.kind = kind;
+          confirmLine.hidden = false;
+          confirmLine.textContent = 'Ambience: ' + kind;
+          setTimeout(function () {
+            confirmLine.hidden = true;
+          }, 3000);
+          syncState();
+        }
+
+        function stopAudio() {
+          for (const source of engine.sources) {
+            try {
+              source.stop();
+            } catch (error) {
+              /* stopped */
+            }
+          }
+          engine.sources = [];
+          engine.running = false;
+          engine.kind = null;
+          syncState();
+        }
+
+        // When the user turns it off: it falls silent and the preference stays PERSISTENTLY `false`.
+        function turnOff() {
+          wanted = false;
+          remember(false);
+          stopAudio();
+        }
+
+        // The first user gesture plays `ready`: the click that opens the control is that gesture too.
+        document.addEventListener(
+          'pointerdown',
+          function (event) {
+            if (!wanted || engine.running) return;
+            var target = event.target;
+            if (target && target.closest && target.closest('[data-bs-amb-toggle]')) {
+              return;
+            }
+            start('forge');
+          },
+          true,
+        );
+
+        button.addEventListener('click', function () {
+          panel.hidden = !panel.hidden;
+        });
+
+        panel.addEventListener('click', function (event) {
+          var target = event.target.closest('[data-bs-amb-toggle]');
+          if (target === null) return;
+          if (engine.running) {
+            turnOff();
+            return;
+          }
+          wanted = true;
+          remember(true);
+          start('forge');
+        });
+
+        volumeInput.addEventListener('input', function () {
+          volume = Number(volumeInput.value);
+        });
+
+        document.querySelector('[data-bs-library]').addEventListener('click', function () {
+          // Ambience is app-level: leaving the reader does NOT cut the sound.
+          reader.hidden = true;
+          library.hidden = false;
+          setView('library');
+        });
+
+        setView('reader');
+      })();
+    </script>
+  </body>
+</html>

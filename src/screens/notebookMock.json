@@ -1,0 +1,379 @@
+{
+  "pages": [
+    {
+      "id": "mp_ahab",
+      "kind": "concept",
+      "subkind": "person",
+      "title": "Ahab",
+      "slug": "ahab",
+      "aliases": ["Kaptan Ahab"],
+      "book_ids": ["b02"],
+      "created_at": "2026-11-03T08:00:00Z",
+      "updated_at": "2026-11-11T09:30:00Z",
+      "lines": [
+        {
+          "id": "ln_ahab_1",
+          "author": "apprentice",
+          "text": "Ahab captains the Pequod; his pursuit of the whale drives the voyage.",
+          "citations": [
+            {
+              "source_kind": "book",
+              "book_id": "b02",
+              "page": 42,
+              "quote": "Ahab is the captain of the Pequod."
+            }
+          ]
+        },
+        {
+          "id": "ln_ahab_2",
+          "author": "user",
+          "text": "I read this as a study of obsession, not revenge.",
+          "citations": []
+        },
+        {
+          "id": "ln_ahab_3",
+          "author": "apprentice",
+          "text": "He names the whale as the cause, but the crew sees the cost.",
+          "citations": [
+            {
+              "source_kind": "book",
+              "book_id": "b02",
+              "page": 132,
+              "quote": "All my means are sane, my motive and my object mad."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mp_whale",
+      "kind": "concept",
+      "subkind": "term",
+      "title": "White Whale",
+      "slug": "white-whale",
+      "aliases": ["Moby Dick"],
+      "book_ids": ["b02"],
+      "created_at": "2026-11-03T08:05:00Z",
+      "updated_at": "2026-11-10T18:10:00Z",
+      "lines": [
+        {
+          "id": "ln_whale_1",
+          "author": "user",
+          "text": "The whale is less a creature than a mirror for [[Ahab]].",
+          "citations": [
+            {
+              "source_kind": "book",
+              "book_id": "b02",
+              "page": 158,
+              "quote": "The whale is a symbol of the unconquerable."
+            }
+          ]
+        },
+        {
+          "id": "ln_whale_2",
+          "author": "apprentice",
+          "text": "Keep the page and the sea voyage together; both return to this image.",
+          "citations": [
+            {
+              "source_kind": "annotation",
+              "annotation_id": "n02",
+              "quote": "It is not down on any map; true places never are."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mp_pequod",
+      "kind": "concept",
+      "subkind": "term",
+      "title": "The Pequod",
+      "slug": "the-pequod",
+      "aliases": [],
+      "book_ids": ["b02"],
+      "created_at": "2026-11-04T07:40:00Z",
+      "updated_at": "2026-11-09T13:20:00Z",
+      "lines": [
+        {
+          "id": "ln_pequod_1",
+          "author": "apprentice",
+          "text": "The ship is the small world where the argument about the whale happens.",
+          "citations": [
+            {
+              "source_kind": "book",
+              "book_id": "b02",
+              "page": 67,
+              "quote": "The Pequod was a ship of the old school."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mp_sea",
+      "kind": "thread",
+      "subkind": null,
+      "title": "Sea and voyages",
+      "slug": "sea-and-voyages",
+      "aliases": [],
+      "book_ids": ["b02", "b01"],
+      "created_at": "2026-11-01T10:00:00Z",
+      "updated_at": "2026-11-08T19:45:00Z",
+      "lines": [
+        {
+          "id": "ln_sea_1",
+          "author": "user",
+          "text": "The sea keeps returning in my reading: [[Ahab]] and the [[White Whale]] first, then quieter journeys.",
+          "citations": []
+        },
+        {
+          "id": "ln_sea_2",
+          "author": "apprentice",
+          "text": "This thread collects books where distance changes the people who travel.",
+          "citations": [
+            {
+              "source_kind": "book",
+              "book_id": "b01",
+              "page": 18,
+              "quote": "The sea is a place where people become unknown to themselves."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mp_moby",
+      "kind": "book",
+      "subkind": null,
+      "title": "Moby Dick",
+      "slug": "moby-dick",
+      "aliases": [],
+      "book_ids": ["b02"],
+      "created_at": "2026-10-30T09:00:00Z",
+      "updated_at": "2026-11-07T21:05:00Z",
+      "lines": [
+        {
+          "id": "ln_moby_1",
+          "author": "user",
+          "text": "Read the first chapters slowly; the voice is doing more than introducing a voyage.",
+          "citations": [
+            {
+              "source_kind": "book",
+              "book_id": "b02",
+              "page": 1,
+              "quote": "Call me Ishmael."
+            }
+          ]
+        },
+        {
+          "id": "ln_moby_2",
+          "author": "user",
+          "text": "Link this book page to the character page for [[Ahab]].",
+          "citations": []
+        }
+      ]
+    },
+    {
+      "id": "mp_valjean",
+      "kind": "concept",
+      "subkind": "person",
+      "title": "Jean Valjean",
+      "slug": "jean-valjean",
+      "aliases": ["Valjean"],
+      "book_ids": ["b01"],
+      "created_at": "2026-10-29T12:30:00Z",
+      "updated_at": "2026-11-06T11:25:00Z",
+      "lines": [
+        {
+          "id": "ln_valjean_1",
+          "author": "apprentice",
+          "text": "A life remade by one act of mercy; the name changes, the person tries to.",
+          "citations": [
+            {
+              "source_kind": "book",
+              "book_id": "b01",
+              "page": 22,
+              "quote": "He had escaped from a world of misery."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mp_journal",
+      "kind": "journal",
+      "subkind": null,
+      "title": "Reading journal",
+      "slug": "reading-journal",
+      "aliases": [],
+      "book_ids": [],
+      "created_at": "2026-11-01T21:00:00Z",
+      "updated_at": "2026-11-11T21:40:00Z",
+      "lines": [
+        {
+          "id": "ln_journal_1",
+          "author": "user",
+          "text": "2026-11-10 — Read two chapters by the window; the lamp was enough.",
+          "citations": []
+        },
+        {
+          "id": "ln_journal_2",
+          "author": "apprentice",
+          "text": "The same map passage came back today.",
+          "citations": [
+            {
+              "source_kind": "annotation",
+              "annotation_id": "n02",
+              "quote": "It is not down on any map; true places never are."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mp_self",
+      "kind": "profile",
+      "subkind": null,
+      "title": "Reading self",
+      "slug": "reading-self",
+      "aliases": [],
+      "book_ids": [],
+      "created_at": "2026-10-27T08:15:00Z",
+      "updated_at": "2026-11-05T16:00:00Z",
+      "lines": [
+        {
+          "id": "ln_self_1",
+          "author": "user",
+          "text": "I return to sea books when I need quiet, and to long novels when I need company.",
+          "citations": []
+        },
+        {
+          "id": "ln_self_2",
+          "author": "user",
+          "text": "This belongs with [[Sea and voyages]].",
+          "citations": []
+        }
+      ]
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "sg_append_ahab",
+      "kind": "append_line",
+      "page_id": "mp_ahab",
+      "base_rev": 3,
+      "created_at": "2026-11-11T10:00:00Z",
+      "ops": {
+        "op": "append_line",
+        "page_id": "mp_ahab",
+        "line": {
+          "text": "Ahab's obsession is less about the whale than about being seen.",
+          "citations": [
+            {
+              "source_kind": "book",
+              "book_id": "b02",
+              "locator_json": "{\"v\":1,\"type\":\"epub\",\"page\":132}",
+              "quote": "All my means are sane, my motive and my object mad."
+            }
+          ]
+        }
+      },
+      "manifest": {
+        "reason": "The passage returns in your highlights for this page.",
+        "sources": [
+          {
+            "kind": "book",
+            "book_id": "b02",
+            "page": 132,
+            "quote": "All my means are sane, my motive and my object mad."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sg_create_lighthouse",
+      "kind": "create_page",
+      "page_id": null,
+      "base_rev": null,
+      "created_at": "2026-11-11T10:05:00Z",
+      "ops": {
+        "op": "create_page",
+        "page_id": "mp_lighthouse_draft",
+        "kind": "concept",
+        "subkind": "term",
+        "title": "Lighthouse",
+        "book_id": "b02",
+        "aliases": [],
+        "lines": [
+          {
+            "text": "A fixed light that makes the night readable; [[Ahab]] keeps returning to it.",
+            "citations": [
+              {
+                "source_kind": "book",
+                "book_id": "b02",
+                "locator_json": "{\"v\":1,\"type\":\"epub\",\"page\":200}",
+                "quote": "A light that does not move is still a kind of promise."
+              }
+            ]
+          }
+        ]
+      },
+      "manifest": {
+        "reason": "The image appears in three separate notes.",
+        "sources": [
+          {
+            "kind": "book",
+            "book_id": "b02",
+            "page": 200,
+            "quote": "A light that does not move is still a kind of promise."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sg_edit_ahab",
+      "kind": "edit_line",
+      "page_id": "mp_ahab",
+      "base_rev": 3,
+      "created_at": "2026-11-11T10:10:00Z",
+      "ops": {
+        "op": "edit_line",
+        "page_id": "mp_ahab",
+        "line_id": "ln_ahab_1",
+        "before": "Ahab captains the Pequod; his pursuit of the whale drives the voyage.",
+        "text": "Ahab captains the Pequod; his pursuit of the whale drives the whole voyage.",
+        "citations": [
+          {
+            "source_kind": "book",
+            "book_id": "b02",
+            "locator_json": "{\"v\":1,\"type\":\"epub\",\"page\":42}",
+            "quote": "Ahab is the captain of the Pequod."
+          }
+        ]
+      },
+      "manifest": {
+        "reason": "Small wording correction for the source line.",
+        "sources": [
+          {
+            "kind": "book",
+            "book_id": "b02",
+            "page": 42,
+            "quote": "Ahab is the captain of the Pequod."
+          }
+        ]
+      }
+    }
+  ],
+  "backups": [
+    {
+      "name": "booksmith-2026-11-10-120000.db",
+      "created_at": "2026-11-10T12:00:00Z",
+      "rows": 14
+    },
+    {
+      "name": "booksmith-2026-11-09-200000.db",
+      "created_at": "2026-11-09T20:00:00Z",
+      "rows": 9
+    }
+  ]
+}

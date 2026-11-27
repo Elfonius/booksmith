@@ -1,0 +1,264 @@
+<!doctype html>
+<!--
+  Positive-control fixture for step 51 (search bar controls).
+  Implements the EXPECTED behaviour: the magnifier opens/closes search; typing and Enter gives results; the glyphs of the
+  back/forward/close buttons are visible and work on a real click; the bar does not cover the page title.
+  Product selectors are used verbatim (u-controls.test.mjs and the UI-phase step run the same claims).
+  No external resources (0 network requests).
+-->
+<html lang="en" data-theme="smithy-day" data-style="smithy" data-layout="full" data-height="tall">
+  <head>
+    <meta charset="utf-8" />
+    <title>U0.4 fixture 51 — search controls</title>
+    <style>
+      :root {
+        --bs-px: 2px;
+        --surface: #f2ead8;
+        --page: #fbf7ec;
+        --ink: #2b2118;
+        --line: #b7a887;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: var(--surface);
+        color: var(--ink);
+        font-family: Georgia, 'Times New Roman', serif;
+      }
+      .bs-rd-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 56px;
+        padding: 0 16px;
+      }
+      .bs-rd-tb {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .bs-rd-tb:hover {
+        background: rgb(0 0 0 / 7%);
+      }
+      .bs-rd-tb svg {
+        display: block;
+        width: 16px;
+        height: 16px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .bs-rd-stage {
+        position: relative;
+        height: calc(100% - 56px);
+      }
+      .bs-rd-view {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        padding: 120px 32px 32px;
+        background: var(--page);
+      }
+      .bs-rd-view h2 {
+        margin: 0 0 20px;
+        font-size: 26px;
+      }
+      .bs-rd-view p {
+        max-width: 34em;
+        margin: 0 0 14px;
+        font-size: 17px;
+        line-height: 1.6;
+      }
+      .bs-rd-search {
+        position: absolute;
+        top: 8px;
+        right: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 44px;
+        padding: 0 8px;
+        background: #fffdf7;
+        box-shadow:
+          0 0 0 2px rgb(43 33 24 / 18%),
+          0 2px 6px rgb(0 0 0 / 12%);
+      }
+      .bs-rd-search[hidden] {
+        display: none;
+      }
+      .bs-rd-search-input {
+        width: 180px;
+        height: 28px;
+        padding: 0 8px;
+        border: 0;
+        outline: 1px solid var(--line);
+        background: #fff;
+        color: var(--ink);
+        font:
+          15px/1 Georgia,
+          serif;
+      }
+      .bs-rd-search-count {
+        min-width: 96px;
+        font:
+          600 14px/1 Georgia,
+          serif;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bs-rd-bar" role="toolbar" aria-label="Reader toolbar">
+      <button
+        type="button"
+        class="bs-rd-tb"
+        data-act="search"
+        aria-label="Search"
+        title="Search"
+        aria-haspopup="dialog"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="M16 16l4.5 4.5" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="bs-rd-stage">
+      <div class="bs-rd-view" role="document" tabindex="0" aria-label="Chapter One">
+        <h2 data-bs-page-heading>Chapter One</h2>
+        <p class="bs-text-layer">
+          <span
+            >Alice was beginning to get very tired of sitting by her sister on the bank, and of
+            having nothing to do: once or twice she had peeped into the book her sister was reading,
+            but it had no pictures or conversations in it.</span
+          >
+        </p>
+        <p class="bs-text-layer">
+          <span
+            >So she was considering in her own mind whether the pleasure of making a daisy-chain
+            would be worth the trouble, when suddenly a White Rabbit with pink eyes ran close by
+            her.</span
+          >
+        </p>
+      </div>
+
+      <div class="bs-rd-search" data-bs-search-bar role="search" aria-label="Search" hidden>
+        <input
+          class="bs-rd-search-input"
+          data-bs-search-input
+          type="search"
+          autocomplete="off"
+          aria-label="Search"
+          placeholder="Search"
+        />
+        <span class="bs-rd-search-count" data-bs-search-count aria-live="polite"></span>
+        <button
+          type="button"
+          class="bs-rd-tb"
+          data-bs-search-prev
+          aria-label="Previous match"
+          title="Previous match"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+        </button>
+        <button
+          type="button"
+          class="bs-rd-tb"
+          data-bs-search-next
+          aria-label="Next match"
+          title="Next match"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </button>
+        <button
+          type="button"
+          class="bs-rd-tb"
+          data-bs-search-close
+          aria-label="Close search"
+          title="Close search"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        'use strict';
+        var bar = document.querySelector('[data-bs-search-bar]');
+        var input = document.querySelector('[data-bs-search-input]');
+        var count = document.querySelector('[data-bs-search-count]');
+        var text = document.querySelector('.bs-rd-view').textContent.toLowerCase();
+        var hits = 0;
+        var index = 0;
+
+        function open() {
+          bar.hidden = false;
+          input.focus();
+        }
+        function close() {
+          bar.hidden = true;
+          count.textContent = '';
+        }
+        function paint() {
+          count.textContent =
+            hits === 0 ? '0 / 0 matches' : String(index + 1) + ' / ' + String(hits) + ' matches';
+        }
+        function compute() {
+          var needle = input.value.trim().toLowerCase();
+          hits = 0;
+          if (needle !== '') {
+            var at = text.indexOf(needle);
+            while (at >= 0) {
+              hits += 1;
+              at = text.indexOf(needle, at + needle.length);
+            }
+          }
+          index = 0;
+          paint();
+        }
+
+        document.querySelector('[data-act="search"]').addEventListener('click', function () {
+          if (bar.hidden) open();
+          else close();
+        });
+        document.querySelector('[data-bs-search-close]').addEventListener('click', close);
+        document.querySelector('[data-bs-search-prev]').addEventListener('click', function () {
+          if (hits > 0) {
+            index = (index + hits - 1) % hits;
+            paint();
+          }
+        });
+        document.querySelector('[data-bs-search-next]').addEventListener('click', function () {
+          if (hits > 0) {
+            index = (index + 1) % hits;
+            paint();
+          }
+        });
+        input.addEventListener('input', compute);
+        input.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter') {
+            event.preventDefault();
+            compute();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

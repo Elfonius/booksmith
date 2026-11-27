@@ -1,0 +1,62 @@
+/*
+ * pagehead.css — shared page heading plate (Notes, Bookmarks, Collections, Notebook, Stats).
+ *
+ * Pixel heading + second-level subheading, plate ground + 1 px shadow frame (North Star `.mi-head-t`). Only
+ * --bs-* tokens. The heading size comes from a SINGLE rule: `shell.css` `--bs-font-size-pagehead` (pixel-1 at compact
+ * width or short height, otherwise pixel-2); size is not chosen per screen. The subheading is not hidden but wraps;
+ * in Minimal there is no plate (heading + subheading stacked).
+ */
+
+.bs-pagehead {
+  flex: none;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: calc(var(--bs-px) * 1) calc(var(--bs-px) * 6);
+}
+
+.bs-pagehead-title {
+  font: var(--bs-font-display-weight) var(--bs-font-size-pagehead) / 1 var(--bs-font-display);
+  letter-spacing: var(--bs-font-display-tracking);
+  color: var(--bs-color-text);
+  white-space: nowrap;
+}
+
+.bs-pagehead-sub {
+  color: var(--bs-color-text-secondary);
+  font-size: var(--bs-font-size-ui-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.bs-pagehead-sub:empty {
+  display: none;
+}
+
+html[data-style='smithy'] .bs-pagehead {
+  padding: calc(var(--bs-px) * 3) calc(var(--bs-px) * 7);
+  background: var(--bs-color-surface);
+  box-shadow:
+    inset 0 var(--bs-border-width) 0 var(--bs-color-shade-1),
+    inset 0 calc(var(--bs-border-width) * -1) 0 var(--bs-color-border),
+    0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+}
+
+html[data-style='minimal'] .bs-pagehead {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--bs-space-1);
+}
+
+html[data-style='minimal'] .bs-pagehead-title {
+  font: var(--bs-font-display-weight) var(--bs-font-size-headline) / var(--bs-line-height-tight)
+    var(--bs-font-display);
+}
+
+/*
+ * The decorative scene mark beside the heading (the Stats forge) is the first thing to fade in a short window (priority: "decor first, then
+ * spacing"): the 48 art-pixel square is hidden so the heading plate does not steal room from the body on a short screen.
+ */
+html[data-height='short'] .bs-pagehead .bs-sprite-anim {
+  display: none;
+}

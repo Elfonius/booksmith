@@ -1,0 +1,325 @@
+/*
+ * First-launch welcome. Only --bs-* tokens. The surface is `bs-dialog bs-panel` + `bs-dlg-in bs-stitcher`
+ * (Smithy: leather frame + parchment body; Minimal: flat surface). Theme/language choice is Personalize's `RadioGroup`
+ * (the `bs-pers-panel` shell brings the frame/plaque rules; here the panel background and width are disabled).
+ */
+
+html[data-style] .bs-dialog.bs-panel.bs-onb {
+  max-width: calc(var(--bs-px) * 300);
+  width: min(calc(100vw - var(--bs-space-16)), calc(var(--bs-px) * 300));
+  max-height: calc(100vh - var(--bs-space-16));
+}
+
+.bs-onb-in {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 5);
+  min-width: 0;
+  /*
+   * The container (`.bs-onb`) is limited to 100vh - space-16 and has its own frame/padding: the inner body (`.bs-onb-body`) scrolls on a separate
+   * row, the bottom action bar (`.bs-onb-acts`) stays fixed outside and never covers any control.
+   */
+  max-height: calc(100vh - var(--bs-space-16) - calc(var(--bs-px) * 14));
+  overflow: hidden;
+}
+
+.bs-onb-body {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 5);
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+}
+
+/* In Minimal themes the default shadow curtain stays too translucent, so this prevents buttons in the background from showing through. */
+html[data-theme='minimal-light'] .bs-onb::backdrop {
+  background: color-mix(in srgb, var(--bs-color-text) 38%, transparent);
+  opacity: 1;
+  backdrop-filter: blur(calc(var(--bs-px) * 2));
+}
+
+html[data-theme='minimal-dark'] .bs-onb::backdrop {
+  background: color-mix(in srgb, var(--bs-color-bg) 72%, transparent);
+  opacity: 1;
+  backdrop-filter: blur(calc(var(--bs-px) * 2));
+}
+
+html[data-style='smithy'] .bs-onb-in {
+  padding: calc(var(--bs-px) * 8) calc(var(--bs-px) * 9) calc(var(--bs-px) * 7);
+}
+
+html[data-style='minimal'] .bs-onb-in {
+  padding: calc(var(--bs-px) * 8) calc(var(--bs-px) * 9);
+}
+
+/* Step indicator: three numbered markers; the current step is `aria-current`. */
+.bs-onb-steps {
+  display: flex;
+  gap: calc(var(--bs-px) * 6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bs-onb-step {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 2);
+  min-width: 0;
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+}
+
+.bs-onb-step[aria-current='step'] {
+  color: var(--bs-color-text);
+  font-weight: var(--bs-font-weight-semibold);
+}
+
+.bs-onb-sn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: calc(var(--bs-px) * 10);
+  height: calc(var(--bs-px) * 10);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border-strong);
+  border-radius: var(--bs-radius-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.bs-onb-step[aria-current='step'] .bs-onb-sn {
+  background: var(--bs-color-accent);
+  color: var(--bs-color-on-accent);
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+}
+
+.bs-onb-step[data-done='1'] .bs-onb-sn {
+  color: var(--bs-color-accent-text);
+}
+
+.bs-onb-sn .bs-svg {
+  width: 70%;
+  height: 70%;
+  stroke-width: 2.4;
+}
+
+html[data-style='smithy'] .bs-onb-sn {
+  border-radius: 0;
+}
+
+.bs-onb-sl {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/*
+ * Winter scene (Smithy, step 1): integer scale, centered; a wood+iron 9-slice frame (408x280) wraps the scene
+ * (384x256) at the same `--bs-onb-u` scale. In the Minimal theme neither scene nor frame is drawn.
+ */
+.bs-onb-scene {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.bs-onb-frame {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  padding: calc(var(--bs-onb-u) * 12);
+  width: calc(var(--bs-onb-u) * 408);
+  height: calc(var(--bs-onb-u) * 280);
+  box-sizing: border-box;
+}
+
+.bs-onb-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--bs-art-welcome-frame);
+  background-position:
+    left top,
+    right top,
+    left bottom,
+    right bottom,
+    calc(var(--bs-onb-u) * 28) top,
+    calc(var(--bs-onb-u) * 28) bottom,
+    left calc(var(--bs-onb-u) * 28),
+    right calc(var(--bs-onb-u) * 28);
+  background-size:
+    calc(var(--bs-onb-u) * 28) calc(var(--bs-onb-u) * 28),
+    calc(var(--bs-onb-u) * 28) calc(var(--bs-onb-u) * 28),
+    calc(var(--bs-onb-u) * 28) calc(var(--bs-onb-u) * 28),
+    calc(var(--bs-onb-u) * 28) calc(var(--bs-onb-u) * 28),
+    calc(var(--bs-onb-u) * 32) calc(var(--bs-onb-u) * 12),
+    calc(var(--bs-onb-u) * 32) calc(var(--bs-onb-u) * 12),
+    calc(var(--bs-onb-u) * 12) calc(var(--bs-onb-u) * 32),
+    calc(var(--bs-onb-u) * 12) calc(var(--bs-onb-u) * 32);
+  background-repeat:
+    no-repeat, no-repeat, no-repeat, no-repeat, repeat-x, repeat-x, repeat-y, repeat-y;
+  image-rendering: pixelated;
+}
+
+.bs-onb-scene .bs-ws {
+  align-self: center;
+}
+
+.bs-onb-mark {
+  display: flex;
+  justify-content: center;
+  padding: calc(var(--bs-px) * 4) 0;
+}
+
+.bs-onb-mark .bs-se-logo {
+  width: calc(var(--bs-px) * 34);
+  height: calc(var(--bs-px) * 34);
+}
+
+.bs-onb-h {
+  margin: 0;
+  color: var(--bs-color-text);
+  outline: none;
+}
+
+html[data-style='smithy'] .bs-onb-h {
+  font: var(--bs-font-display-weight) var(--bs-font-size-pixel-2) / var(--bs-line-height-tight)
+    var(--bs-font-display);
+  letter-spacing: var(--bs-font-display-tracking);
+}
+
+html[data-style='minimal'] .bs-onb-h {
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-title) / var(--bs-line-height-tight)
+    var(--bs-font-reading);
+}
+
+.bs-onb-h:focus,
+.bs-onb-h:focus-visible {
+  /* The heading takes focus only to announce the step; it is not interactive, no focus ring is drawn. */
+  outline: none;
+  box-shadow: none;
+}
+
+.bs-onb-p {
+  margin: 0;
+  color: var(--bs-color-text);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+/* Step 2: the Personalize shell is reset (no background, stitch, fixed width); themes are four thumbnails in one row. */
+html[data-style] .bs-onb-pick.bs-pers-panel {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  gap: calc(var(--bs-px) * 6);
+}
+
+.bs-onb-pick .bs-pers-themes {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.bs-onb-pick .bs-pers-chips {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: calc(var(--bs-px) * 130);
+}
+
+/*
+ * The theme card name is not clipped: on the selected card the ember bead narrowed the name row ("Smithy · Da"); the name wraps to a
+ * second line if needed, no truncation.
+ */
+.bs-onb-pick .bs-pers-n {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.bs-onb-pick .bs-pers-o .bs-mi-th-scene {
+  background-size: calc(var(--bs-px) * 192) calc(var(--bs-px) * 128);
+  background-position: right calc(var(--bs-px) * -2) top calc(var(--bs-px) * -8);
+}
+
+.bs-onb-pick .bs-pers-o .bs-mi-th {
+  height: calc(var(--bs-px) * 22);
+}
+
+/* Step 3 */
+.bs-onb-add {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--bs-px) * 5);
+}
+
+.bs-onb-add-btns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--bs-px) * 4);
+}
+
+.bs-onb-drop {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  gap: calc(var(--bs-px) * 4);
+  margin: 0;
+  padding: calc(var(--bs-px) * 6) calc(var(--bs-px) * 6);
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+  border: calc(var(--bs-border-width) * 2) dashed var(--bs-color-border-strong);
+}
+
+html[data-style='minimal'] .bs-onb-drop {
+  border-radius: var(--bs-radius-md);
+}
+
+.bs-onb-drop .bs-svg {
+  flex: none;
+  width: calc(var(--bs-px) * 12);
+  height: calc(var(--bs-px) * 12);
+}
+
+.bs-onb-priv {
+  margin: 0;
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+.bs-onb-acts {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: calc(var(--bs-px) * 4);
+  padding-top: calc(var(--bs-px) * 3);
+  border-top: var(--bs-border-width) solid var(--bs-color-border);
+}
+
+.bs-onb-acts-l,
+.bs-onb-acts-r {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: calc(var(--bs-px) * 4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bs-onb[open] {
+    animation: bs-onb-in var(--bs-motion-fast) var(--bs-ease-standard) both;
+  }
+}
+
+@keyframes bs-onb-in {
+  from {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,176 @@
+<!doctype html>
+<!--
+  Positive-control fixture for step 58 (reader progress bar).
+  Implements the EXPECTED behaviour (the `wireSlider` contract in the North Star `views/reader.js`): role=slider,
+  aria-valuemin/max/now/valuetext; a REAL click and drag change the page; on the focused bar
+  ArrowLeft/Right move +-1, Home/End go to the ends; the hit area is >= 24x24 css px via `::after`.
+  No external resources (0 network requests).
+-->
+<html lang="en" data-theme="smithy-night">
+  <head>
+    <meta charset="utf-8" />
+    <title>U0.4c fixture 58 — progress track</title>
+    <style>
+      :root {
+        --bs-px: 2px;
+        --ink: #e6b86f;
+        --track: #3a2a18;
+        --fill: #b8863f;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #16100a;
+        color: var(--ink);
+        font-family: system-ui, sans-serif;
+      }
+      .rd-foot {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 96px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        background: #211a12;
+        border-top: 2px solid var(--track);
+      }
+      .rd-info {
+        padding: 8px 16px 0;
+        font:
+          600 13px/1.4 system-ui,
+          sans-serif;
+        color: #d8d4cc;
+      }
+      .rd-track {
+        position: absolute;
+        left: 24px;
+        right: 24px;
+        bottom: 24px;
+        height: 8px;
+        background: var(--track);
+        outline: none;
+        cursor: pointer;
+        touch-action: none;
+      }
+      /* Real hit area: the line stays thin, the target is >= 24 css px (WCAG 2.5.8). */
+      .rd-track::after {
+        content: '';
+        position: absolute;
+        inset: -9px 0;
+      }
+      .rd-track:focus-visible {
+        box-shadow: 0 0 0 2px #e6b86f;
+      }
+      .rd-fill {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: calc(var(--p, 0) * 1%);
+        background: var(--fill);
+      }
+      .rd-knob {
+        position: absolute;
+        top: 50%;
+        left: calc(var(--p, 0) * 1%);
+        width: 6px;
+        height: 18px;
+        transform: translate(-50%, -50%);
+        background: #f4ecd8;
+      }
+    </style>
+  </head>
+  <body>
+    <footer class="rd-foot">
+      <div class="rd-info">
+        <span class="rd-fpage" data-bs-page-readout>Page 1 of 12</span>
+      </div>
+      <div
+        class="rd-track"
+        data-bs-progress-track
+        role="slider"
+        tabindex="0"
+        aria-label="Reading progress"
+        aria-orientation="horizontal"
+        aria-valuemin="1"
+        aria-valuemax="12"
+        aria-valuenow="1"
+        aria-valuetext="Page 1 of 12"
+        style="--p: 0"
+      >
+        <div class="rd-fill"></div>
+        <div class="rd-knob" aria-hidden="true"></div>
+      </div>
+    </footer>
+    <script>
+      (function () {
+        'use strict';
+        var PAGES = 12;
+        var track = document.querySelector('[data-bs-progress-track]');
+        var readout = document.querySelector('[data-bs-page-readout]');
+        var page = 1;
+        var drag = false;
+        function clamp(value, min, max) {
+          return Math.min(max, Math.max(min, value));
+        }
+        function setPage(value) {
+          page = clamp(Math.round(value), 1, PAGES);
+          track.setAttribute('aria-valuenow', String(page));
+          track.setAttribute('aria-valuetext', 'Page ' + page + ' of ' + PAGES);
+          track.style.setProperty('--p', String(((page - 1) / (PAGES - 1)) * 100));
+          readout.textContent = 'Page ' + page + ' of ' + PAGES;
+        }
+        function ratioAt(clientX) {
+          var rect = track.getBoundingClientRect();
+          return clamp((clientX - rect.left) / rect.width, 0, 1);
+        }
+        function pageFor(ratio) {
+          return clamp(Math.round(ratio * (PAGES - 1)) + 1, 1, PAGES);
+        }
+        track.addEventListener('pointerdown', function (event) {
+          if (event.button !== 0) return;
+          drag = true;
+          track.focus();
+          try {
+            track.setPointerCapture(event.pointerId);
+          } catch (error) {
+            /* no capture: dragging still works */
+          }
+          setPage(pageFor(ratioAt(event.clientX)));
+          event.preventDefault();
+        });
+        track.addEventListener('pointermove', function (event) {
+          if (!drag) return;
+          setPage(pageFor(ratioAt(event.clientX)));
+        });
+        function up(event) {
+          drag = false;
+          try {
+            track.releasePointerCapture(event.pointerId);
+          } catch (error) {
+            /* no capture */
+          }
+        }
+        track.addEventListener('pointerup', up);
+        track.addEventListener('pointercancel', up);
+        track.addEventListener('keydown', function (event) {
+          var to = null;
+          if (event.key === 'ArrowRight' || event.key === 'ArrowUp') to = page + 1;
+          else if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') to = page - 1;
+          else if (event.key === 'Home') to = 1;
+          else if (event.key === 'End') to = PAGES;
+          else return;
+          event.preventDefault();
+          event.stopPropagation();
+          setPage(to);
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,885 @@
+/*
+ * notes.css — Notes and highlights (one screen) and Bookmarks.
+ *
+ * Source: docs/design/north-star/views/notes.css (prefix: nx- -> bs-nt-, bm- -> bs-bm-,
+ * ns- -> bs-). Only tokens (--bs-*) and calc(var(--bs-px) * n); no hard-coded color/px/duration.
+ * Frame diet (Smithy): case .bs-frame, card .bs-plate, button
+ * .bs-btn-primary/.bs-btn-plate. Minimal: flat surface, 1 px line, small corner.
+ * Color alone carries no meaning: a card always has an icon + a type label.
+ */
+
+/* root: the same flexible column as Library .bs-lib */
+.bs-ann {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 4);
+}
+
+/* Smithy: bitmap icon; Minimal: line icon (both are in the DOM, CSS chooses) */
+html[data-style='smithy'] .bs-nt-line {
+  display: none;
+}
+html[data-style='minimal'] .bs-nt-bm {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- semantic colors (color + soft highlighter tone) */
+.bs-ann [data-c='yellow'] {
+  --c: var(--bs-hl-yellow-solid);
+  --cs: var(--bs-hl-yellow);
+}
+.bs-ann [data-c='green'] {
+  --c: var(--bs-hl-green-solid);
+  --cs: var(--bs-hl-green);
+}
+.bs-ann [data-c='blue'] {
+  --c: var(--bs-hl-blue-solid);
+  --cs: var(--bs-hl-blue);
+}
+.bs-ann [data-c='pink'] {
+  --c: var(--bs-hl-pink-solid);
+  --cs: var(--bs-hl-pink);
+}
+.bs-ann [data-c='purple'] {
+  --c: var(--bs-hl-purple-solid);
+  --cs: var(--bs-hl-purple);
+}
+.bs-nt-tile {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: calc(var(--bs-px) * 9);
+  height: calc(var(--bs-px) * 9);
+  background: var(--c);
+  color: var(--bs-hl-ink);
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+  border-radius: var(--bs-radius-sm);
+}
+.bs-nt-tile .bs-svg {
+  width: calc(var(--bs-px) * 6);
+  height: calc(var(--bs-px) * 6);
+  stroke-width: 2.2;
+}
+.bs-nt-bm {
+  width: calc(var(--bs-px) * 7);
+  height: calc(var(--bs-px) * 7);
+  fill: currentColor;
+  stroke: none;
+  flex: none;
+}
+.bs-nt-tile .bs-nt-bm {
+  width: calc(var(--bs-px) * 7);
+  height: calc(var(--bs-px) * 7);
+}
+
+/* ---------------------------------------------------------------- top bar + toolbar */
+.bs-nt-top {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 6);
+  min-width: 0;
+}
+.bs-nt-export {
+  flex: none;
+  margin-top: calc(var(--bs-px) * 1);
+}
+.bs-nt-toolbar {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 3);
+  min-width: 0;
+}
+.bs-nt-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--bs-px) * 3) calc(var(--bs-px) * 6);
+  min-width: 0;
+}
+.bs-nt-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: calc(var(--bs-px) * 3);
+  margin-left: auto;
+  min-width: 0;
+}
+.bs-nt-types .bs-chip {
+  height: calc(var(--bs-px) * 20);
+}
+.bs-nt-segs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--bs-px) * 3) calc(var(--bs-px) * 6);
+  min-width: 0;
+}
+
+/* ---------------------------------------------------------------- case + scroll area */
+.bs-nt-case {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  background: var(--bs-art-wall) 0 0 / calc(var(--bs-px) * 96) calc(var(--bs-px) * 128) repeat;
+}
+.bs-nt-scroll {
+  position: absolute;
+  inset: calc(var(--bs-px) * 7);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  padding: calc(var(--bs-px) * 2) calc(var(--bs-px) * 3);
+}
+.bs-nt-list,
+.bs-bm-list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 4);
+  min-height: 100%;
+}
+
+/* ---------------------------------------------------------------- group headings */
+.bs-nt-gh {
+  position: sticky;
+  top: calc(var(--bs-px) * -2);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  background: var(--bs-color-surface);
+  box-shadow:
+    0 0 0 var(--bs-border-width) var(--bs-color-shadow),
+    inset 0 calc(var(--bs-border-width) * -1) 0 var(--bs-color-border);
+}
+.bs-nt-gh-cover {
+  flex: none;
+  width: calc(var(--bs-px) * 10);
+  height: calc(var(--bs-px) * 14);
+  background-size: calc(var(--bs-px) * 40) calc(var(--bs-px) * 60);
+  background-position: calc(var(--bs-px) * -15) calc(var(--bs-px) * -12);
+  background-repeat: no-repeat;
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+}
+.bs-nt-gh-t {
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui) / 1 var(--bs-font-reading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.bs-nt-gh-a {
+  color: var(--bs-color-text-secondary);
+  font-size: var(--bs-font-size-ui-small);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.bs-nt-gh-n {
+  margin-left: auto;
+  flex: none;
+  color: var(--bs-color-text-secondary);
+  font-size: var(--bs-font-size-ui-small);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- note card (Smithy: plate) */
+.bs-nt-card {
+  position: relative;
+  display: block;
+  padding: calc(var(--bs-px) * 6) calc(var(--bs-px) * 8) calc(var(--bs-px) * 6)
+    calc(var(--bs-px) * 12);
+  color: var(--bs-color-text);
+  outline: none;
+  content-visibility: auto;
+  contain-intrinsic-size: auto calc(var(--bs-px) * 64);
+  min-width: 0;
+}
+.bs-nt-card:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+  z-index: 1;
+}
+.bs-nt-card[data-sel] {
+  box-shadow:
+    0 0 0 calc(var(--bs-px) * 1) var(--bs-color-shadow),
+    0 0 0 calc(var(--bs-px) * 3) var(--bs-color-accent);
+}
+.bs-nt-card[data-sel]:focus-visible {
+  box-shadow:
+    var(--bs-focus-ring),
+    0 0 0 calc(var(--bs-px) * 6) var(--bs-color-accent);
+}
+.bs-nt-bar {
+  position: absolute;
+  left: calc(var(--bs-px) * 5);
+  top: calc(var(--bs-px) * 5);
+  bottom: calc(var(--bs-px) * 5);
+  width: calc(var(--bs-px) * 3);
+  background: var(--c);
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+}
+.bs-nt-head {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 4);
+  min-height: calc(var(--bs-px) * 11);
+  padding-right: calc(var(--bs-px) * 52);
+}
+.bs-nt-mean {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 3);
+  min-width: 0;
+}
+.bs-nt-mean-t {
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  color: var(--bs-color-text);
+  white-space: nowrap;
+}
+.bs-nt-date {
+  margin-left: auto;
+  flex: none;
+  color: var(--bs-color-text-secondary);
+  font-size: var(--bs-font-size-ui-small);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.bs-nt-head .bs-nt-date {
+  margin-left: 0;
+}
+.bs-nt-body {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 3);
+  margin-top: calc(var(--bs-px) * 3);
+}
+.bs-nt-quote {
+  margin: 0;
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-large) / var(--bs-line-height-reading)
+    var(--bs-font-reading);
+  color: var(--bs-color-text);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.bs-nt-quote::before {
+  content: '“';
+}
+.bs-nt-quote::after {
+  content: '”';
+}
+.bs-nt-note {
+  display: flex;
+  gap: calc(var(--bs-px) * 3);
+  align-items: flex-start;
+  margin: 0;
+  padding: calc(var(--bs-px) * 2) calc(var(--bs-px) * 4);
+  background: var(--bs-color-surface-inset);
+  color: var(--bs-color-text);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+  box-shadow: inset calc(var(--bs-px) * 1) 0 0 var(--bs-color-ember);
+}
+.bs-nt-note .bs-nt-bm,
+.bs-nt-note .bs-svg {
+  flex: none;
+  margin-top: calc(var(--bs-px) * 1);
+  color: var(--bs-color-text-secondary);
+  width: calc(var(--bs-px) * 7);
+  height: calc(var(--bs-px) * 7);
+}
+.bs-nt-note-t {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.bs-nt-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--bs-px) * 2) calc(var(--bs-px) * 4);
+  margin-top: calc(var(--bs-px) * 3);
+  font-size: var(--bs-font-size-ui-small);
+  color: var(--bs-color-text-secondary);
+}
+.bs-nt-src {
+  /*
+   * Source link: target >= 24 CSS px tall (12 art pixels = 24 px @100%), underlined, text in the ember
+   * tone but >= 4.5:1 against the background (day ember text #6E1F04 / plate #ECD3A0 = 7.7:1).
+   */
+  display: inline-flex;
+  align-items: center;
+  min-height: calc(var(--bs-px) * 12);
+  color: var(--bs-color-accent-text);
+  font-weight: var(--bs-font-weight-medium);
+  text-decoration: underline;
+  text-decoration-thickness: var(--bs-border-width);
+  text-underline-offset: calc(var(--bs-px) * 1);
+  outline: none;
+  overflow-wrap: anywhere;
+}
+.bs-nt-src:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+.bs-nt-src:hover {
+  text-decoration-thickness: calc(var(--bs-border-width) * 2);
+}
+
+/* actions + selection box */
+.bs-nt-actions {
+  position: absolute;
+  top: calc(var(--bs-px) * 3);
+  right: calc(var(--bs-px) * 4);
+  display: flex;
+  gap: var(--bs-border-width);
+  opacity: 0;
+  /*
+   * Does not swallow clicks while hidden (matrix `blank-control.invisible`): an invisible Delete/Open button cannot be triggered by accident without hovering the card
+   * (touch, a click outside focus). It is clickable once revealed (hover, focus, selection).
+   */
+  pointer-events: none;
+}
+.bs-nt-card:hover .bs-nt-actions,
+.bs-nt-card:focus-within .bs-nt-actions,
+.bs-nt-card[data-sel] .bs-nt-actions,
+.bs-bm-row:hover .bs-nt-actions,
+.bs-bm-row:focus-within .bs-nt-actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+.bs-nt-act {
+  display: grid;
+  place-items: center;
+  width: calc(var(--bs-px) * 13);
+  height: calc(var(--bs-px) * 13);
+  color: var(--bs-color-text);
+  background: var(--bs-color-surface-raised);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border-strong);
+  border-radius: var(--bs-radius-sm);
+  outline: none;
+  cursor: default;
+}
+.bs-nt-act:hover:not(:disabled) {
+  background: var(--bs-color-state-hover);
+}
+.bs-nt-act:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+  position: relative;
+  z-index: 1;
+}
+.bs-nt-act:disabled {
+  color: var(--bs-color-text-faint);
+  opacity: 0.5;
+}
+.bs-nt-act .bs-svg {
+  width: calc(var(--bs-px) * 7);
+  height: calc(var(--bs-px) * 7);
+  stroke-width: 2.2;
+}
+
+/* ---------------------------------------------------------------- empty state, skeleton */
+.bs-nt-invite {
+  align-self: center;
+  margin: calc(var(--bs-px) * 20) auto;
+  width: calc(var(--bs-px) * 240);
+  max-width: 100%;
+  padding: calc(var(--bs-px) * 14) calc(var(--bs-px) * 14) calc(var(--bs-px) * 12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--bs-px) * 4);
+  text-align: center;
+  background: var(--bs-color-surface);
+  color: var(--bs-color-text);
+}
+.bs-nt-invite h2 {
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-title) / var(--bs-line-height-tight)
+    var(--bs-font-reading);
+}
+.bs-nt-invite p {
+  max-width: calc(var(--bs-px) * 190);
+  color: var(--bs-color-text-secondary);
+  line-height: var(--bs-line-height-ui);
+}
+html[data-style='smithy'] .bs-nt-invite p {
+  color: var(--bs-color-text);
+}
+.bs-nt-invite-art {
+  display: grid;
+  place-items: center;
+  width: calc(var(--bs-px) * 20);
+  height: calc(var(--bs-px) * 20);
+  color: var(--bs-color-text-secondary);
+}
+.bs-nt-invite-art .bs-nt-bm {
+  width: calc(var(--bs-px) * 14);
+  height: calc(var(--bs-px) * 14);
+}
+.bs-nt-invite-art .bs-svg {
+  width: calc(var(--bs-px) * 16);
+  height: calc(var(--bs-px) * 16);
+  stroke-width: 1.4;
+}
+html[data-style='smithy'] .bs-nt-invite-art {
+  color: var(--bs-color-ember);
+}
+.bs-nt-invite-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--bs-px) * 6);
+  margin-top: calc(var(--bs-px) * 2);
+}
+.bs-nt-invite-row:empty {
+  display: none;
+}
+.bs-nt-steps {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 2);
+  align-items: flex-start;
+  text-align: left;
+  padding-left: calc(var(--bs-px) * 9);
+  list-style: decimal;
+  color: var(--bs-color-text);
+  line-height: var(--bs-line-height-ui);
+}
+.bs-nt-steps li::marker {
+  color: var(--bs-color-accent-text);
+  font-weight: var(--bs-font-weight-semibold);
+}
+.bs-nt-sk {
+  display: block;
+  height: calc(var(--bs-px) * 6);
+  margin-top: calc(var(--bs-px) * 3);
+  width: 40%;
+}
+.bs-nt-sk.l1 {
+  width: 92%;
+}
+.bs-nt-sk.l2 {
+  width: 78%;
+}
+.bs-nt-sk.l3 {
+  width: 34%;
+}
+.bs-nt-card.bs-nt-skel {
+  min-height: calc(var(--bs-px) * 48);
+  content-visibility: visible;
+}
+
+/* ---------------------------------------------------------------- Bookmarks */
+.bs-bm-rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--bs-px) * 150), 1fr));
+  gap: calc(var(--bs-px) * 4);
+  padding: calc(var(--bs-px) * 4) calc(var(--bs-px) * 2) calc(var(--bs-px) * 3);
+}
+.bs-bm-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 7);
+  padding: calc(var(--bs-px) * 5) calc(var(--bs-px) * 6);
+  background: var(--bs-color-surface);
+  color: var(--bs-color-text);
+  outline: none;
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border);
+  content-visibility: auto;
+  contain-intrinsic-size: auto calc(var(--bs-px) * 50);
+}
+.bs-bm-row:hover {
+  background: var(--bs-color-state-hover);
+}
+.bs-bm-row:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+  z-index: 1;
+}
+.bs-bm-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 2);
+  padding-right: calc(var(--bs-px) * 14);
+}
+.bs-bm-t {
+  margin: 0;
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui-large) / var(--bs-line-height-tight)
+    var(--bs-font-reading);
+  overflow-wrap: anywhere;
+}
+.bs-bm-w {
+  margin: 0;
+  color: var(--bs-color-text-secondary);
+  font-size: var(--bs-font-size-ui-small);
+}
+.bs-bm-m {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--bs-px) * 2) calc(var(--bs-px) * 5);
+  margin-top: calc(var(--bs-px) * 1);
+}
+.bs-bm-m .bs-nt-date {
+  margin-left: 0;
+}
+.bs-bm-actions {
+  top: calc(var(--bs-px) * 3);
+  right: calc(var(--bs-px) * 3);
+  flex-direction: column;
+}
+.bs-bm-row .bs-nt-act .bs-nt-tile {
+  width: calc(var(--bs-px) * 8);
+  height: calc(var(--bs-px) * 8);
+}
+
+/*
+ * ---------------------------------------------------------------- Smithy: stitch ring
+ * Note and bookmark cards are plates (`bs-plate` 9-slice); a leather stitch (`stitch` sprite, the same piece as the sidebar frame)
+ * inset by 2 art pixels is added inside. It is decorative: it sits below/above the text and action buttons,
+ * takes no hits, and is not drawn in Minimal.
+ */
+html[data-style='smithy'] .bs-nt-card::before,
+html[data-style='smithy'] .bs-bm-row::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--bs-px) * 2);
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--bs-art-stitch);
+  background-position:
+    left top,
+    right top,
+    left bottom,
+    right bottom,
+    calc(var(--bs-px) * 2) top,
+    calc(var(--bs-px) * 2) bottom,
+    left calc(var(--bs-px) * 2),
+    right calc(var(--bs-px) * 2);
+  background-size:
+    calc(var(--bs-px) * 2) calc(var(--bs-px) * 2),
+    calc(var(--bs-px) * 2) calc(var(--bs-px) * 2),
+    calc(var(--bs-px) * 2) calc(var(--bs-px) * 2),
+    calc(var(--bs-px) * 2) calc(var(--bs-px) * 2),
+    calc(var(--bs-px) * 8) calc(var(--bs-px) * 2),
+    calc(var(--bs-px) * 8) calc(var(--bs-px) * 2),
+    calc(var(--bs-px) * 2) calc(var(--bs-px) * 8),
+    calc(var(--bs-px) * 2) calc(var(--bs-px) * 8);
+  background-repeat:
+    no-repeat, no-repeat, no-repeat, no-repeat, repeat-x, repeat-x, repeat-y, repeat-y;
+}
+
+/*
+ * Bookmarks: book groups are grid cells. Each group = heading + that book's bookmarks; group cards
+ * are laid out in columns across the screen width (a single column was left small on the left). Cells are top-aligned; a group with many
+ * bookmarks grows within itself. In a narrow window it drops to a single column (min-width 190 art pixels).
+ */
+.bs-bm-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--bs-px) * 190)), 1fr));
+  align-items: start;
+  align-content: start;
+  gap: calc(var(--bs-px) * 4);
+}
+.bs-bm-groups > .bs-nt-group {
+  min-width: 0;
+}
+.bs-bm-groups .bs-nt-group .bs-bm-rows {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--bs-px) * 160)), 1fr));
+  padding: calc(var(--bs-px) * 2) 0 0;
+}
+.bs-bm-groups > .bs-nt-invite,
+.bs-bm-groups > .bs-sr,
+.bs-bm-groups > .bs-bm-rows {
+  grid-column: 1 / -1;
+}
+.bs-bm-groups .bs-nt-gh {
+  position: static;
+}
+
+/*
+ * In the bookmarks grid the group heading in a narrow column (3 columns ~ 380 css px) cut the book name with '…' on a single line
+ * ("Alice's Adventures in Wond…"). The heading wraps to 2 lines, the author and counter take the remaining space; the row height fits the content.
+ */
+.bs-bm-groups .bs-nt-gh-link {
+  height: auto;
+  min-height: calc(var(--bs-px) * 20);
+  padding-block: calc(var(--bs-px) * 2);
+}
+.bs-bm-groups .bs-nt-gh-t {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.15;
+  flex: 0 1 auto;
+}
+
+/* ---------------------------------------------------------------- Minimal */
+html[data-style='minimal'] .bs-nt-top .bs-search {
+  flex: none;
+  width: calc(var(--bs-px) * 140);
+  margin-left: auto;
+}
+html[data-style='minimal'] .bs-nt-top {
+  align-items: flex-end;
+  justify-content: space-between;
+  /*
+   * At 200% (720 css px) the title + search + Export did not fit on one row and the button overflowed the window (RC matrix); an item that does not fit
+   * drops to the next row.
+   */
+  flex-wrap: wrap;
+  row-gap: calc(var(--bs-px) * 2);
+}
+html[data-style='minimal'] .bs-nt-toolbar {
+  margin: calc(var(--bs-px) * 8) calc(var(--bs-px) * 12) 0;
+  padding-bottom: calc(var(--bs-px) * 4);
+  border-bottom: var(--bs-border-width) solid var(--bs-color-border);
+}
+html[data-style='minimal'] .bs-nt-case {
+  background: none;
+  overflow: visible;
+  display: flex;
+}
+html[data-style='minimal'] .bs-nt-scroll {
+  position: static;
+  flex: 1;
+  min-height: 0;
+  padding: calc(var(--bs-px) * 8) calc(var(--bs-px) * 12) calc(var(--bs-px) * 12);
+}
+html[data-style='minimal'] .bs-nt-gh {
+  top: calc(var(--bs-px) * -8);
+  background: var(--bs-color-surface);
+  box-shadow: inset 0 calc(var(--bs-border-width) * -1) 0 var(--bs-color-border);
+  border-radius: 0;
+}
+html[data-style='minimal'] .bs-nt-card {
+  background: var(--bs-color-surface-raised);
+  border: var(--bs-border-width) solid var(--bs-color-border);
+  border-radius: var(--bs-radius-lg);
+  box-shadow: var(--bs-shadow-1);
+  padding: calc(var(--bs-px) * 6) calc(var(--bs-px) * 8) calc(var(--bs-px) * 6)
+    calc(var(--bs-px) * 11);
+}
+html[data-style='minimal'] .bs-nt-card:hover {
+  box-shadow: var(--bs-shadow-2);
+}
+html[data-style='minimal'] .bs-nt-card:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+html[data-style='minimal'] .bs-nt-card[data-sel] {
+  box-shadow: 0 0 0 calc(var(--bs-border-width) * 2) var(--bs-color-marker);
+}
+html[data-style='minimal'] .bs-nt-card[data-anchor='orphaned'] {
+  border-style: dashed;
+  border-color: var(--bs-color-danger);
+}
+html[data-style='minimal'] .bs-nt-bar {
+  left: calc(var(--bs-px) * 4);
+  width: calc(var(--bs-px) * 2);
+  border-radius: var(--bs-radius-sm);
+  box-shadow: none;
+}
+html[data-style='minimal'] .bs-nt-note {
+  box-shadow: none;
+  border-radius: var(--bs-radius-md);
+}
+html[data-style='minimal'] .bs-nt-tile {
+  box-shadow: none;
+}
+html[data-style='minimal'] .bs-nt-invite {
+  background: none;
+  border: var(--bs-border-width) dashed var(--bs-color-border-strong);
+  border-radius: var(--bs-radius-lg);
+}
+html[data-style='minimal'] .bs-bm-row {
+  background: var(--bs-color-surface-raised);
+  border: var(--bs-border-width) solid var(--bs-color-border);
+  border-radius: var(--bs-radius-lg);
+  box-shadow: var(--bs-shadow-1);
+}
+html[data-style='minimal'] .bs-bm-row:hover {
+  box-shadow: var(--bs-shadow-2);
+}
+html[data-style='minimal'] .bs-bm-list {
+  gap: calc(var(--bs-px) * 6);
+}
+
+/* ---------------------------------------------------------------- accessibility */
+@media (forced-colors: active) {
+  .bs-nt-card[data-sel] {
+    outline-width: calc(var(--bs-border-width) * 3);
+  }
+  .bs-nt-card:focus-visible,
+  .bs-bm-row:focus-visible {
+    outline: calc(var(--bs-border-width) * 2) solid Highlight;
+    outline-offset: calc(var(--bs-border-width) * 2);
+  }
+}
+
+/* ---------------------------------------------------------------- extras */
+.bs-nt-toolbar .bs-select-t {
+  min-width: calc(var(--bs-px) * 70);
+}
+.bs-nt-card[data-gone] {
+  display: none;
+}
+.bs-nt-quote[lang] {
+  hyphens: auto;
+}
+.bs-nt-gh-link {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 4);
+  flex: 1;
+  min-width: 0;
+  height: calc(var(--bs-px) * 20);
+  padding: 0 calc(var(--bs-px) * 4);
+  color: var(--bs-color-text);
+  outline: none;
+}
+.bs-nt-gh-link:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+  position: relative;
+}
+.bs-bm-rows {
+  list-style: none;
+  margin: 0;
+}
+.bs-nt-group {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 4);
+}
+.bs-nt-items {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* bookmark: a ribbon plate with the page number (independent of the book, integer pixels) */
+.bs-bm-pg {
+  flex: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: calc(var(--bs-px) * 1);
+  width: calc(var(--bs-px) * 26);
+  height: calc(var(--bs-px) * 36);
+  background: var(--bs-reader-bg);
+  color: var(--bs-reader-text);
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+}
+.bs-bm-pg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: calc(var(--bs-px) * 4);
+  width: calc(var(--bs-px) * 5);
+  height: calc(var(--bs-px) * 11);
+  background: var(--bs-hl-yellow-solid);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+}
+.bs-bm-pg-n {
+  font: var(--bs-font-display-weight) var(--bs-font-size-pixel-2) / 1 var(--bs-font-display);
+  letter-spacing: var(--bs-font-display-tracking);
+  font-variant-numeric: tabular-nums;
+  margin-top: calc(var(--bs-px) * 6);
+}
+.bs-bm-pg[data-wide] .bs-bm-pg-n {
+  font-size: var(--bs-font-size-pixel-1);
+}
+html[data-style='minimal'] .bs-bm-pg {
+  border-radius: var(--bs-radius-sm);
+  box-shadow: var(--bs-shadow-cover);
+}
+.bs-bm-link {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  outline: none;
+}
+.bs-bm-link:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+.bs-bm-row > *:not(.bs-bm-link) {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+/*
+ * The row's direct children pass the click to the extended link underneath (rule above); the action group is clickable only
+ * once revealed (hover/focus), and its children inherit this from the parent.
+ */
+.bs-bm-row:hover .bs-nt-actions,
+.bs-bm-row:focus-within .bs-nt-actions {
+  pointer-events: auto;
+}
+
+@media (forced-colors: active) {
+  .bs-nt-card,
+  .bs-bm-row,
+  .bs-nt-tile,
+  .bs-nt-act {
+    outline: var(--bs-border-width) solid CanvasText;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bs-nt-card,
+  .bs-bm-row,
+  .bs-nt-act {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------- region note crop */
+/* Small page crop + page label. If the file cannot be opened the page diagram is drawn: frame + the region's position. */
+.bs-nt-region {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 5);
+  min-width: 0;
+}
+.bs-nt-region-pg {
+  position: relative;
+  flex: none;
+  display: block;
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+  background: var(--bs-color-surface-inset);
+}
+.bs-nt-region-canvas {
+  display: block;
+  width: calc(var(--bs-px) * 60);
+  max-width: 100%;
+  height: auto;
+}
+.bs-nt-region-canvas[hidden] {
+  display: none;
+}
+.bs-nt-region-page {
+  position: relative;
+  display: block;
+  width: calc(var(--bs-px) * 34);
+  height: calc(var(--bs-px) * 24);
+}
+.bs-nt-region-box {
+  position: absolute;
+  background: var(--bs-hl-yellow);
+  outline: calc(var(--bs-px) * 1) solid var(--bs-hl-yellow-solid);
+}
+.bs-nt-region-t {
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}

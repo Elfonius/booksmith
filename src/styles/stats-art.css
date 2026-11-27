@@ -1,0 +1,306 @@
+/*
+ * stats-art.css — ember map (same rules as the "ember map" section of North Star `views/misc-stats.css`).
+ *
+ * Smithy: each day is an ember-grain sprite (`art-v2/<theme>/ember-<4|6|8>.png`, 7-frame horizontal strip):
+ *   0 resting coal (no reading; no red) · 1 ember just lit · 2 ember · 3a/3b bright ember · 4a/4b fire.
+ * The cell box equals the sprite size (`--c` = 4, 6 or 8 art pixels; Stats.tsx `heatFit`), the frame
+ * order is `--k`. The two frames of level 3-4 alternate only with `--bs-ember-cycle` (TS constant; very slow);
+ * while the tab is hidden (`data-paused`), when Animations is off and under reduced motion it is still (frame 3a/4a).
+ * Minimal: flat squares, an opacity scale of a single accent color (no sprite).
+ * Only --bs-* tokens and calc(var(--bs-px) * n); sprite = var(--bs-art-ember-*).
+ */
+
+/* ---------------------------------------------------------------- Minimal color scale */
+html[data-style='minimal'] {
+  --bs-heat-0: var(--bs-color-progress-track);
+  --bs-heat-1: var(--bs-color-accent);
+  --bs-heat-2: var(--bs-color-accent);
+  --bs-heat-3: var(--bs-color-accent);
+  --bs-heat-4: var(--bs-color-accent);
+}
+
+/* ---------------------------------------------------------------- legend */
+.bs-stats-legend {
+  --c: 6;
+  --bs-ember: var(--bs-art-ember-6);
+}
+
+html[data-style='minimal'] .bs-stats-legend {
+  --c: 7;
+}
+
+/* ---------------------------------------------------------------- grid */
+.bs-stats-heat-wrap {
+  --bs-ember: var(--bs-art-ember-6);
+  position: relative;
+  min-width: 0;
+  padding-top: calc(var(--bs-px) * 1);
+  overflow-x: auto;
+  overflow-y: visible;
+}
+
+.bs-stats-heat-wrap[data-ember='4'] {
+  --bs-ember: var(--bs-art-ember-4);
+}
+
+.bs-stats-heat-wrap[data-ember='8'] {
+  --bs-ember: var(--bs-art-ember-8);
+}
+
+/* Ember bed: the slight trough the map sits in (one step darker at night / lighter by day inside the plate). */
+html[data-style='smithy'] .bs-stats-heat-wrap {
+  padding: calc(var(--bs-px) * 4);
+  background: var(--bs-color-surface-inset);
+  box-shadow:
+    inset 0 var(--bs-border-width) 0 var(--bs-color-shade-1),
+    inset 0 calc(var(--bs-border-width) * -1) 0 var(--bs-color-border);
+}
+
+.bs-stats-heat-months {
+  position: relative;
+  height: calc(var(--bs-px) * 8);
+  margin-left: calc(var(--bs-px) * 13);
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / calc(var(--bs-px) * 8)
+    var(--bs-font-ui);
+}
+
+.bs-stats-heat-month {
+  position: absolute;
+  top: 0;
+  left: calc(var(--i) * (var(--c, 6) + var(--g, 1)) * var(--bs-px));
+  white-space: nowrap;
+}
+
+.bs-stats-heat-body {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--bs-px) * 2);
+}
+
+.bs-stats-heat-wd {
+  position: relative;
+  flex: none;
+  width: calc(var(--bs-px) * 11);
+  height: calc((var(--c, 6) * 7 + var(--g, 1) * 6) * var(--bs-px));
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+}
+
+.bs-stats-heat-wd span {
+  position: absolute;
+  left: 0;
+  top: calc(
+    var(--r) * (var(--c, 6) + var(--g, 1)) * var(--bs-px) +
+      (var(--c, 6) * var(--bs-px) - var(--bs-font-size-ui-small)) / 2
+  );
+  white-space: nowrap;
+}
+
+.bs-stats-heat-grid {
+  display: flex;
+  gap: calc(var(--g, 1) * var(--bs-px));
+  width: max-content;
+}
+
+.bs-stats-heat-week {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--g, 1) * var(--bs-px));
+}
+
+/* ---------------------------------------------------------------- cell */
+.bs-heat-cell {
+  position: relative;
+  display: block;
+  flex: none;
+  width: calc(var(--c, 6) * var(--bs-px));
+  height: calc(var(--c, 6) * var(--bs-px));
+  outline: none;
+}
+
+.bs-heat-cell.bs-heat-void {
+  background: none;
+  box-shadow: none;
+}
+
+html[data-style='smithy'] .bs-heat-cell:not(.bs-heat-void) {
+  --k: 0;
+  background-image: var(--bs-ember);
+  background-repeat: no-repeat;
+  background-size: calc(var(--c, 6) * 7 * var(--bs-px)) calc(var(--c, 6) * var(--bs-px));
+  background-position: calc(var(--k) * var(--c, 6) * var(--bs-px) * -1) 0;
+  image-rendering: pixelated;
+}
+
+html[data-style='smithy'] .bs-heat-cell[data-level='1'] {
+  --k: 1;
+}
+
+html[data-style='smithy'] .bs-heat-cell[data-level='2'] {
+  --k: 2;
+}
+
+html[data-style='smithy'] .bs-heat-cell[data-level='3'] {
+  --k: 3;
+  animation: bs-ember-3 var(--bs-ember-cycle) step-end infinite;
+}
+
+html[data-style='smithy'] .bs-heat-cell[data-level='4'] {
+  --k: 5;
+  animation: bs-ember-4 var(--bs-ember-cycle) step-end infinite;
+}
+
+@keyframes bs-ember-3 {
+  0% {
+    background-position: calc(var(--c, 6) * var(--bs-px) * -3) 0;
+  }
+  50% {
+    background-position: calc(var(--c, 6) * var(--bs-px) * -4) 0;
+  }
+}
+
+@keyframes bs-ember-4 {
+  0% {
+    background-position: calc(var(--c, 6) * var(--bs-px) * -5) 0;
+  }
+  50% {
+    background-position: calc(var(--c, 6) * var(--bs-px) * -6) 0;
+  }
+}
+
+/*
+ * Glows start independently of each other (three week phases x two row phases). Written AFTER the level rules because the
+ * `animation` shorthand resets the delay.
+ */
+.bs-stats-heat-week:nth-child(3n + 1) .bs-heat-cell {
+  --ph: 0;
+}
+
+.bs-stats-heat-week:nth-child(3n + 2) .bs-heat-cell {
+  --ph: 1;
+}
+
+.bs-stats-heat-week:nth-child(3n) .bs-heat-cell {
+  --ph: 2;
+}
+
+.bs-heat-cell:nth-child(2n) {
+  --pr: 1;
+}
+
+html[data-style='smithy'] .bs-heat-cell[data-level='3'],
+html[data-style='smithy'] .bs-heat-cell[data-level='4'] {
+  animation-delay: calc(var(--bs-ember-cycle) * (var(--ph, 0) * -0.21 + var(--pr, 0) * -0.5));
+}
+
+/* Still while the tab is hidden, when Animations is off, under reduced motion and in the legend. */
+html[data-style='smithy'] .bs-stats-heat-wrap[data-paused='true'] .bs-heat-cell[data-level] {
+  animation-play-state: paused;
+}
+
+html[data-animations='off'][data-style] .bs-heat-cell[data-level],
+html[data-style] .bs-stats-legend .bs-heat-cell[data-level] {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-style] .bs-heat-cell[data-level] {
+    animation: none;
+  }
+}
+
+/* Minimal: flat squares (1 art-pixel frame only on an empty day), level = accent color opacity. */
+html[data-style='minimal'] .bs-heat-cell {
+  background: var(--bs-heat-0);
+  border-radius: calc(var(--bs-px) * 1);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border);
+}
+
+html[data-style='minimal'] .bs-heat-cell.bs-heat-void {
+  background: none;
+  box-shadow: none;
+}
+
+html[data-style='minimal'] .bs-heat-cell[data-level='1'],
+html[data-style='minimal'] .bs-heat-cell[data-level='2'],
+html[data-style='minimal'] .bs-heat-cell[data-level='3'],
+html[data-style='minimal'] .bs-heat-cell[data-level='4'] {
+  box-shadow: none;
+}
+
+html[data-style='minimal'] .bs-heat-cell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bs-color-accent);
+  border-radius: inherit;
+  opacity: 0;
+}
+
+html[data-style='minimal'] .bs-heat-cell[data-level='1']::before {
+  opacity: 0.3;
+}
+html[data-style='minimal'] .bs-heat-cell[data-level='2']::before {
+  opacity: 0.55;
+}
+html[data-style='minimal'] .bs-heat-cell[data-level='3']::before {
+  opacity: 0.8;
+}
+html[data-style='minimal'] .bs-heat-cell[data-level='4']::before {
+  opacity: 1;
+}
+
+/* Hover and focus ring (in both languages; after the Minimal level rule). */
+html .bs-heat-cell[data-day]:hover {
+  box-shadow: 0 0 0 calc(var(--bs-px) * 1) var(--bs-color-text);
+  z-index: 1;
+}
+
+html .bs-heat-cell:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+  z-index: 2;
+}
+
+/* ---------------------------------------------------------------- tooltip */
+.bs-stats-heat-tip {
+  position: absolute;
+  left: var(--tx);
+  top: var(--ty);
+  z-index: 3;
+  transform: translate(-50%, calc(-100% - var(--bs-px) * 3));
+  pointer-events: none;
+  white-space: nowrap;
+  padding: calc(var(--bs-px) * 2) calc(var(--bs-px) * 3);
+  background: var(--bs-color-surface-raised);
+  color: var(--bs-color-text);
+  font-size: var(--bs-font-size-ui-small);
+  line-height: var(--bs-line-height-ui);
+  box-shadow:
+    inset 0 0 0 var(--bs-border-width) var(--bs-color-border-strong),
+    var(--bs-shadow-1);
+}
+
+@media (forced-colors: active) {
+  .bs-heat-cell {
+    outline: var(--bs-border-width) solid CanvasText;
+    outline-offset: calc(var(--bs-border-width) * -1);
+    forced-color-adjust: none;
+  }
+
+  .bs-heat-cell[data-level='0'] {
+    background-color: Canvas;
+  }
+  .bs-heat-cell[data-level='1'] {
+    background-color: GrayText;
+  }
+  .bs-heat-cell[data-level='2'] {
+    background-color: Highlight;
+    opacity: 0.6;
+  }
+  .bs-heat-cell[data-level='3'],
+  .bs-heat-cell[data-level='4'] {
+    background-color: Highlight;
+  }
+}

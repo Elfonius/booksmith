@@ -1,0 +1,24 @@
+[package]
+name = "booksmith-store"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+publish = false
+description = "BookSmith SQLite schema, migrations, queries, FTS5 and backups."
+
+[dependencies]
+rusqlite = { version = "0.41.0", features = ["bundled", "backup"] }
+thiserror = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+booksmith-core = { path = "../booksmith-core" }
+
+[dev-dependencies]
+tempfile = "3"
+# Only for the fixture scrub example (examples/scrub_fixture.rs) and the fixture test:
+# they need the real `path_key` function. Since booksmith-import depends on this crate,
+# this is a dev-dependency cycle (cargo allows it; lib tests are unaffected).
+booksmith-import = { path = "../booksmith-import" }

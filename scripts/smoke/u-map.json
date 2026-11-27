@@ -1,0 +1,294 @@
+{
+  "U1": {
+    "matrix": [
+      {
+        "view": "reader-no-selection",
+        "check": "click-has-effect",
+        "minExamined": 1,
+        "expectSignatures": ["click-has-effect.native-disabled-control"],
+        "since": "U1"
+      },
+      {
+        "view": "reader-highlight-hint",
+        "check": "inert-hint",
+        "minExamined": 1,
+        "expectSignatures": ["inert-hint.hint-equals-name"],
+        "since": "U1"
+      }
+    ],
+    "steps": [{ "id": "52", "expectSignatures": ["52.note-inert"], "since": "U1" }]
+  },
+  "U2": {
+    "matrix": [
+      {
+        "view": "reader-no-selection",
+        "check": "toolbar-parity",
+        "minExamined": 1,
+        "expectSignatures": ["toolbar-parity.missing"],
+        "since": "U2"
+      },
+      {
+        "view": "reader-search-open",
+        "check": "toolbar-parity",
+        "minExamined": 1,
+        "expectSignatures": ["toolbar-parity.missing"],
+        "since": "U2"
+      }
+    ],
+    "steps": [{ "id": "53", "expectSignatures": ["53.parity-missing"], "since": "U1" }]
+  },
+  "U3": {
+    "matrix": [
+      {
+        "view": "reader-search-open",
+        "check": "blank-control",
+        "minExamined": 3,
+        "expectSignatures": ["blank-control.empty-glyph"],
+        "since": "U1"
+      }
+    ],
+    "steps": [{ "id": "51", "expectSignatures": ["51.close-blank"], "since": "U1" }]
+  },
+  "U4": {
+    "matrix": [],
+    "steps": [{ "id": "54", "expectSignatures": ["54.no-zoom"], "since": "U2" }]
+  },
+  "U5": {
+    "matrix": [
+      {
+        "view": "reader-personalize-hover",
+        "check": "native-select",
+        "minExamined": 1,
+        "expectSignatures": ["native-select.present"],
+        "since": "U1"
+      },
+      {
+        "view": "reader-zoom-list-open",
+        "check": "native-select",
+        "minExamined": 1,
+        "expectSignatures": ["native-select.present"],
+        "since": "U2"
+      }
+    ],
+    "steps": [
+      { "id": "55a", "expectSignatures": ["55a.native-select"], "since": "U1" },
+      { "id": "55b", "expectSignatures": ["55b.list-not-reachable"], "since": "U2" }
+    ]
+  },
+  "U6": {
+    "matrix": [
+      {
+        "view": "reader-theme-sepia",
+        "check": "page-theme",
+        "minExamined": 1,
+        "expectSignatures": ["page-theme.margin-mismatch"],
+        "since": "U2"
+      },
+      {
+        "view": "reader-theme-dark",
+        "check": "page-theme",
+        "minExamined": 1,
+        "expectSignatures": ["page-theme.margin-mismatch"],
+        "since": "U2"
+      },
+      {
+        "view": "reader-theme-eink",
+        "check": "page-theme",
+        "minExamined": 1,
+        "expectSignatures": ["page-theme.margin-mismatch"],
+        "since": "U2"
+      },
+      {
+        "view": "reader-theme-lantern",
+        "check": "page-theme",
+        "minExamined": 1,
+        "expectSignatures": ["page-theme.margin-mismatch"],
+        "since": "U2"
+      }
+    ],
+    "steps": [{ "id": "56", "expectSignatures": ["56.page-white"], "since": "U2" }]
+  },
+  "U7": {
+    "matrix": [
+      {
+        "view": "sidebar-all-8",
+        "check": "unreachable-overflow",
+        "minExamined": 1,
+        "expectSignatures": ["unreachable-overflow.hidden-below"],
+        "since": "U1"
+      },
+      {
+        "view": "sidebar-all",
+        "check": "unreachable-overflow",
+        "minExamined": 1,
+        "expectSignatures": ["unreachable-overflow.hidden-below"],
+        "since": "U1"
+      }
+    ],
+    "steps": []
+  },
+  "U8": {
+    "matrix": [],
+    "steps": [
+      { "id": "64", "expectSignatures": ["64.no-amb-control"], "since": "U2" },
+      { "id": "65", "expectSignatures": ["65.no-focus-control"], "since": "U2" }
+    ]
+  },
+  "U9": {
+    "matrix": [],
+    "steps": [{ "id": "62", "expectSignatures": ["62.no-remove-item"], "since": "U2" }]
+  },
+  "U10": {
+    "matrix": [
+      {
+        "view": "library-empty-wide",
+        "check": "art-visible",
+        "minExamined": 1,
+        "expectSignatures": ["art-visible.cropped"],
+        "since": "U1",
+        "themes": ["smithy-day", "smithy-night"],
+        "why": "Sade davet sanatı satır içi SVG + background:none'dır (library.css): toplayıcı yalnız <img>/background-image:url() sanatı bulur, bu yüzden Sade hücrelerinde U10 iddiası YOKTUR (examined 0 kapsam dışıdır)."
+      },
+      {
+        "view": "library-empty-wide",
+        "check": "art-squash",
+        "minExamined": 1,
+        "expectSignatures": ["art-squash.expectation-missing", "art-squash.aspect"],
+        "since": "U1",
+        "themes": ["smithy-day", "smithy-night"],
+        "why": "Sade davet sanatı satır içi SVG'dir: ölçülecek raster sanat öğesi yoktur, U10 iddiası yalnız Smithy hücrelerinde vadeli."
+      }
+    ],
+    "steps": [
+      {
+        "id": "60",
+        "expectSignatures": ["60.art-visible-quarter"],
+        "since": "U1",
+        "runsIn": "empty-pass"
+      }
+    ]
+  },
+  "U11": {
+    "matrix": [],
+    "steps": [
+      {
+        "id": "57",
+        "expectSignatures": ["57.esc-noop", "57.focus-not-in-menu"],
+        "since": "U1"
+      }
+    ]
+  },
+  "U12": {
+    "matrix": [],
+    "steps": [{ "id": "59", "expectSignatures": ["59.placeholder-reachable"], "since": "U1" }]
+  },
+  "U13": {
+    "matrix": [],
+    "steps": [{ "id": "58", "expectSignatures": ["58.track-inert"], "since": "U2" }]
+  },
+  "U14": {
+    "matrix": [
+      {
+        "view": "reader-search-open",
+        "check": "rect-overlap",
+        "minExamined": 1,
+        "expectSignatures": ["rect-overlap.covered"],
+        "since": "U1"
+      }
+    ],
+    "steps": []
+  },
+  "U15": {
+    "matrix": [
+      {
+        "view": "reader-no-selection",
+        "check": "icon-size",
+        "minExamined": 2,
+        "expectSignatures": ["icon-size.glyph-height"],
+        "since": "U1",
+        "themes": ["minimal-light", "minimal-dark"],
+        "why": "icon-size bir maske-ikon sözleşmesidir (tek renkli currentColor/mask-image); Smithy'nin çok renkli 16×16 sprite'ları ayrı sanat ailesidir ve mürekkep boyu farkı tasarım bulgusudur (docs/bugs.md), ölçüm kapsamı dışıdır."
+      }
+    ],
+    "steps": [{ "id": "53", "expectSignatures": ["53.icon-only-title:back"], "since": "U1" }]
+  },
+  "U16": {
+    "matrix": [
+      {
+        "view": "reader-no-selection",
+        "check": "icon-only-has-title",
+        "minExamined": 1,
+        "expectSignatures": ["icon-only-has-title.no-visible-hint"],
+        "since": "U1"
+      }
+    ],
+    "steps": []
+  },
+  "U17": {
+    "matrix": [
+      {
+        "view": "reader-page-note",
+        "check": "blank-control",
+        "minExamined": 2,
+        "expectSignatures": ["blank-control.empty-glyph"],
+        "since": "U1"
+      },
+      {
+        "view": "reader-note-box",
+        "check": "blank-control",
+        "minExamined": 2,
+        "expectSignatures": ["blank-control.empty-glyph"],
+        "since": "U1"
+      }
+    ],
+    "steps": [{ "id": "52", "expectSignatures": ["52.note-inert"], "since": "U1" }]
+  },
+  "U18": {
+    "matrix": [
+      {
+        "view": "library-card-fresh",
+        "check": "truth-text",
+        "minExamined": 1,
+        "expectSignatures": ["truth-text.last-read-without-data"],
+        "since": "U1"
+      }
+    ],
+    "steps": [{ "id": "61", "expectSignatures": ["61.last-read-fresh"], "since": "U1" }]
+  },
+  "U19": {
+    "matrix": [
+      {
+        "view": "library-empty-wide",
+        "check": "art-fill",
+        "minExamined": 1,
+        "expectSignatures": ["art-fill.gap"],
+        "since": "U1",
+        "themes": ["smithy-day", "smithy-night"],
+        "geoms": ["fhd100"]
+      },
+      {
+        "view": "library",
+        "check": "art-fill",
+        "minExamined": 1,
+        "expectSignatures": ["art-fill.gap"],
+        "since": "U1",
+        "themes": ["smithy-day", "smithy-night"],
+        "pcts": [100]
+      }
+    ],
+    "steps": []
+  },
+  "S4": { "alias": ["U1", "U2"] },
+  "S5": { "alias": ["U3", "U14"] },
+  "S6": { "alias": "U4" },
+  "S7": { "alias": ["U5", "U6"] },
+  "S8": { "alias": "U7" },
+  "S9": { "alias": "U8" },
+  "S10": { "alias": "U8" },
+  "S11": { "alias": "U9" },
+  "S12": { "alias": "U10" },
+  "S13": {
+    "aggregate": true,
+    "steps": [{ "id": "63", "expectSignatures": ["63.toolbar-never-hides"], "since": "U2" }]
+  }
+}

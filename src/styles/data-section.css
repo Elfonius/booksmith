@@ -1,0 +1,92 @@
+/*
+ * data-section.css — data section. Only --bs-* tokens are used:
+ * no fixed color/px/font. Since the component is not wired in, the style
+ * lives only under its own container.
+ */
+
+.bs-data {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bs-space-4);
+  max-width: calc(var(--bs-px) * 360);
+  color: var(--bs-color-text);
+}
+
+.bs-data-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bs-space-1);
+}
+
+.bs-data-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--bs-space-2);
+}
+
+.bs-data-controls .bs-select-t {
+  min-width: calc(var(--bs-px) * 80);
+}
+
+.bs-data-backups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bs-space-1);
+}
+
+.bs-data-backups-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bs-space-2);
+}
+
+.bs-data-backup-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bs-data-backup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--bs-space-1) var(--bs-space-3);
+  padding: var(--bs-space-2) 0;
+  border-top: calc(var(--bs-px) * 1) solid var(--bs-color-border);
+}
+
+.bs-data-backup-name {
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+  overflow-wrap: anywhere;
+}
+
+.bs-data-backup-meta,
+.bs-data-backup-kind {
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+.bs-data-backup-kind {
+  color: var(--bs-color-text-faint);
+  text-align: end;
+}
+
+/* Restore: the backup row's action button is at the right at full row height. */
+.bs-data-backup {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+.bs-data-backup-act {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+
+.bs-data > .bs-roots-sec {
+  padding-top: var(--bs-space-2);
+}

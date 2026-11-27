@@ -1,0 +1,271 @@
+/*
+ * ambient.css — winter-night blacksmith house scene: motion layers, snow canvas and the ambient sound bar.
+ *
+ * Size: one source pixel of the scene = `--bs-ws-u` (CSS px) = one INTEGER device pixel (computed by WinterScene.tsx).
+ * Scene sizes `calc(var(--bs-ws-u) * n)`; the surrounding layout stays on `--bs-px` (art pixel).
+ * Color only from tokens; durations from the TS constant (`--bs-ws-*-cycle`). The component is never drawn in the Minimal theme.
+ */
+
+/* ---------------------------------------------------------------- stack: scene + sound bar */
+.bs-ws {
+  --bs-ws-u: calc(var(--bs-px) / 2);
+  flex: none;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 4);
+  width: calc(var(--bs-ws-u) * 384);
+}
+
+.bs-ws[hidden] {
+  display: none;
+}
+
+/* Scene box = the scene itself (the extra sizes of library.css `.bs-lib-diorama` are overridden here). */
+.bs-ws .bs-lib-diorama,
+.bs-ws .bs-lib-diorama.bs-frame,
+.bs-ws .bs-lib-diorama[data-empty='1'] {
+  width: calc(var(--bs-ws-u) * 384);
+  height: calc(var(--bs-ws-u) * 256);
+}
+
+.bs-ws .bs-lib-scene {
+  background-image: var(--bs-art-scene-winter);
+  image-rendering: pixelated;
+}
+
+/* ---------------------------------------------------------------- cat and mug steam */
+.bs-ws-cat,
+.bs-ws-steam {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bs-ws-cat {
+  left: calc(var(--bs-ws-u) * 5);
+  top: calc(var(--bs-ws-u) * 190);
+  width: calc(var(--bs-ws-u) * 80);
+  height: calc(var(--bs-ws-u) * 44);
+}
+
+.bs-ws-steam {
+  left: calc(var(--bs-ws-u) * 260);
+  top: calc(var(--bs-ws-u) * 108);
+  width: calc(var(--bs-ws-u) * 20);
+  height: calc(var(--bs-ws-u) * 40);
+}
+
+.bs-ws-cat .bs-ws-strip,
+.bs-ws-steam .bs-ws-strip {
+  width: 800%;
+}
+
+/* Day is the default; the night strip is the same 8 frames in the night palette. The steam is the same in both themes. */
+.bs-ws-cat .bs-ws-strip {
+  background-image: url(/art/scenes/winter-smithy-cat-day-strip.png);
+  animation: bs-ws-steps-8 var(--bs-ws-cat-cycle) steps(8) infinite;
+  animation-play-state: running;
+}
+
+html[data-theme='smithy-night'] .bs-ws-cat .bs-ws-strip {
+  background-image: url(/art/scenes/winter-smithy-cat-night-strip.png);
+}
+
+.bs-ws-steam .bs-ws-strip {
+  background-image: url(/art/scenes/winter-smithy-steam-strip.png);
+  animation: bs-ws-steps-8 var(--bs-ws-steam-cycle) steps(8) infinite;
+}
+
+@keyframes bs-ws-steps-8 {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* ---------------------------------------------------------------- forge and lantern flicker (diff strips) */
+.bs-ws-fire,
+.bs-ws-lantern {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bs-ws-fire {
+  left: calc(var(--bs-ws-u) * 20);
+  top: calc(var(--bs-ws-u) * 90);
+  width: calc(var(--bs-ws-u) * 60);
+  height: calc(var(--bs-ws-u) * 60);
+}
+
+.bs-ws-lantern {
+  left: calc(var(--bs-ws-u) * 156);
+  top: calc(var(--bs-ws-u) * 140);
+  width: calc(var(--bs-ws-u) * 24);
+  height: calc(var(--bs-ws-u) * 22);
+}
+
+.bs-ws-strip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 600%;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  will-change: transform;
+}
+
+.bs-ws-fire .bs-ws-strip {
+  background-image: url(/art/scenes/winter-smithy-fire-strip.png);
+  animation: bs-ws-steps var(--bs-ws-fire-cycle) steps(6) infinite;
+}
+
+.bs-ws-lantern .bs-ws-strip {
+  background-image: url(/art/scenes/winter-smithy-lantern-strip.png);
+  animation: bs-ws-steps var(--bs-ws-lantern-cycle) steps(6) infinite;
+}
+
+@keyframes bs-ws-steps {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Does not play while the tab is hidden, the scene is off-screen or motion is off (WinterScene `data-paused`). */
+.bs-ws[data-paused='true'] .bs-ws-strip {
+  animation-play-state: paused;
+}
+
+/* The still state is always frame 1: when animation is turned off the strip stays at translateX(0). */
+.bs-ws[data-motion='off'] .bs-ws-strip {
+  animation: none;
+}
+
+/* Animations off or reduced motion: strips are not drawn, the scene base remains (forge/lantern/cat/steam still frame). */
+html[data-animations='off'] .bs-ws-fire,
+html[data-animations='off'] .bs-ws-lantern,
+html[data-animations='off'] .bs-ws-cat,
+html[data-animations='off'] .bs-ws-steam {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bs-ws-fire,
+  .bs-ws-lantern,
+  .bs-ws-cat,
+  .bs-ws-steam {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- snow in the window */
+.bs-ws-snow {
+  position: absolute;
+  left: calc(var(--bs-ws-u) * 304);
+  top: calc(var(--bs-ws-u) * 62);
+  width: calc(var(--bs-ws-u) * 69);
+  height: calc(var(--bs-ws-u) * 77);
+  image-rendering: pixelated;
+  pointer-events: none;
+  /* The particle color is read by the canvas with `getComputedStyle().color`: cream at night, white-cream by day. */
+  color: var(--bs-color-text);
+}
+
+html[data-theme='smithy-day'] .bs-ws-snow {
+  color: var(--bs-color-surface);
+}
+
+/* ---------------------------------------------------------------- sound bar */
+.bs-ws-sound {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 4);
+  padding: calc(var(--bs-px) * 8);
+  background: var(--bs-color-surface);
+  color: var(--bs-color-text);
+  min-width: 0;
+}
+
+.bs-ws-sound-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--bs-px) * 2) calc(var(--bs-px) * 6);
+  min-width: 0;
+}
+
+/* ▶ / ❚❚: a single main transport button; on the first visit it is prominent as "Play ambient sound". */
+.bs-ws-play {
+  flex: none;
+  gap: calc(var(--bs-px) * 3);
+}
+
+.bs-ws-glyph {
+  display: inline-grid;
+  place-items: center;
+  min-width: calc(var(--bs-px) * 6);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  color: var(--bs-color-on-selected);
+}
+
+.bs-ws-play[aria-checked='false'] .bs-ws-glyph {
+  color: var(--bs-color-accent);
+}
+
+.bs-ws-stems {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--bs-px) * 2) calc(var(--bs-px) * 4);
+  min-width: 0;
+}
+
+.bs-ws-stem {
+  flex: none;
+  gap: calc(var(--bs-px) * 2);
+  color: var(--bs-color-text-secondary);
+}
+
+.bs-ws-stem[aria-checked='true'] {
+  color: var(--bs-color-text);
+}
+
+.bs-ws-dot {
+  width: calc(var(--bs-px) * 3);
+  height: calc(var(--bs-px) * 3);
+  border: var(--bs-border-width) solid var(--bs-color-border);
+  background: var(--bs-color-surface-inset);
+}
+
+.bs-ws-stem[aria-checked='true'] .bs-ws-dot {
+  border-color: var(--bs-color-accent);
+  background: var(--bs-color-accent);
+}
+
+.bs-ws-status {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / 1.2 var(--bs-font-ui);
+  color: var(--bs-color-text-secondary);
+}
+
+/* "Sound ready": it was on in the previous session, continues on the first click; the hint is emphasized. */
+.bs-ws-status[data-status='ready'],
+.bs-ws-status[data-status='paused'] {
+  color: var(--bs-color-text);
+}
+
+.bs-ws-note {
+  margin: 0;
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / 1.25 var(--bs-font-ui);
+  color: var(--bs-color-text-secondary);
+}

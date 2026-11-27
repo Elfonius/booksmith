@@ -1,0 +1,196 @@
+/*
+ * Command palette (Ctrl+K). Only --bs-* tokens. The surface is `bs-dialog bs-panel` + `bs-dlg-in bs-stitcher`
+ * (menus.css: in Smithy a leather frame + parchment body + stitch; in Minimal a flat surface). Rows are drawn in the
+ * `bs-select-o` (selector list) plaque language: selected = btn plaque (Smithy) / state-selected (Minimal).
+ */
+
+html[data-style] .bs-dialog.bs-panel.bs-pal {
+  inset: calc(var(--bs-px) * 36) 0 auto 0;
+  margin: 0 auto;
+  max-width: calc(var(--bs-px) * 280);
+  width: min(calc(100vw - var(--bs-space-16)), calc(var(--bs-px) * 280));
+  max-height: calc(100vh - calc(var(--bs-px) * 56));
+}
+
+html[data-style='smithy'] .bs-pal-in {
+  padding: calc(var(--bs-px) * 7) calc(var(--bs-px) * 7) calc(var(--bs-px) * 6);
+}
+
+.bs-pal-in {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 2);
+  min-width: 0;
+}
+
+.bs-search.bs-pal-search {
+  flex: none;
+  height: calc(var(--bs-px) * 18);
+  margin-bottom: calc(var(--bs-px) * 2);
+}
+
+.bs-search.bs-pal-search .bs-ic {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.bs-search.bs-pal-search input {
+  padding-inline-end: calc(var(--bs-px) * 4);
+}
+
+.bs-pal-list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 3);
+  max-height: calc(var(--bs-px) * 140);
+  min-height: 0;
+  padding-bottom: calc(var(--bs-px) * 3);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.bs-pal-group {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 1);
+}
+
+.bs-pal-gh {
+  margin: 0;
+  padding: calc(var(--bs-px) * 2) calc(var(--bs-px) * 5) calc(var(--bs-px) * 1);
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+}
+
+html[data-style='smithy'] .bs-pal-gh {
+  color: var(--bs-color-accent-text);
+  font: var(--bs-font-display-weight) var(--bs-font-size-pixel-1) / 1 var(--bs-font-display);
+  letter-spacing: 0;
+}
+
+.bs-select-o.bs-pal-o {
+  align-items: center;
+  min-width: 0;
+}
+
+.bs-pal-l {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bs-pal-d {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / var(--bs-line-height-tight)
+    var(--bs-font-ui);
+}
+
+.bs-pal-h {
+  flex: none;
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / var(--bs-line-height-tight)
+    var(--bs-font-ui);
+}
+
+/* In the selected row the secondary text stays readable on the plaque too. */
+.bs-pal-o[aria-selected='true'] .bs-pal-d,
+.bs-pal-o[aria-selected='true'] .bs-pal-h {
+  color: inherit;
+}
+
+html[data-style='smithy'] .bs-pal-o[aria-selected='true'] {
+  font-weight: var(--bs-font-weight-semibold);
+}
+
+.bs-pal-mark {
+  background: none;
+  color: inherit;
+  font-weight: var(--bs-font-weight-semibold);
+  text-decoration: underline;
+  text-decoration-thickness: var(--bs-border-width);
+  text-underline-offset: calc(var(--bs-px) * 2);
+}
+
+.bs-pal-empty {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--bs-px) * 3);
+  padding: calc(var(--bs-px) * 6) calc(var(--bs-px) * 5);
+}
+
+.bs-pal-eh {
+  margin: 0;
+  color: var(--bs-color-text);
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+.bs-pal-ep {
+  margin: 0;
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+.bs-pal-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--bs-px) * 2) calc(var(--bs-px) * 8);
+  margin: calc(var(--bs-px) * 2) 0 0;
+  padding: calc(var(--bs-px) * 3) calc(var(--bs-px) * 2) 0;
+  border-top: var(--bs-border-width) solid var(--bs-color-border);
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+.bs-pal-kbd {
+  display: inline-block;
+  min-width: calc(var(--bs-px) * 9);
+  margin-inline-end: calc(var(--bs-px) * 1);
+  padding: 0 calc(var(--bs-px) * 2);
+  text-align: center;
+  background: var(--bs-color-surface-inset);
+  color: var(--bs-color-text);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border);
+  border-radius: var(--bs-radius-sm);
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui-small) / calc(var(--bs-px) * 9)
+    var(--bs-font-ui);
+}
+
+html[data-style='minimal'] .bs-dialog.bs-panel.bs-pal {
+  border: var(--bs-border-width) solid var(--bs-color-border);
+  border-radius: var(--bs-radius-md);
+  box-shadow: var(--bs-shadow-2);
+}
+
+html[data-style='minimal'] .bs-pal-o {
+  border-radius: var(--bs-radius-sm);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bs-pal[open] {
+    animation: bs-pal-in var(--bs-motion-fast) var(--bs-ease-standard) both;
+  }
+}
+
+@keyframes bs-pal-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .bs-pal-o[aria-selected='true'] {
+    outline: var(--bs-border-width) solid currentColor;
+    outline-offset: calc(var(--bs-px) * -1);
+  }
+}

@@ -1,0 +1,188 @@
+GIMP Palette
+Name: BookSmith v2 (Demirhane + Sade + okuma + highlight)
+Columns: 8
+#
+ 30   9   3	1E0903 outline-night
+ 11   4   1	0B0401 soot-1
+ 14   6   3	0E0603 soot-2
+ 20   9   5	140905 soot-3
+ 27  13   9	1B0D09 soot-4
+ 47  24  15	2F180F oak-1
+ 74  34  22	4A2216 oak-2
+ 90  44  24	5A2C18 oak-3
+107  42  13	6B2A0D oak-4
+115  57  27	73391B oak-5
+ 24  11   7	180B07 wall-night-1
+ 32  16  10	20100A wall-night-2
+ 42  21  13	2A150D wall-night-3
+ 52  27  16	341B10 wall-night-4
+ 64  36  21	402415 wall-night-5
+ 77  33  17	4D2111 walnut-1
+ 95  44  21	5F2C15 walnut-2
+168  78  19	A84E13 walnut-3
+210 123  34	D27B22 walnut-4
+168  51  12	A8330C ember-1
+222 100  11	DE640B ember-2
+245 154  44	F59A2C ember-3
+255 227 138	FFE38A ember-4
+245 167  66	F5A742 ember-text
+255 176  77	FFB04D ember-hover
+122  68  20	7A4414 lantern-1
+192 121  31	C0791F lantern-2
+242 181  47	F2B52F lantern-3
+251 222 128	FBDE80 lantern-4
+185 143  98	B98F62 parch-1
+214 178 124	D6B27C parch-2
+235 210 160	EBD2A0 parch-3
+247 232 196	F7E8C4 parch-4
+217 178 122	D9B27A tan
+184 143  94	B88F5E tan-dim
+168 118  74	A8764A tan-line
+ 74  36  18	4A2412 glow-night-1
+ 99  49  22	633116 glow-night-2
+138  69  25	8A4519 glow-night-3
+207 156  99	CF9C63 honey-wall-1
+214 165 108	D6A56C honey-wall-2
+220 174 117	DCAE75 honey-wall-3
+227 184 127	E3B87F honey-wall-4
+235 196 141	EBC48D honey-wall-5
+194 139  82	C28B52 honey-1
+214 168 104	D6A868 honey-2
+229 191 132	E5BF84 honey-3
+236 211 160	ECD3A0 honey-4
+245 223 174	F5DFAE honey-5
+251 231 176	FBE7B0 honey-6
+249 188  75	F9BC4B honey-sun
+138  74  34	8A4A22 honey-umber-1
+106  50  20	6A3214 honey-umber-0
+122  61  24	7A3D18 honey-umber-2
+ 74  35  13	4A230D honey-umber-3
+110  31   4	6E1F04 honey-umber-4
+107  58  28	6B3A1C honey-umber-5
+ 42  18   8	2A1208 honey-ink
+ 41  12   4	290C04 outline-day
+142  84  38	8E5426 shade-day-1
+168 104  47	A8682F shade-day-2
+192 127  66	C07F42 shade-day-3
+232 199 142	E8C78E glow-day-1
+240 214 160	F0D6A0 glow-day-2
+248 230 184	F8E6B8 glow-day-3
+ 19  38  81	132651 nightblue-1
+ 33  72 117	214875 nightblue-2
+ 79 143 176	4F8FB0 nightblue-3
+ 38  42  56	262A38 steel-1
+ 63  77  84	3F4D54 steel-2
+127 146 154	7F929A steel-3
+ 78  28  40	4E1C28 rug-1
+140  42  30	8C2A1E rug-2
+184  74  42	B84A2A rug-3
+ 35  64  45	23402D moss-1
+ 61 107  58	3D6B3A moss-2
+125 162  74	7DA24A moss-3
+ 58  36  71	3A2447 plum-1
+ 94  58 102	5E3A66 plum-2
+141  92 138	8D5C8A plum-3
+255 154 134	FF9A86 status-night-danger
+155 196 106	9BC46A status-night-success
+127 179 209	7FB3D1 status-night-info
+ 74  46  12	4A2E0C status-night-warning-soft
+122  74   0	7A4A00 status-day-warning
+ 47  95  42	2F5F2A status-day-success
+240 201 180	F0C9B4 status-day-soft-danger
+249 224 160	F9E0A0 status-day-soft-warning
+213 227 181	D5E3B5 status-day-soft-success
+207 224 232	CFE0E8 status-day-soft-info
+244 242 237	F4F2ED paper-1
+251 250 247	FBFAF7 paper-2
+237 234 227	EDEAE3 paper-3
+255 255 255	FFFFFF paper-4
+234 230 221	EAE6DD paper-hover
+224 219 208	E0DBD0 paper-active
+226 222 213	E2DED5 paper-line, paper/reader-rule
+126 120 109	7E786D paper-line-strong
+221 216 205	DDD8CD paper-track
+ 31  29  26	1F1D1A ink-1
+ 79  75  69	4F4B45 ink-2
+106 101  92	6A655C ink-3
+ 23  22  20	171614 charcoal-1
+ 31  30  27	1F1E1B charcoal-2
+ 18  17  16	121110 charcoal-3
+ 41  39  36	292724 charcoal-4, sade-glow-dark-2
+ 42  40  37	2A2825 charcoal-hover
+ 51  48  41	333029 charcoal-active
+ 46  44  40	2E2C28 charcoal-line
+ 61  59  55	3D3B37 charcoal-track
+127 121 111	7F796F charcoal-line-strong
+119 113 106	77716A charcoal-thumb
+236 232 225	ECE8E1 bone-1
+185 179 168	B9B3A8 bone-2
+156 150 139	9C968B bone-3
+169  75  35	A94B23 clay-light
+146  64  28	92401C clay-light-hover
+123  53  23	7B3517 clay-light-active
+243 228 218	F3E4DA clay-light-soft
+218 131  89	DA8359 clay-dark
+232 155 116	E89B74 clay-dark-hover
+201 113  74	C9714A clay-dark-active
+ 58  42  34	3A2A22 clay-dark-soft
+179  38  30	B3261E sade-light-danger
+138  90   0	8A5A00 sade-light-warning
+ 43 111  47	2B6F2F sade-light-success
+ 31  95 168	1F5FA8 sade-light-info
+251 227 224	FBE3E0 sade-light-danger-soft
+251 235 200	FBEBC8 sade-light-warning-soft
+221 238 221	DDEEDD sade-light-success-soft
+220 232 245	DCE8F5 sade-light-info-soft
+242 162 155	F2A29B sade-dark-danger
+230 180  80	E6B450 sade-dark-warning
+140 203 143	8CCB8F sade-dark-success
+141 184 232	8DB8E8 sade-dark-info, dark/reader-link
+ 58  31  29	3A1F1D sade-dark-danger-soft
+ 53  41  26	35291A sade-dark-warning-soft
+ 31  51  34	1F3322 sade-dark-success-soft
+ 28  43  61	1C2B3D sade-dark-info-soft
+227 223 214	E3DFD6 sade-warm-gray-1
+207 200 186	CFC8BA sade-warm-gray-2
+181 173 157	B5AD9D sade-warm-gray-3
+142 136 125	8E887D sade-warm-gray-4
+239 236 229	EFECE5 sade-shade-light-1
+229 225 216	E5E1D8 sade-shade-light-2
+217 212 201	D9D4C9 sade-shade-light-3
+ 27  26  24	1B1A18 sade-shade-dark-1
+ 20  19  17	141311 sade-shade-dark-2
+ 15  14  13	0F0E0D sade-shade-dark-3
+ 36  35  31	24231F sade-glow-dark-1
+ 47  45  42	2F2D2A sade-glow-dark-3
+245 197  24	F5C518 hl-yellow-solid
+ 91 191 122	5BBF7A hl-green-solid
+ 91 155 213	5B9BD5 hl-blue-solid
+232 122 164	E87AA4 hl-pink-solid
+166 133 226	A685E2 hl-purple-solid
+ 30  26  22	1E1A16 hl-ink
+250 249 246	FAF9F6 paper/reader-bg
+ 26  26  26	1A1A1A paper/reader-text
+ 92  90  85	5C5A55 paper/reader-muted
+ 31  90 153	1F5A99 paper/reader-link
+216 212 202	D8D4CA paper/reader-selection
+244 236 216	F4ECD8 sepia/reader-bg
+ 59  47  47	3B2F2F sepia/reader-text
+107  90  74	6B5A4A sepia/reader-muted
+138  58  18	8A3A12 sepia/reader-link
+211 198 168	D3C6A8 sepia/reader-selection
+221 208 180	DDD0B4 sepia/reader-rule
+ 22  21  20	161514 dark/reader-bg
+216 212 204	D8D4CC dark/reader-text
+163 158 148	A39E94 dark/reader-muted
+ 70  67  62	46433E dark/reader-selection
+ 46  44  41	2E2C29 dark/reader-rule
+242 242 240	F2F2F0 eink/reader-bg
+ 17  17  17	111111 eink/reader-text, eink/reader-link
+ 68  68  68	444444 eink/reader-muted
+207 207 203	CFCFCB eink/reader-selection
+201 201 197	C9C9C5 eink/reader-rule
+ 22  16  10	16100A lantern/reader-bg
+230 184 111	E6B86F lantern/reader-text
+184 143  90	B88F5A lantern/reader-muted
+255 199 107	FFC76B lantern/reader-link
+ 90  58  18	5A3A12 lantern/reader-selection
+ 58  42  24	3A2A18 lantern/reader-rule

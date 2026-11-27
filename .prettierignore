@@ -1,0 +1,44 @@
+# Build output, dependencies and build directories
+node_modules/
+dist/
+target/
+src-tauri/
+crates/
+spikes/
+test-corpus/
+public/
+
+# Visual contract and docs: the North Star / identity files are frozen;
+# markdown formatting is a separate concern.
+docs/
+*.md
+
+# CI workflows are formatted separately.
+.github/
+
+# Node tools that are formatted separately
+scripts/corpus/
+scripts/pdf-smoke.mjs
+scripts/sync-art.mjs
+
+# Lockfiles and Rust manifests
+pnpm-lock.yaml
+Cargo.lock
+Cargo.toml
+
+# Tool caches (not formatted)
+*.tsbuildinfo
+.eslintcache
+.prettiercache
+
+# ts-rs output
+src/ipc/generated/
+
+# sync-art output: the format comes from the source (docs/design/north-star/theme-art.css);
+# not hand- or Prettier-formatted; `pnpm sync:art` regenerates it.
+src/styles/art.css
+# reader icon tokens: same generation pipeline (docs/design/north-star/reader-art.css)
+src/styles/reader-art.css
+
+# gen-notices output (scripts/legal/gen-notices.mjs): the JSON format comes from the generator.
+src/legal/

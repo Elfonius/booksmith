@@ -1,0 +1,9 @@
+{
+  "comment": "Reviewed copyleft exceptions. The red warning stays; the decision belongs to the product owner. A stale entry is an error.",
+  "reviewed": [
+    {
+      "name": "Liberation Fonts 1.x",
+      "reason": "GPL-2.0 + font exception veri dosyaları (PDF.js standard_fonts/LiberationSans-*.ttf, değiştirilmemiş, kod bağlanmaz); ADR-053: şimdilik tutulur, bildirimle; yayın öncesi hukuki inceleme bekliyor"
+    }
+  ]
+}

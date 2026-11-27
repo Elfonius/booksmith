@@ -1,0 +1,191 @@
+[
+  {
+    "view": "library-menu-card",
+    "check": "rect-overlap",
+    "selector": "a.bs-bk-link",
+    "signature": "rect-overlap.covered",
+    "cells": "*",
+    "bug": "RC7",
+    "why": "Kartın üç nokta düğmesi (hover/menü açıkken) kart bağlantısının sağ üst köşesinin üstünde durur; bağlantının geri kalanı tıklanabilir. Tasarım gereği örtüşme."
+  },
+  {
+    "view": "notes",
+    "check": "rect-overlap",
+    "selector": "input",
+    "signature": "rect-overlap.covered",
+    "cells": "*",
+    "bug": "RC7",
+    "why": "Arama kutusunun solundaki büyüteç simgesi `pointer-events:none` örtüdür (tıklama girdiye geçer); örtü olarak sayılan ölçüm sınırı."
+  },
+  {
+    "view": "reader-personalize-hover",
+    "check": "blank-control",
+    "selector": "button.bs-rd-bmtab[data-act=bm]",
+    "signature": "blank-control.empty-glyph",
+    "cells": "*",
+    "bug": "RC6",
+    "why": "Glif/zemin kontrastı eşik altında: kısmen Kişiselleştir/Görünüm penceresinin örtüsü altında ölçüm (hover/selected görünümleri), kısmen Sade açık temada ince glifler (more, vurgu damlaları, yer imi kurdelesi); sürekli (#43) ve sanat kararı."
+  },
+  {
+    "view": "reader-personalize-hover",
+    "check": "blank-control",
+    "selector": "button.bs-rd-tb[data-act=panel]",
+    "signature": "blank-control.empty-glyph",
+    "cells": "*",
+    "bug": "RC6",
+    "why": "Glif/zemin kontrastı eşik altında: kısmen Kişiselleştir/Görünüm penceresinin örtüsü altında ölçüm (hover/selected görünümleri), kısmen Sade açık temada ince glifler (more, vurgu damlaları, yer imi kurdelesi); sürekli (#43) ve sanat kararı."
+  },
+  {
+    "view": "reader-personalize-hover",
+    "check": "blank-control",
+    "selector": "button.bs-rd-tb.bs-rd-look[data-act=look]",
+    "signature": "blank-control.empty-glyph",
+    "cells": "*",
+    "bug": "RC6",
+    "why": "Glif/zemin kontrastı eşik altında: kısmen Kişiselleştir/Görünüm penceresinin örtüsü altında ölçüm (hover/selected görünümleri), kısmen Sade açık temada ince glifler (more, vurgu damlaları, yer imi kurdelesi); sürekli (#43) ve sanat kararı."
+  },
+  {
+    "view": "reader-personalize-hover",
+    "check": "blank-control",
+    "selector": "button.bs-rd-tb[data-act=full]",
+    "signature": "blank-control.empty-glyph",
+    "cells": "*",
+    "bug": "RC6",
+    "why": "Glif/zemin kontrastı eşik altında: kısmen Kişiselleştir/Görünüm penceresinin örtüsü altında ölçüm (hover/selected görünümleri), kısmen Sade açık temada ince glifler (more, vurgu damlaları, yer imi kurdelesi); sürekli (#43) ve sanat kararı."
+  },
+  {
+    "view": "reader-personalize-hover",
+    "check": "blank-control",
+    "selector": "button.bs-rd-tb[data-act=highlight]",
+    "signature": "blank-control.empty-glyph",
+    "cells": "*",
+    "bug": "RC6",
+    "why": "Glif/zemin kontrastı eşik altında: kısmen Kişiselleştir/Görünüm penceresinin örtüsü altında ölçüm (hover/selected görünümleri), kısmen Sade açık temada ince glifler (more, vurgu damlaları, yer imi kurdelesi); sürekli (#43) ve sanat kararı."
+  },
+  {
+    "view": "reader-personalize-hover",
+    "check": "blank-control",
+    "selector": "button.bs-rd-tb[data-act=note]",
+    "signature": "blank-control.empty-glyph",
+    "cells": "*",
+    "bug": "RC6",
+    "why": "Glif/zemin kontrastı eşik altında: kısmen Kişiselleştir/Görünüm penceresinin örtüsü altında ölçüm (hover/selected görünümleri), kısmen Sade açık temada ince glifler (more, vurgu damlaları, yer imi kurdelesi); sürekli (#43) ve sanat kararı."
+  },
+  {
+    "view": "reader-personalize-selected",
+    "check": "blank-control",
+    "selector": "button.bs-rd-bmtab[data-act=bm]",
+    "signature": "blank-control.empty-glyph",
+    "cells": "*",
+    "bug": "RC6",
+    "why": "Glif/zemin kontrastı eşik altında: kısmen Kişiselleştir/Görünüm penceresinin örtüsü altında ölçüm (hover/selected görünümleri), kısmen Sade açık temada ince glifler (more, vurgu damlaları, yer imi kurdelesi); sürekli (#43) ve sanat kararı."
+  },
+  {
+    "view": "reader-personalize-selected",
+    "check": "blank-control",
+    "selector": "button.bs-rd-tb[data-act=panel]",
+    "signature": "blank-control.empty-glyph",
+    "cells": "*",
+    "bug": "RC6",
+    "why": "Glif/zemin kontrastı eşik altında: kısmen Kişiselleştir/Görünüm penceresinin örtüsü altında ölçüm (hover/selected görünümleri), kısmen Sade açık temada ince glifler (more, vurgu damlaları, yer imi kurdelesi); sürekli (#43) ve sanat kararı."
+  },
+  {
+    "view": "reader-personalize-selected",
+    "check": "blank-control",
+    "selector": "button.bs-rd-tb.bs-rd-look[data-act=look]",
+    "signature": "blank-control.empty-glyph",
+    "cells": "*",
+    "bug": "RC6",
+    "why": "Glif/zemin kontrastı eşik altında: kısmen Kişiselleştir/Görünüm penceresinin örtüsü altında ölçüm (hover/selected görünümleri), kısmen Sade açık temada ince glifler (more, vurgu damlaları, yer imi kurdelesi); sürekli (#43) ve sanat kararı."
+  },
+  {
+    "view": "reader-personalize-selected",
+    "check": "blank-control",
+    "selector": "button.bs-rd-tb[data-act=full]",
+    "signature": "blank-control.empty-glyph",
+    "cells": "*",
+    "bug": "RC6",
+    "why": "Glif/zemin kontrastı eşik altında: kısmen Kişiselleştir/Görünüm penceresinin örtüsü altında ölçüm (hover/selected görünümleri), kısmen Sade açık temada ince glifler (more, vurgu damlaları, yer imi kurdelesi); sürekli (#43) ve sanat kararı."
+  },
+  {
+    "view": "reader-personalize-selected",
+    "check": "blank-control",
+    "selector": "button.bs-rd-tb[data-act=highlight]",
+    "signature": "blank-control.empty-glyph",
+    "cells": "*",
+    "bug": "RC6",
+    "why": "Glif/zemin kontrastı eşik altında: kısmen Kişiselleştir/Görünüm penceresinin örtüsü altında ölçüm (hover/selected görünümleri), kısmen Sade açık temada ince glifler (more, vurgu damlaları, yer imi kurdelesi); sürekli (#43) ve sanat kararı."
+  },
+  {
+    "view": "reader-personalize-selected",
+    "check": "blank-control",
+    "selector": "button.bs-rd-tb[data-act=note]",
+    "signature": "blank-control.empty-glyph",
+    "cells": "*",
+    "bug": "RC6",
+    "why": "Glif/zemin kontrastı eşik altında: kısmen Kişiselleştir/Görünüm penceresinin örtüsü altında ölçüm (hover/selected görünümleri), kısmen Sade açık temada ince glifler (more, vurgu damlaları, yer imi kurdelesi); sürekli (#43) ve sanat kararı."
+  },
+  {
+    "view": "settings-appearance",
+    "check": "art-visible",
+    "selector": "span.bs-mi-th-scene",
+    "signature": "art-visible.art-unmarked",
+    "cells": "*",
+    "bug": "RC2",
+    "why": "Tema küçük resmi sahnenin kırpılmış küçük bir önizlemesidir (cover); ekran görüntüsünde tam ve okunaklı. Ölçüm sınırı."
+  },
+  {
+    "view": "settings-appearance",
+    "check": "art-visible",
+    "selector": "span.bs-mi-th-scene",
+    "signature": "art-visible.cropped",
+    "cells": "*",
+    "bug": "RC2",
+    "why": "Tema küçük resmi sahnenin kırpılmış küçük bir önizlemesidir (cover); ekran görüntüsünde tam ve okunaklı. Ölçüm sınırı."
+  },
+  {
+    "view": "settings-appearance",
+    "check": "art-visible",
+    "selector": "span.bs-mi-th-scene~2",
+    "signature": "art-visible.art-unmarked",
+    "cells": "*",
+    "bug": "RC2",
+    "why": "Tema küçük resmi sahnenin kırpılmış küçük bir önizlemesidir (cover); ekran görüntüsünde tam ve okunaklı. Ölçüm sınırı."
+  },
+  {
+    "view": "settings-appearance",
+    "check": "art-visible",
+    "selector": "span.bs-mi-th-scene~2",
+    "signature": "art-visible.cropped",
+    "cells": "*",
+    "bug": "RC2",
+    "why": "Tema küçük resmi sahnenin kırpılmış küçük bir önizlemesidir (cover); ekran görüntüsünde tam ve okunaklı. Ölçüm sınırı."
+  },
+  {
+    "view": "settings-reading",
+    "check": "selected-distinct",
+    "selector": "button.bs-mi-opt~3",
+    "signature": "selected-distinct.selected",
+    "cells": "*",
+    "bug": "RC4",
+    "why": "Sade: seçili segment/sekme beyaz hap + kalın etiket + vurgu simgesiyle ayrışır; ortalama renk uzaklığı eşiğin altında (ince ton farkı). Görsel olarak ayırt edilir, WCAG 1.4.1 yalnız renge dayanmaz."
+  },
+  {
+    "view": "reader-personalize-selected",
+    "check": "blank-control",
+    "selector": "button.bs-rd-tb[data-act=search]",
+    "signature": "blank-control.empty-glyph",
+    "cells": "*",
+    "bug": "RC6",
+    "why": "Glif/zemin kontrastı eşik altında: kısmen Kişiselleştir/Görünüm penceresinin örtüsü altında ölçüm (hover/selected görünümleri), kısmen Sade açık temada ince glifler (more, vurgu damlaları, yer imi kurdelesi); sürekli (#43) ve sanat kararı."
+  },
+  {
+    "view": "reader-personalize-hover",
+    "check": "selected-distinct",
+    "selector": "button.bs-rd-look-theme",
+    "signature": "selected-distinct.selected",
+    "cells": ["reader-personalize-hover-smithy-day-*-200.png"],
+    "bug": "RC6",
+    "why": "Görünüm penceresi %200'de okuma teması karolarını kaydırma alanının altında yarım keser; seçili karo ölçümü kırpılmış alan üzerinden yapılır (ölçüm sınırı, seçili karo tam görünürken ayırt edilebilir)."
+  }
+]

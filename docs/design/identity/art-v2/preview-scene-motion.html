@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<title>BookSmith — kış atölyesi hareket önizlemesi</title>
+<style>
+  body { margin: 0; padding: 24px; background: #20140f; color: #f7e8c4; font: 14px/1.4 system-ui, sans-serif; }
+  h1 { font-size: 20px; } h2 { font-size: 15px; margin-top: 28px; }
+  p { max-width: 72ch; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: start; }
+  .scene { position: relative; width: 1152px; height: 768px; max-width: 100%; background: url(scenes/winter-smithy-night-1x.png) 0 0 / 100% 100% no-repeat; image-rendering: pixelated; }
+  .thumb { display: block; overflow: hidden; background: #2d1a12; image-rendering: pixelated; flex: none; }
+  .thumb img { display: block; image-rendering: pixelated; }
+  .cat, .steam { position: absolute; image-rendering: pixelated; }
+  .cat { left: 1.3020833333333335%; top: 74.21875%; width: 20.833333333333336%; height: 17.1875%; }
+  .steam { left: 67.70833333333334%; top: 42.1875%; width: 5.208333333333334%; height: 15.625%; }
+  .cat i, .steam i { display: block; width: 800%; height: 100%; background-size: 100% 100%; animation: steps8 2.8s steps(8) infinite; }
+  .steam i { animation-duration: 1.6s; }
+  .cat i { background-image: url(scenes/winter-smithy-cat-night-strip.png); }
+  .steam i { background-image: url(scenes/winter-smithy-steam-strip.png); }
+  @keyframes steps8 { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+</style>
+<button type="button" id="t">Gece / Gündüz</button>
+<h1>Kış atölyesi — sahne + şeritler (3×)</h1>
+<p>Sahne 384x256 sanat pikseli; burada 3× gösterilir. Kedi ve buhar 8 karelik şeritlerdir; gece/gündüz düğmesi
+kedi paletini ve taban sahneyi değiştirir.</p>
+<div class="scene">
+  <span class="cat"><i></i></span>
+  <span class="steam"><i></i></span>
+</div>
+<h2>Kedi gece — 8 kare (3×)</h2>
+<div class="row"><span class="thumb" style="width:240px;height:132px"><img src="scenes/winter-smithy-cat-night-strip.png" style="width:1920px;height:132px;margin-left:0px" alt="kare 1"></span><span class="thumb" style="width:240px;height:132px"><img src="scenes/winter-smithy-cat-night-strip.png" style="width:1920px;height:132px;margin-left:-240px" alt="kare 2"></span><span class="thumb" style="width:240px;height:132px"><img src="scenes/winter-smithy-cat-night-strip.png" style="width:1920px;height:132px;margin-left:-480px" alt="kare 3"></span><span class="thumb" style="width:240px;height:132px"><img src="scenes/winter-smithy-cat-night-strip.png" style="width:1920px;height:132px;margin-left:-720px" alt="kare 4"></span><span class="thumb" style="width:240px;height:132px"><img src="scenes/winter-smithy-cat-night-strip.png" style="width:1920px;height:132px;margin-left:-960px" alt="kare 5"></span><span class="thumb" style="width:240px;height:132px"><img src="scenes/winter-smithy-cat-night-strip.png" style="width:1920px;height:132px;margin-left:-1200px" alt="kare 6"></span><span class="thumb" style="width:240px;height:132px"><img src="scenes/winter-smithy-cat-night-strip.png" style="width:1920px;height:132px;margin-left:-1440px" alt="kare 7"></span><span class="thumb" style="width:240px;height:132px"><img src="scenes/winter-smithy-cat-night-strip.png" style="width:1920px;height:132px;margin-left:-1680px" alt="kare 8"></span></div>
+<h2>Kedi gündüz — 8 kare (3×)</h2>
+<div class="row"><span class="thumb" style="width:240px;height:132px"><img src="scenes/winter-smithy-cat-day-strip.png" style="width:1920px;height:132px;margin-left:0px" alt="kare 1"></span><span class="thumb" style="width:240px;height:132px"><img src="scenes/winter-smithy-cat-day-strip.png" style="width:1920px;height:132px;margin-left:-240px" alt="kare 2"></span><span class="thumb" style="width:240px;height:132px"><img src="scenes/winter-smithy-cat-day-strip.png" style="width:1920px;height:132px;margin-left:-480px" alt="kare 3"></span><span class="thumb" style="width:240px;height:132px"><img src="scenes/winter-smithy-cat-day-strip.png" style="width:1920px;height:132px;margin-left:-720px" alt="kare 4"></span><span class="thumb" style="width:240px;height:132px"><img src="scenes/winter-smithy-cat-day-strip.png" style="width:1920px;height:132px;margin-left:-960px" alt="kare 5"></span><span class="thumb" style="width:240px;height:132px"><img src="scenes/winter-smithy-cat-day-strip.png" style="width:1920px;height:132px;margin-left:-1200px" alt="kare 6"></span><span class="thumb" style="width:240px;height:132px"><img src="scenes/winter-smithy-cat-day-strip.png" style="width:1920px;height:132px;margin-left:-1440px" alt="kare 7"></span><span class="thumb" style="width:240px;height:132px"><img src="scenes/winter-smithy-cat-day-strip.png" style="width:1920px;height:132px;margin-left:-1680px" alt="kare 8"></span></div>
+<h2>Buhar — 8 kare (3×)</h2>
+<div class="row"><span class="thumb" style="width:60px;height:120px"><img src="scenes/winter-smithy-steam-strip.png" style="width:480px;height:120px;margin-left:0px" alt="kare 1"></span><span class="thumb" style="width:60px;height:120px"><img src="scenes/winter-smithy-steam-strip.png" style="width:480px;height:120px;margin-left:-60px" alt="kare 2"></span><span class="thumb" style="width:60px;height:120px"><img src="scenes/winter-smithy-steam-strip.png" style="width:480px;height:120px;margin-left:-120px" alt="kare 3"></span><span class="thumb" style="width:60px;height:120px"><img src="scenes/winter-smithy-steam-strip.png" style="width:480px;height:120px;margin-left:-180px" alt="kare 4"></span><span class="thumb" style="width:60px;height:120px"><img src="scenes/winter-smithy-steam-strip.png" style="width:480px;height:120px;margin-left:-240px" alt="kare 5"></span><span class="thumb" style="width:60px;height:120px"><img src="scenes/winter-smithy-steam-strip.png" style="width:480px;height:120px;margin-left:-300px" alt="kare 6"></span><span class="thumb" style="width:60px;height:120px"><img src="scenes/winter-smithy-steam-strip.png" style="width:480px;height:120px;margin-left:-360px" alt="kare 7"></span><span class="thumb" style="width:60px;height:120px"><img src="scenes/winter-smithy-steam-strip.png" style="width:480px;height:120px;margin-left:-420px" alt="kare 8"></span></div>
+<script>
+  const scene = document.querySelector('.scene');
+  const cat = document.querySelector('.cat i');
+  document.getElementById('t').addEventListener('click', () => {
+    const day = scene.dataset.day === '1';
+    scene.dataset.day = day ? '0' : '1';
+    scene.style.backgroundImage = `url(scenes/winter-smithy-${day ? 'night' : 'day'}-1x.png)`;
+    cat.style.backgroundImage = `url(scenes/winter-smithy-cat-${day ? 'night' : 'day'}-strip.png)`;
+  });
+</script>
+</html>

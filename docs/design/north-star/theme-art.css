@@ -1,0 +1,216 @@
+/* theme-art.css — GENERATED FILE (tools/gen-theme-art.mjs). Do not edit by hand.
+   Per-theme sprite URLs as CSS variables: components use only var(--bs-art-*).
+   The variables are registered as <url> with @property: the URL is resolved relative to this file (the right path even if the view CSS is under views/).
+   There are no sprites in the Minimal theme: the variables stay empty (initial) and Minimal component rules do not use sprite layers. */
+@property --bs-art-badge{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-badge-s{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-board{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-chrome{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-cover-skin{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-cshadow{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-ember-4{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-ember-6{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-ember-8{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-fmt-article{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-fmt-book{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-fmt-comic{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-fmt-manga{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-fmt-pdf{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-frame-c{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-glow-l{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-glow-r{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-glow-s{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-gutter-l{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-gutter-r{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-back{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-bookmarks{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-collections{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-fullscreen{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-highlights{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-library{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-moon{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-notes{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-reading{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-search{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-settings{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-icon-stats{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-lantern{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-leather{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-parch{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-plaque-n-active{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-plaque-n-hover{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-plaque-w-active{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-plaque-w-hover{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-plus{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-rail{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-rail-s{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-ramp-126{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-ramp-28{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-ramp-38{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-ramp-62{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-seal{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-seal-local{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-seal-offline{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-seal-yours{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-sign-n{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-sign-w{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-stitch-c{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-trough-128{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-trough-30{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-trough-40{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-trough-64{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-wall{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-scene-diorama{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-scene-empty{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-scene-reader-strip{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-scene-winter{syntax:'<url> | none';inherits:true;initial-value:none}
+@property --bs-art-frame{syntax:'<url>#';inherits:true;initial-value:url("data:,")}
+@property --bs-art-welcome-frame{syntax:'<url>#';inherits:true;initial-value:url("data:,")}
+@property --bs-art-stitch{syntax:'<url>#';inherits:true;initial-value:url("data:,")}
+@property --bs-art-btn{syntax:'<url>#';inherits:true;initial-value:url("data:,")}
+@property --bs-art-btn-hover{syntax:'<url>#';inherits:true;initial-value:url("data:,")}
+@property --bs-art-label{syntax:'<url>#';inherits:true;initial-value:url("data:,")}
+@property --bs-art-label-hover{syntax:'<url>#';inherits:true;initial-value:url("data:,")}
+
+:root[data-theme="smithy-night"]{
+  --bs-art-badge:url(../identity/art-v2/night/badge.png);
+  --bs-art-badge-s:url(../identity/art-v2/night/badge-s.png);
+  --bs-art-board:url(../identity/art-v2/night/board.png);
+  --bs-art-chrome:url(../identity/art-v2/night/chrome.png);
+  --bs-art-cover-skin:url(../identity/art-v2/night/cover-skin.png);
+  --bs-art-cshadow:url(../identity/art-v2/night/cshadow.png);
+  --bs-art-ember-4:url(../identity/art-v2/night/ember-4.png);
+  --bs-art-ember-6:url(../identity/art-v2/night/ember-6.png);
+  --bs-art-ember-8:url(../identity/art-v2/night/ember-8.png);
+  --bs-art-fmt-article:url(../identity/art-v2/night/fmt-article.png);
+  --bs-art-fmt-book:url(../identity/art-v2/night/fmt-book.png);
+  --bs-art-fmt-comic:url(../identity/art-v2/night/fmt-comic.png);
+  --bs-art-fmt-manga:url(../identity/art-v2/night/fmt-manga.png);
+  --bs-art-fmt-pdf:url(../identity/art-v2/night/fmt-pdf.png);
+  --bs-art-frame-c:url(../identity/art-v2/night/frame-c.png);
+  --bs-art-glow-l:url(../identity/art-v2/night/glow-l.png);
+  --bs-art-glow-r:url(../identity/art-v2/night/glow-r.png);
+  --bs-art-glow-s:url(../identity/art-v2/night/glow-s.png);
+  --bs-art-gutter-l:url(../identity/art-v2/night/gutter-l.png);
+  --bs-art-gutter-r:url(../identity/art-v2/night/gutter-r.png);
+  --bs-art-icon-back:url(../identity/art-v2/night/icon-back.png);
+  --bs-art-icon-bookmarks:url(../identity/art-v2/night/icon-bookmarks.png);
+  --bs-art-icon-collections:url(../identity/art-v2/night/icon-collections.png);
+  --bs-art-icon-fullscreen:url(../identity/art-v2/night/icon-fullscreen.png);
+  --bs-art-icon-highlights:url(../identity/art-v2/night/icon-highlights.png);
+  --bs-art-icon-library:url(../identity/art-v2/night/icon-library.png);
+  --bs-art-icon-moon:url(../identity/art-v2/night/icon-moon.png);
+  --bs-art-icon-notes:url(../identity/art-v2/night/icon-notes.png);
+  --bs-art-icon-reading:url(../identity/art-v2/night/icon-reading.png);
+  --bs-art-icon-search:url(../identity/art-v2/night/icon-search.png);
+  --bs-art-icon-settings:url(../identity/art-v2/night/icon-settings.png);
+  --bs-art-icon-stats:url(../identity/art-v2/night/icon-stats.png);
+  --bs-art-lantern:url(../identity/art-v2/night/lantern.png);
+  --bs-art-leather:url(../identity/art-v2/night/leather.png);
+  --bs-art-parch:url(../identity/art-v2/night/parch.png);
+  --bs-art-plaque-n-active:url(../identity/art-v2/night/plaque-n-active.png);
+  --bs-art-plaque-n-hover:url(../identity/art-v2/night/plaque-n-hover.png);
+  --bs-art-plaque-w-active:url(../identity/art-v2/night/plaque-w-active.png);
+  --bs-art-plaque-w-hover:url(../identity/art-v2/night/plaque-w-hover.png);
+  --bs-art-plus:url(../identity/art-v2/night/plus.png);
+  --bs-art-rail:url(../identity/art-v2/night/rail.png);
+  --bs-art-rail-s:url(../identity/art-v2/night/rail-s.png);
+  --bs-art-ramp-126:url(../identity/art-v2/night/ramp-126.png);
+  --bs-art-ramp-28:url(../identity/art-v2/night/ramp-28.png);
+  --bs-art-ramp-38:url(../identity/art-v2/night/ramp-38.png);
+  --bs-art-ramp-62:url(../identity/art-v2/night/ramp-62.png);
+  --bs-art-seal:url(../identity/art-v2/night/seal.png);
+  --bs-art-seal-local:url(../identity/art-v2/night/seal-local.png);
+  --bs-art-seal-offline:url(../identity/art-v2/night/seal-offline.png);
+  --bs-art-seal-yours:url(../identity/art-v2/night/seal-yours.png);
+  --bs-art-sign-n:url(../identity/art-v2/night/sign-n.png);
+  --bs-art-sign-w:url(../identity/art-v2/night/sign-w.png);
+  --bs-art-stitch-c:url(../identity/art-v2/night/stitch-c.png);
+  --bs-art-trough-128:url(../identity/art-v2/night/trough-128.png);
+  --bs-art-trough-30:url(../identity/art-v2/night/trough-30.png);
+  --bs-art-trough-40:url(../identity/art-v2/night/trough-40.png);
+  --bs-art-trough-64:url(../identity/art-v2/night/trough-64.png);
+  --bs-art-wall:url(../identity/art-v2/night/wall.png);
+  --bs-art-scene-diorama:url(../identity/art-v2/scenes/diorama-library-night-1x.png);
+  --bs-art-scene-empty:url(../identity/art-v2/scenes/empty-library-night-1x.png);
+  --bs-art-scene-reader-strip:url(../identity/art-v2/scenes/reader-strip-night-1x.png);
+  --bs-art-scene-winter:url(../identity/art-v2/scenes/winter-smithy-night-1x.png);
+  --bs-art-frame:url(../identity/art-v2/night/frame-tl.png),url(../identity/art-v2/night/frame-tr.png),url(../identity/art-v2/night/frame-bl.png),url(../identity/art-v2/night/frame-br.png),url(../identity/art-v2/night/frame-t.png),url(../identity/art-v2/night/frame-b.png),url(../identity/art-v2/night/frame-l.png),url(../identity/art-v2/night/frame-r.png);
+  --bs-art-welcome-frame:url(../identity/art-v2/night/welcome-frame-tl.png),url(../identity/art-v2/night/welcome-frame-tr.png),url(../identity/art-v2/night/welcome-frame-bl.png),url(../identity/art-v2/night/welcome-frame-br.png),url(../identity/art-v2/night/welcome-frame-t.png),url(../identity/art-v2/night/welcome-frame-b.png),url(../identity/art-v2/night/welcome-frame-l.png),url(../identity/art-v2/night/welcome-frame-r.png);
+  --bs-art-stitch:url(../identity/art-v2/night/stitch-tl.png),url(../identity/art-v2/night/stitch-tr.png),url(../identity/art-v2/night/stitch-bl.png),url(../identity/art-v2/night/stitch-br.png),url(../identity/art-v2/night/stitch-t.png),url(../identity/art-v2/night/stitch-b.png),url(../identity/art-v2/night/stitch-l.png),url(../identity/art-v2/night/stitch-r.png);
+  --bs-art-btn:url(../identity/art-v2/night/btn-tl.png),url(../identity/art-v2/night/btn-tr.png),url(../identity/art-v2/night/btn-bl.png),url(../identity/art-v2/night/btn-br.png),url(../identity/art-v2/night/btn-t.png),url(../identity/art-v2/night/btn-b.png),url(../identity/art-v2/night/btn-l.png),url(../identity/art-v2/night/btn-r.png),url(../identity/art-v2/night/btn-c.png);
+  --bs-art-btn-hover:url(../identity/art-v2/night/btn-hover-tl.png),url(../identity/art-v2/night/btn-hover-tr.png),url(../identity/art-v2/night/btn-hover-bl.png),url(../identity/art-v2/night/btn-hover-br.png),url(../identity/art-v2/night/btn-hover-t.png),url(../identity/art-v2/night/btn-hover-b.png),url(../identity/art-v2/night/btn-hover-l.png),url(../identity/art-v2/night/btn-hover-r.png),url(../identity/art-v2/night/btn-hover-c.png);
+  --bs-art-label:url(../identity/art-v2/night/label-tl.png),url(../identity/art-v2/night/label-tr.png),url(../identity/art-v2/night/label-bl.png),url(../identity/art-v2/night/label-br.png),url(../identity/art-v2/night/label-t.png),url(../identity/art-v2/night/label-b.png),url(../identity/art-v2/night/label-l.png),url(../identity/art-v2/night/label-r.png),url(../identity/art-v2/night/label-c.png);
+  --bs-art-label-hover:url(../identity/art-v2/night/label-hover-tl.png),url(../identity/art-v2/night/label-hover-tr.png),url(../identity/art-v2/night/label-hover-bl.png),url(../identity/art-v2/night/label-hover-br.png),url(../identity/art-v2/night/label-hover-t.png),url(../identity/art-v2/night/label-hover-b.png),url(../identity/art-v2/night/label-hover-l.png),url(../identity/art-v2/night/label-hover-r.png),url(../identity/art-v2/night/label-hover-c.png);
+}
+:root,:root[data-theme="smithy-day"]{
+  --bs-art-badge:url(../identity/art-v2/day/badge.png);
+  --bs-art-badge-s:url(../identity/art-v2/day/badge-s.png);
+  --bs-art-board:url(../identity/art-v2/day/board.png);
+  --bs-art-chrome:url(../identity/art-v2/day/chrome.png);
+  --bs-art-cover-skin:url(../identity/art-v2/day/cover-skin.png);
+  --bs-art-cshadow:url(../identity/art-v2/day/cshadow.png);
+  --bs-art-ember-4:url(../identity/art-v2/day/ember-4.png);
+  --bs-art-ember-6:url(../identity/art-v2/day/ember-6.png);
+  --bs-art-ember-8:url(../identity/art-v2/day/ember-8.png);
+  --bs-art-fmt-article:url(../identity/art-v2/day/fmt-article.png);
+  --bs-art-fmt-book:url(../identity/art-v2/day/fmt-book.png);
+  --bs-art-fmt-comic:url(../identity/art-v2/day/fmt-comic.png);
+  --bs-art-fmt-manga:url(../identity/art-v2/day/fmt-manga.png);
+  --bs-art-fmt-pdf:url(../identity/art-v2/day/fmt-pdf.png);
+  --bs-art-frame-c:url(../identity/art-v2/day/frame-c.png);
+  --bs-art-glow-l:url(../identity/art-v2/day/glow-l.png);
+  --bs-art-glow-r:url(../identity/art-v2/day/glow-r.png);
+  --bs-art-glow-s:url(../identity/art-v2/day/glow-s.png);
+  --bs-art-gutter-l:url(../identity/art-v2/day/gutter-l.png);
+  --bs-art-gutter-r:url(../identity/art-v2/day/gutter-r.png);
+  --bs-art-icon-back:url(../identity/art-v2/day/icon-back.png);
+  --bs-art-icon-bookmarks:url(../identity/art-v2/day/icon-bookmarks.png);
+  --bs-art-icon-collections:url(../identity/art-v2/day/icon-collections.png);
+  --bs-art-icon-fullscreen:url(../identity/art-v2/day/icon-fullscreen.png);
+  --bs-art-icon-highlights:url(../identity/art-v2/day/icon-highlights.png);
+  --bs-art-icon-library:url(../identity/art-v2/day/icon-library.png);
+  --bs-art-icon-moon:url(../identity/art-v2/day/icon-moon.png);
+  --bs-art-icon-notes:url(../identity/art-v2/day/icon-notes.png);
+  --bs-art-icon-reading:url(../identity/art-v2/day/icon-reading.png);
+  --bs-art-icon-search:url(../identity/art-v2/day/icon-search.png);
+  --bs-art-icon-settings:url(../identity/art-v2/day/icon-settings.png);
+  --bs-art-icon-stats:url(../identity/art-v2/day/icon-stats.png);
+  --bs-art-lantern:url(../identity/art-v2/day/lantern.png);
+  --bs-art-leather:url(../identity/art-v2/day/leather.png);
+  --bs-art-parch:url(../identity/art-v2/day/parch.png);
+  --bs-art-plaque-n-active:url(../identity/art-v2/day/plaque-n-active.png);
+  --bs-art-plaque-n-hover:url(../identity/art-v2/day/plaque-n-hover.png);
+  --bs-art-plaque-w-active:url(../identity/art-v2/day/plaque-w-active.png);
+  --bs-art-plaque-w-hover:url(../identity/art-v2/day/plaque-w-hover.png);
+  --bs-art-plus:url(../identity/art-v2/day/plus.png);
+  --bs-art-rail:url(../identity/art-v2/day/rail.png);
+  --bs-art-rail-s:url(../identity/art-v2/day/rail-s.png);
+  --bs-art-ramp-126:url(../identity/art-v2/day/ramp-126.png);
+  --bs-art-ramp-28:url(../identity/art-v2/day/ramp-28.png);
+  --bs-art-ramp-38:url(../identity/art-v2/day/ramp-38.png);
+  --bs-art-ramp-62:url(../identity/art-v2/day/ramp-62.png);
+  --bs-art-seal:url(../identity/art-v2/day/seal.png);
+  --bs-art-seal-local:url(../identity/art-v2/day/seal-local.png);
+  --bs-art-seal-offline:url(../identity/art-v2/day/seal-offline.png);
+  --bs-art-seal-yours:url(../identity/art-v2/day/seal-yours.png);
+  --bs-art-sign-n:url(../identity/art-v2/day/sign-n.png);
+  --bs-art-sign-w:url(../identity/art-v2/day/sign-w.png);
+  --bs-art-stitch-c:url(../identity/art-v2/day/stitch-c.png);
+  --bs-art-trough-128:url(../identity/art-v2/day/trough-128.png);
+  --bs-art-trough-30:url(../identity/art-v2/day/trough-30.png);
+  --bs-art-trough-40:url(../identity/art-v2/day/trough-40.png);
+  --bs-art-trough-64:url(../identity/art-v2/day/trough-64.png);
+  --bs-art-wall:url(../identity/art-v2/day/wall.png);
+  --bs-art-scene-diorama:url(../identity/art-v2/scenes/library-day2-1x.png);
+  --bs-art-scene-empty:url(../identity/art-v2/scenes/empty-library-day-1x.png);
+  --bs-art-scene-reader-strip:url(../identity/art-v2/scenes/reader-strip-day-1x.png);
+  --bs-art-scene-winter:url(../identity/art-v2/scenes/winter-smithy-day-1x.png);
+  --bs-art-frame:url(../identity/art-v2/day/frame-tl.png),url(../identity/art-v2/day/frame-tr.png),url(../identity/art-v2/day/frame-bl.png),url(../identity/art-v2/day/frame-br.png),url(../identity/art-v2/day/frame-t.png),url(../identity/art-v2/day/frame-b.png),url(../identity/art-v2/day/frame-l.png),url(../identity/art-v2/day/frame-r.png);
+  --bs-art-welcome-frame:url(../identity/art-v2/day/welcome-frame-tl.png),url(../identity/art-v2/day/welcome-frame-tr.png),url(../identity/art-v2/day/welcome-frame-bl.png),url(../identity/art-v2/day/welcome-frame-br.png),url(../identity/art-v2/day/welcome-frame-t.png),url(../identity/art-v2/day/welcome-frame-b.png),url(../identity/art-v2/day/welcome-frame-l.png),url(../identity/art-v2/day/welcome-frame-r.png);
+  --bs-art-stitch:url(../identity/art-v2/day/stitch-tl.png),url(../identity/art-v2/day/stitch-tr.png),url(../identity/art-v2/day/stitch-bl.png),url(../identity/art-v2/day/stitch-br.png),url(../identity/art-v2/day/stitch-t.png),url(../identity/art-v2/day/stitch-b.png),url(../identity/art-v2/day/stitch-l.png),url(../identity/art-v2/day/stitch-r.png);
+  --bs-art-btn:url(../identity/art-v2/day/btn-tl.png),url(../identity/art-v2/day/btn-tr.png),url(../identity/art-v2/day/btn-bl.png),url(../identity/art-v2/day/btn-br.png),url(../identity/art-v2/day/btn-t.png),url(../identity/art-v2/day/btn-b.png),url(../identity/art-v2/day/btn-l.png),url(../identity/art-v2/day/btn-r.png),url(../identity/art-v2/day/btn-c.png);
+  --bs-art-btn-hover:url(../identity/art-v2/day/btn-hover-tl.png),url(../identity/art-v2/day/btn-hover-tr.png),url(../identity/art-v2/day/btn-hover-bl.png),url(../identity/art-v2/day/btn-hover-br.png),url(../identity/art-v2/day/btn-hover-t.png),url(../identity/art-v2/day/btn-hover-b.png),url(../identity/art-v2/day/btn-hover-l.png),url(../identity/art-v2/day/btn-hover-r.png),url(../identity/art-v2/day/btn-hover-c.png);
+  --bs-art-label:url(../identity/art-v2/day/label-tl.png),url(../identity/art-v2/day/label-tr.png),url(../identity/art-v2/day/label-bl.png),url(../identity/art-v2/day/label-br.png),url(../identity/art-v2/day/label-t.png),url(../identity/art-v2/day/label-b.png),url(../identity/art-v2/day/label-l.png),url(../identity/art-v2/day/label-r.png),url(../identity/art-v2/day/label-c.png);
+  --bs-art-label-hover:url(../identity/art-v2/day/label-hover-tl.png),url(../identity/art-v2/day/label-hover-tr.png),url(../identity/art-v2/day/label-hover-bl.png),url(../identity/art-v2/day/label-hover-br.png),url(../identity/art-v2/day/label-hover-t.png),url(../identity/art-v2/day/label-hover-b.png),url(../identity/art-v2/day/label-hover-l.png),url(../identity/art-v2/day/label-hover-r.png),url(../identity/art-v2/day/label-hover-c.png);
+}

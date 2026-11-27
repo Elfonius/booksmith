@@ -1,0 +1,5 @@
+# pnpm 11 ayarları (pnpm 10+ `package.json` içindeki `pnpm` alanını okumaz).
+# Bu dosya boş bırakılamaz: pnpm 11'in okuduğu ayar evi burasıdır. S11'de özel
+# bir ayar gerekmedi; lint için TypeScript 6 yan yana kurulumu `typescript6`
+# takma adıyla `package.json` devDependencies içindedir ve yalnız
+# `eslint.config.js` içinde çözülür.

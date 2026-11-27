@@ -1,0 +1,309 @@
+<!doctype html>
+<!--
+  Positive-control fixture for step 57 (library menus).
+  Implements the EXPECTED behaviour: when the Filters/Sort/View and the card "…" menus open, focus enters the
+  menu; ArrowDown/ArrowUp/Home/End navigate; Esc closes and returns focus to the trigger; a second
+  click on the trigger closes. The card "…" button is visible only on card hover, as in the product.
+  No external resources (0 network requests).
+-->
+<html lang="en" data-theme="smithy-night">
+  <head>
+    <meta charset="utf-8" />
+    <title>U0.4b fixture 57 — library menus</title>
+    <style>
+      :root {
+        --bs-px: 2px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #16100a;
+        color: #e6b86f;
+        font-family: system-ui, sans-serif;
+      }
+      .bs-lib {
+        padding: 16px;
+      }
+      .bs-lib-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        min-height: 48px;
+        border-bottom: 1px solid #3a2a18;
+      }
+      .bs-lib-tools {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .bs-chip {
+        min-height: 32px;
+        padding: 4px 10px;
+        border: 1px solid #3a2a18;
+        border-radius: 999px;
+        background: #211a12;
+        color: inherit;
+        font:
+          600 13px/1.2 system-ui,
+          sans-serif;
+        cursor: pointer;
+      }
+      .bs-chip:hover,
+      .bs-chip[aria-expanded='true'] {
+        background: #3a2a18;
+      }
+      .bs-chip:focus-visible,
+      .bs-bk-more:focus-visible {
+        outline: 2px solid #e6b86f;
+        outline-offset: 1px;
+      }
+      .bs-lib-title {
+        margin: 24px 0 16px;
+        font:
+          700 24px/1.2 Georgia,
+          'Times New Roman',
+          serif;
+        color: #f4ecd8;
+      }
+      .bs-bk {
+        position: relative;
+        display: block;
+        width: 220px;
+        min-height: 120px;
+        padding: 12px;
+        border: 1px solid #3a2a18;
+        border-radius: 6px;
+        background: #211a12;
+      }
+      .bs-bk-link {
+        color: inherit;
+        font:
+          600 15px/1.3 Georgia,
+          'Times New Roman',
+          serif;
+        text-decoration: none;
+      }
+      .bs-bk-more {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        display: none;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        border: 1px solid #3a2a18;
+        border-radius: 4px;
+        background: #2a2014;
+        color: inherit;
+        font:
+          700 16px/1 system-ui,
+          sans-serif;
+        cursor: pointer;
+      }
+      .bs-bk:hover .bs-bk-more,
+      .bs-bk:focus-within .bs-bk-more,
+      .bs-bk[data-menu='1'] .bs-bk-more {
+        display: grid;
+      }
+      [role='menu'] {
+        position: fixed;
+        z-index: 5;
+        width: 220px;
+        margin: 0;
+        padding: 4px;
+        border: 1px solid #3a2a18;
+        border-radius: 4px;
+        background: #2a2014;
+        color: #f4ecd8;
+        box-shadow: 0 8px 24px rgb(0 0 0 / 55%);
+      }
+      [role='menu'][hidden] {
+        display: none;
+      }
+      [role='menuitem'] {
+        display: block;
+        width: 100%;
+        padding: 7px 8px;
+        border: 0;
+        border-radius: 3px;
+        background: transparent;
+        color: inherit;
+        font:
+          13px/1.3 system-ui,
+          sans-serif;
+        text-align: start;
+        cursor: pointer;
+      }
+      [role='menuitem']:focus {
+        outline: 2px solid #e6b86f;
+        outline-offset: -2px;
+        background: #3a2a18;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bs-lib">
+      <div class="bs-lib-toolbar">
+        <div class="bs-lib-tools">
+          <button
+            type="button"
+            class="bs-chip bs-lib-menu-btn"
+            aria-haspopup="menu"
+            aria-expanded="false"
+          >
+            Filters
+          </button>
+          <button
+            type="button"
+            class="bs-chip bs-lib-menu-btn"
+            aria-haspopup="menu"
+            aria-expanded="false"
+          >
+            Sort: Recently read
+          </button>
+          <button
+            type="button"
+            class="bs-chip bs-lib-menu-btn"
+            aria-haspopup="menu"
+            aria-expanded="false"
+          >
+            Display
+          </button>
+        </div>
+      </div>
+      <h1 class="bs-lib-title">Library</h1>
+      <div class="bs-bk" id="u57-card">
+        <a class="bs-bk-link" href="#u57-card">The Quiet Forge</a>
+        <button
+          type="button"
+          class="bs-bk-more"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-label="More actions for The Quiet Forge"
+        >
+          …
+        </button>
+      </div>
+      <div id="u57-menu" role="menu" aria-label="Library menu" hidden></div>
+    </div>
+    <script>
+      (function () {
+        'use strict';
+        var menu = document.getElementById('u57-menu');
+        var triggers = Array.from(document.querySelectorAll('[aria-haspopup="menu"]'));
+        var openTrigger = null;
+        var ITEMS = {
+          filters: ['Reading', 'Finished', 'Unread'],
+          sort: ['Recently read', 'Title', 'Author'],
+          display: ['Grid', 'Shelf', 'List'],
+          card: ['Open', 'Reveal in folder', 'Remove from library'],
+        };
+        // Test hook: in real mode the card menu carries a SINGLE action ("Open"); the test sets up the 1-item case.
+        window.__u57 = { items: ITEMS };
+
+        function nameOf(el) {
+          return (el.getAttribute('aria-label') || el.textContent || '').trim();
+        }
+
+        function kindOf(trigger) {
+          if (trigger.classList.contains('bs-bk-more')) return 'card';
+          var name = nameOf(trigger);
+          if (/filters?|filtre/i.test(name)) return 'filters';
+          if (/sort|sırala/i.test(name)) return 'sort';
+          return 'display';
+        }
+
+        function close(focusTrigger) {
+          if (openTrigger === null) {
+            menu.hidden = true;
+            return;
+          }
+          var trigger = openTrigger;
+          openTrigger = null;
+          menu.hidden = true;
+          menu.replaceChildren();
+          trigger.setAttribute('aria-expanded', 'false');
+          trigger.closest('.bs-bk')?.removeAttribute('data-menu');
+          if (focusTrigger) trigger.focus();
+        }
+
+        function open(trigger) {
+          if (openTrigger === trigger) {
+            close(false);
+            return;
+          }
+          close(false);
+          openTrigger = trigger;
+          trigger.setAttribute('aria-expanded', 'true');
+          trigger.closest('.bs-bk')?.setAttribute('data-menu', '1');
+          var labels = window.__u57.items[kindOf(trigger)];
+          for (var label of labels) {
+            var item = document.createElement('button');
+            item.type = 'button';
+            item.setAttribute('role', 'menuitem');
+            item.tabIndex = -1;
+            item.textContent = label;
+            menu.appendChild(item);
+          }
+          menu.hidden = false;
+          var rect = trigger.getBoundingClientRect();
+          var width = menu.offsetWidth || 220;
+          var height = menu.offsetHeight || 40;
+          var left = Math.min(Math.max(8, rect.left), window.innerWidth - width - 8);
+          var top = rect.bottom + 4;
+          if (top + height > window.innerHeight - 8) top = Math.max(8, rect.top - height - 4);
+          menu.style.left = left + 'px';
+          menu.style.top = top + 'px';
+          menu.querySelector('[role="menuitem"]')?.focus();
+        }
+
+        for (var trigger of triggers) {
+          trigger.addEventListener('click', function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+            open(event.currentTarget);
+          });
+        }
+
+        document.addEventListener(
+          'mousedown',
+          function (event) {
+            if (menu.hidden) return;
+            if (menu.contains(event.target)) return;
+            if (openTrigger !== null && openTrigger.contains(event.target)) return;
+            close(false);
+          },
+          true,
+        );
+
+        menu.addEventListener('keydown', function (event) {
+          var items = Array.from(menu.querySelectorAll('[role="menuitem"]'));
+          var index = items.indexOf(document.activeElement);
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            close(true);
+          } else if (event.key === 'Tab') {
+            close(false);
+          } else if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            items[(index + 1) % items.length]?.focus();
+          } else if (event.key === 'ArrowUp') {
+            event.preventDefault();
+            items[(index - 1 + items.length) % items.length]?.focus();
+          } else if (event.key === 'Home') {
+            event.preventDefault();
+            items[0]?.focus();
+          } else if (event.key === 'End') {
+            event.preventDefault();
+            items[items.length - 1]?.focus();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

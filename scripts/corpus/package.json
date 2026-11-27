@@ -1,0 +1,12 @@
+{
+  "name": "booksmith-corpus-scripts",
+  "private": true,
+  "type": "module",
+  "description": "BookSmith test korpusu üreticisi (yalnız geliştirme).",
+  "license": "MIT",
+  "devDependencies": {
+    "@pdf-lib/fontkit": "1.1.1",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.4.299"
+  }
+}

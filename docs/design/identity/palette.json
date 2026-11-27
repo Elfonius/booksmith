@@ -1,0 +1,1735 @@
+{
+  "schema": "booksmith.palette",
+  "version": 2,
+  "date": "2026-10-28",
+  "source": "docs/design/identity/tokens.css (kaynak gerçeği); Demirhane renkleri docs/design/explorations/f-shelves-sidebar/src/lib.mjs + pal.mjs (F keşfi)",
+  "ramps": [
+    {
+      "group": "Demirhane · is ve koyu ahşap (F gece; lib.mjs/pal.mjs anahtarları yanda)",
+      "colors": [
+        {
+          "token": "--bs-pal-outline-night",
+          "hex": "#1E0903",
+          "source": "0",
+          "usedBy": [
+            "smithy-night:text-inverse",
+            "smithy-night:on-accent",
+            "smithy-night:on-selected",
+            "smithy-night:focus-inner",
+            "smithy-night:on-seal"
+          ]
+        },
+        {
+          "token": "--bs-pal-soot-1",
+          "hex": "#0B0401",
+          "source": "z",
+          "usedBy": [
+            "smithy-night:progress-track",
+            "smithy-night:shadow"
+          ]
+        },
+        {
+          "token": "--bs-pal-soot-2",
+          "hex": "#0E0603",
+          "source": "9",
+          "usedBy": [
+            "smithy-night:shade-1"
+          ]
+        },
+        {
+          "token": "--bs-pal-soot-3",
+          "hex": "#140905",
+          "source": "Q",
+          "usedBy": [
+            "smithy-night:surface-inset",
+            "smithy-night:shade-2"
+          ]
+        },
+        {
+          "token": "--bs-pal-soot-4",
+          "hex": "#1B0D09",
+          "source": "Z, f, À",
+          "usedBy": [
+            "smithy-day:progress-track",
+            "smithy-night:surface",
+            "smithy-night:shade-3",
+            "smithy-night:scrollbar-track"
+          ]
+        },
+        {
+          "token": "--bs-pal-oak-1",
+          "hex": "#2F180F",
+          "source": "Y, a",
+          "usedBy": [
+            "smithy-night:bg"
+          ]
+        },
+        {
+          "token": "--bs-pal-oak-2",
+          "hex": "#4A2216",
+          "source": "U",
+          "usedBy": [
+            "smithy-night:surface-raised"
+          ]
+        },
+        {
+          "token": "--bs-pal-oak-3",
+          "hex": "#5A2C18",
+          "source": "Ì (hover levhası)",
+          "usedBy": [
+            "smithy-night:state-hover"
+          ]
+        },
+        {
+          "token": "--bs-pal-oak-4",
+          "hex": "#6B2A0D",
+          "source": "y (iç çizgi)",
+          "usedBy": [
+            "smithy-night:border"
+          ]
+        },
+        {
+          "token": "--bs-pal-oak-5",
+          "hex": "#73391B",
+          "source": "V, c",
+          "usedBy": [
+            "smithy-night:accent-soft",
+            "smithy-night:wood"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Demirhane · duvar tahtaları (gece) 4–8",
+      "colors": [
+        {
+          "token": "--bs-pal-wall-night-1",
+          "hex": "#180B07",
+          "source": null,
+          "usedBy": []
+        },
+        {
+          "token": "--bs-pal-wall-night-2",
+          "hex": "#20100A",
+          "source": null,
+          "usedBy": []
+        },
+        {
+          "token": "--bs-pal-wall-night-3",
+          "hex": "#2A150D",
+          "source": null,
+          "usedBy": []
+        },
+        {
+          "token": "--bs-pal-wall-night-4",
+          "hex": "#341B10",
+          "source": null,
+          "usedBy": [
+            "smithy-night:state-active"
+          ]
+        },
+        {
+          "token": "--bs-pal-wall-night-5",
+          "hex": "#402415",
+          "source": null,
+          "usedBy": []
+        }
+      ]
+    },
+    {
+      "group": "Demirhane · orta ahşap (ceviz) b, h, d, e",
+      "colors": [
+        {
+          "token": "--bs-pal-walnut-1",
+          "hex": "#4D2111",
+          "source": null,
+          "usedBy": [
+            "smithy-night:badge-bg",
+            "smithy-night:wood-dark"
+          ]
+        },
+        {
+          "token": "--bs-pal-walnut-2",
+          "hex": "#5F2C15",
+          "source": null,
+          "usedBy": []
+        },
+        {
+          "token": "--bs-pal-walnut-3",
+          "hex": "#A84E13",
+          "source": null,
+          "usedBy": [
+            "smithy-night:wood-light"
+          ]
+        },
+        {
+          "token": "--bs-pal-walnut-4",
+          "hex": "#D27B22",
+          "source": null,
+          "usedBy": []
+        }
+      ]
+    },
+    {
+      "group": "Demirhane · kor (M N O P) ve gece vurgu metni (night.css --bs-accent)",
+      "colors": [
+        {
+          "token": "--bs-pal-ember-1",
+          "hex": "#A8330C",
+          "source": null,
+          "usedBy": []
+        },
+        {
+          "token": "--bs-pal-ember-2",
+          "hex": "#DE640B",
+          "source": null,
+          "usedBy": [
+            "smithy-day:accent-active",
+            "smithy-day:ember",
+            "smithy-night:accent-active"
+          ]
+        },
+        {
+          "token": "--bs-pal-ember-3",
+          "hex": "#F59A2C",
+          "source": null,
+          "usedBy": [
+            "smithy-day:accent",
+            "smithy-night:accent",
+            "smithy-night:state-selected",
+            "smithy-night:ember"
+          ]
+        },
+        {
+          "token": "--bs-pal-ember-4",
+          "hex": "#FFE38A",
+          "source": null,
+          "usedBy": []
+        },
+        {
+          "token": "--bs-pal-ember-text",
+          "hex": "#F5A742",
+          "source": null,
+          "usedBy": [
+            "smithy-night:accent-text"
+          ]
+        },
+        {
+          "token": "--bs-pal-ember-hover",
+          "hex": "#FFB04D",
+          "source": "ek: ember-3'ün bir adım açığı (hover)",
+          "usedBy": [
+            "smithy-day:accent-hover",
+            "smithy-night:accent-hover"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Demirhane · fener sarısı ve pirinç (u v w x)",
+      "colors": [
+        {
+          "token": "--bs-pal-lantern-1",
+          "hex": "#7A4414",
+          "source": null,
+          "usedBy": []
+        },
+        {
+          "token": "--bs-pal-lantern-2",
+          "hex": "#C0791F",
+          "source": null,
+          "usedBy": [
+            "smithy-day:progress-start",
+            "smithy-day:brass",
+            "smithy-night:progress-start"
+          ]
+        },
+        {
+          "token": "--bs-pal-lantern-3",
+          "hex": "#F2B52F",
+          "source": null,
+          "usedBy": [
+            "smithy-day:seal",
+            "smithy-day:progress-mid",
+            "smithy-day:lantern",
+            "smithy-night:warning",
+            "smithy-night:progress-mid",
+            "smithy-night:lantern"
+          ]
+        },
+        {
+          "token": "--bs-pal-lantern-4",
+          "hex": "#FBDE80",
+          "source": null,
+          "usedBy": [
+            "smithy-day:focus-inner",
+            "smithy-day:progress-end",
+            "smithy-day:progress-done",
+            "smithy-night:marker",
+            "smithy-night:focus",
+            "smithy-night:seal",
+            "smithy-night:progress-end",
+            "smithy-night:progress-done",
+            "smithy-night:brass"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Demirhane · parşömen (p q r s) ve gece metni (night.css --bs-text-2)",
+      "colors": [
+        {
+          "token": "--bs-pal-parch-1",
+          "hex": "#B98F62",
+          "source": null,
+          "usedBy": []
+        },
+        {
+          "token": "--bs-pal-parch-2",
+          "hex": "#D6B27C",
+          "source": null,
+          "usedBy": []
+        },
+        {
+          "token": "--bs-pal-parch-3",
+          "hex": "#EBD2A0",
+          "source": null,
+          "usedBy": []
+        },
+        {
+          "token": "--bs-pal-parch-4",
+          "hex": "#F7E8C4",
+          "source": null,
+          "usedBy": [
+            "smithy-night:surface-inverse",
+            "smithy-night:text",
+            "smithy-night:badge-text"
+          ]
+        },
+        {
+          "token": "--bs-pal-tan",
+          "hex": "#D9B27A",
+          "source": null,
+          "usedBy": [
+            "smithy-night:text-secondary",
+            "smithy-night:scrollbar-thumb-hover"
+          ]
+        },
+        {
+          "token": "--bs-pal-tan-dim",
+          "hex": "#B88F5E",
+          "source": "ek: soluk metin (gece), raised yüzeyde 4.5:1 için",
+          "usedBy": [
+            "smithy-night:text-faint"
+          ]
+        },
+        {
+          "token": "--bs-pal-tan-line",
+          "hex": "#A8764A",
+          "source": "ek: gece güçlü kenar ve kaydırma tutamağı (3:1)",
+          "usedBy": [
+            "smithy-night:border-strong",
+            "smithy-night:scrollbar-thumb"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Demirhane · gece ışık ve gölge adımları (dither): !@# ve 9QW",
+      "colors": [
+        {
+          "token": "--bs-pal-glow-night-1",
+          "hex": "#4A2412",
+          "source": null,
+          "usedBy": [
+            "smithy-night:glow-1"
+          ]
+        },
+        {
+          "token": "--bs-pal-glow-night-2",
+          "hex": "#633116",
+          "source": null,
+          "usedBy": [
+            "smithy-night:glow-2"
+          ]
+        },
+        {
+          "token": "--bs-pal-glow-night-3",
+          "hex": "#8A4519",
+          "source": null,
+          "usedBy": [
+            "smithy-night:glow-3"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Demirhane · bal ahşabı (gündüz)",
+      "colors": [
+        {
+          "token": "--bs-pal-honey-wall-1",
+          "hex": "#CF9C63",
+          "source": "4",
+          "usedBy": []
+        },
+        {
+          "token": "--bs-pal-honey-wall-2",
+          "hex": "#D6A56C",
+          "source": "5",
+          "usedBy": []
+        },
+        {
+          "token": "--bs-pal-honey-wall-3",
+          "hex": "#DCAE75",
+          "source": "6",
+          "usedBy": []
+        },
+        {
+          "token": "--bs-pal-honey-wall-4",
+          "hex": "#E3B87F",
+          "source": "7",
+          "usedBy": [
+            "smithy-day:wood"
+          ]
+        },
+        {
+          "token": "--bs-pal-honey-wall-5",
+          "hex": "#EBC48D",
+          "source": "8",
+          "usedBy": [
+            "smithy-day:wood-light"
+          ]
+        },
+        {
+          "token": "--bs-pal-honey-1",
+          "hex": "#C28B52",
+          "source": "Y (gündüz çerçeve ahşabı)",
+          "usedBy": [
+            "smithy-day:bg"
+          ]
+        },
+        {
+          "token": "--bs-pal-honey-2",
+          "hex": "#D6A868",
+          "source": "U",
+          "usedBy": [
+            "smithy-day:state-active",
+            "smithy-day:border"
+          ]
+        },
+        {
+          "token": "--bs-pal-honey-3",
+          "hex": "#E5BF84",
+          "source": "Ì",
+          "usedBy": [
+            "smithy-day:state-hover"
+          ]
+        },
+        {
+          "token": "--bs-pal-honey-4",
+          "hex": "#ECD3A0",
+          "source": "Z (gündüz panel)",
+          "usedBy": [
+            "smithy-day:surface",
+            "smithy-day:scrollbar-track"
+          ]
+        },
+        {
+          "token": "--bs-pal-honey-5",
+          "hex": "#F5DFAE",
+          "source": "y",
+          "usedBy": [
+            "smithy-day:surface-inset"
+          ]
+        },
+        {
+          "token": "--bs-pal-honey-6",
+          "hex": "#FBE7B0",
+          "source": "Æ",
+          "usedBy": [
+            "smithy-day:surface-raised",
+            "smithy-day:text-inverse",
+            "smithy-day:badge-text"
+          ]
+        },
+        {
+          "token": "--bs-pal-honey-sun",
+          "hex": "#F9BC4B",
+          "source": "V (gündüz seçili levha)",
+          "usedBy": [
+            "smithy-day:accent-soft",
+            "smithy-day:state-selected"
+          ]
+        },
+        {
+          "token": "--bs-pal-honey-umber-1",
+          "hex": "#8A4A22",
+          "source": "Á",
+          "usedBy": [
+            "smithy-day:wood-dark"
+          ]
+        },
+        {
+          "token": "--bs-pal-honey-umber-0",
+          "hex": "#6A3214",
+          "source": "ek: gündüz güçlü kenar (dış zeminde de 3:1)",
+          "usedBy": [
+            "smithy-day:border-strong"
+          ]
+        },
+        {
+          "token": "--bs-pal-honey-umber-2",
+          "hex": "#7A3D18",
+          "source": "z",
+          "usedBy": [
+            "smithy-day:marker",
+            "smithy-day:badge-bg",
+            "smithy-day:scrollbar-thumb"
+          ]
+        },
+        {
+          "token": "--bs-pal-honey-umber-3",
+          "hex": "#4A230D",
+          "source": "gündüz text-2",
+          "usedBy": [
+            "smithy-day:text-secondary",
+            "smithy-day:scrollbar-thumb-hover"
+          ]
+        },
+        {
+          "token": "--bs-pal-honey-umber-4",
+          "hex": "#6E1F04",
+          "source": "gündüz --bs-accent (metin kor'u)",
+          "usedBy": [
+            "smithy-day:accent-text"
+          ]
+        },
+        {
+          "token": "--bs-pal-honey-umber-5",
+          "hex": "#6B3A1C",
+          "source": "ek: gündüz soluk metin",
+          "usedBy": [
+            "smithy-day:text-faint"
+          ]
+        },
+        {
+          "token": "--bs-pal-honey-ink",
+          "hex": "#2A1208",
+          "source": "gündüz --bs-text",
+          "usedBy": [
+            "smithy-day:surface-inverse",
+            "smithy-day:text"
+          ]
+        },
+        {
+          "token": "--bs-pal-outline-day",
+          "hex": "#290C04",
+          "source": "0 (gündüz)",
+          "usedBy": [
+            "smithy-day:on-accent",
+            "smithy-day:on-selected",
+            "smithy-day:focus",
+            "smithy-day:on-seal",
+            "smithy-day:shadow"
+          ]
+        },
+        {
+          "token": "--bs-pal-shade-day-1",
+          "hex": "#8E5426",
+          "source": "9",
+          "usedBy": [
+            "smithy-day:shade-1"
+          ]
+        },
+        {
+          "token": "--bs-pal-shade-day-2",
+          "hex": "#A8682F",
+          "source": "Q",
+          "usedBy": [
+            "smithy-day:shade-2"
+          ]
+        },
+        {
+          "token": "--bs-pal-shade-day-3",
+          "hex": "#C07F42",
+          "source": "W",
+          "usedBy": [
+            "smithy-day:shade-3"
+          ]
+        },
+        {
+          "token": "--bs-pal-glow-day-1",
+          "hex": "#E8C78E",
+          "source": null,
+          "usedBy": [
+            "smithy-day:glow-1"
+          ]
+        },
+        {
+          "token": "--bs-pal-glow-day-2",
+          "hex": "#F0D6A0",
+          "source": null,
+          "usedBy": [
+            "smithy-day:glow-2"
+          ]
+        },
+        {
+          "token": "--bs-pal-glow-day-3",
+          "hex": "#F8E6B8",
+          "source": null,
+          "usedBy": [
+            "smithy-day:glow-3"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Demirhane · gece mavisi (pencere, E F G), çelik (1 2 3), halı kırmızısı (A B C), yeşil (R S T), erik (I J K)",
+      "colors": [
+        {
+          "token": "--bs-pal-nightblue-1",
+          "hex": "#132651",
+          "source": null,
+          "usedBy": [
+            "smithy-night:info-soft"
+          ]
+        },
+        {
+          "token": "--bs-pal-nightblue-2",
+          "hex": "#214875",
+          "source": null,
+          "usedBy": [
+            "smithy-day:info",
+            "smithy-night:sky"
+          ]
+        },
+        {
+          "token": "--bs-pal-nightblue-3",
+          "hex": "#4F8FB0",
+          "source": null,
+          "usedBy": [
+            "smithy-day:sky"
+          ]
+        },
+        {
+          "token": "--bs-pal-steel-1",
+          "hex": "#262A38",
+          "source": null,
+          "usedBy": []
+        },
+        {
+          "token": "--bs-pal-steel-2",
+          "hex": "#3F4D54",
+          "source": null,
+          "usedBy": [
+            "smithy-day:iron",
+            "smithy-night:iron"
+          ]
+        },
+        {
+          "token": "--bs-pal-steel-3",
+          "hex": "#7F929A",
+          "source": null,
+          "usedBy": []
+        },
+        {
+          "token": "--bs-pal-rug-1",
+          "hex": "#4E1C28",
+          "source": null,
+          "usedBy": [
+            "smithy-night:danger-soft"
+          ]
+        },
+        {
+          "token": "--bs-pal-rug-2",
+          "hex": "#8C2A1E",
+          "source": null,
+          "usedBy": [
+            "smithy-day:danger",
+            "smithy-night:rug"
+          ]
+        },
+        {
+          "token": "--bs-pal-rug-3",
+          "hex": "#B84A2A",
+          "source": null,
+          "usedBy": [
+            "smithy-day:rug"
+          ]
+        },
+        {
+          "token": "--bs-pal-moss-1",
+          "hex": "#23402D",
+          "source": null,
+          "usedBy": [
+            "smithy-night:success-soft"
+          ]
+        },
+        {
+          "token": "--bs-pal-moss-2",
+          "hex": "#3D6B3A",
+          "source": null,
+          "usedBy": []
+        },
+        {
+          "token": "--bs-pal-moss-3",
+          "hex": "#7DA24A",
+          "source": null,
+          "usedBy": []
+        },
+        {
+          "token": "--bs-pal-plum-1",
+          "hex": "#3A2447",
+          "source": null,
+          "usedBy": []
+        },
+        {
+          "token": "--bs-pal-plum-2",
+          "hex": "#5E3A66",
+          "source": null,
+          "usedBy": []
+        },
+        {
+          "token": "--bs-pal-plum-3",
+          "hex": "#8D5C8A",
+          "source": null,
+          "usedBy": []
+        }
+      ]
+    },
+    {
+      "group": "Demirhane · ek durum renkleri (sahnede yok; palet rampalarından türetilmiş açık/koyu karşılıklar)",
+      "colors": [
+        {
+          "token": "--bs-pal-status-night-danger",
+          "hex": "#FF9A86",
+          "source": null,
+          "usedBy": [
+            "smithy-night:danger"
+          ]
+        },
+        {
+          "token": "--bs-pal-status-night-success",
+          "hex": "#9BC46A",
+          "source": null,
+          "usedBy": [
+            "smithy-night:success"
+          ]
+        },
+        {
+          "token": "--bs-pal-status-night-info",
+          "hex": "#7FB3D1",
+          "source": null,
+          "usedBy": [
+            "smithy-night:info"
+          ]
+        },
+        {
+          "token": "--bs-pal-status-night-warning-soft",
+          "hex": "#4A2E0C",
+          "source": null,
+          "usedBy": [
+            "smithy-night:warning-soft"
+          ]
+        },
+        {
+          "token": "--bs-pal-status-day-warning",
+          "hex": "#7A4A00",
+          "source": null,
+          "usedBy": [
+            "smithy-day:warning"
+          ]
+        },
+        {
+          "token": "--bs-pal-status-day-success",
+          "hex": "#2F5F2A",
+          "source": null,
+          "usedBy": [
+            "smithy-day:success"
+          ]
+        },
+        {
+          "token": "--bs-pal-status-day-soft-danger",
+          "hex": "#F0C9B4",
+          "source": null,
+          "usedBy": [
+            "smithy-day:danger-soft"
+          ]
+        },
+        {
+          "token": "--bs-pal-status-day-soft-warning",
+          "hex": "#F9E0A0",
+          "source": null,
+          "usedBy": [
+            "smithy-day:warning-soft"
+          ]
+        },
+        {
+          "token": "--bs-pal-status-day-soft-success",
+          "hex": "#D5E3B5",
+          "source": null,
+          "usedBy": [
+            "smithy-day:success-soft"
+          ]
+        },
+        {
+          "token": "--bs-pal-status-day-soft-info",
+          "hex": "#CFE0E8",
+          "source": null,
+          "usedBy": [
+            "smithy-day:info-soft"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Sade · sıcak kâğıt (açık)",
+      "colors": [
+        {
+          "token": "--bs-pal-paper-1",
+          "hex": "#F4F2ED",
+          "source": null,
+          "usedBy": [
+            "minimal-light:bg",
+            "minimal-light:focus-inner"
+          ]
+        },
+        {
+          "token": "--bs-pal-paper-2",
+          "hex": "#FBFAF7",
+          "source": null,
+          "usedBy": [
+            "minimal-light:surface",
+            "minimal-light:text-inverse",
+            "minimal-light:glow-1",
+            "minimal-light:glow-2"
+          ]
+        },
+        {
+          "token": "--bs-pal-paper-3",
+          "hex": "#EDEAE3",
+          "source": null,
+          "usedBy": [
+            "minimal-light:surface-inset",
+            "minimal-light:scrollbar-track"
+          ]
+        },
+        {
+          "token": "--bs-pal-paper-4",
+          "hex": "#FFFFFF",
+          "source": null,
+          "usedBy": [
+            "minimal-light:surface-raised",
+            "minimal-light:on-accent",
+            "minimal-light:on-seal",
+            "minimal-light:glow-3"
+          ]
+        },
+        {
+          "token": "--bs-pal-paper-hover",
+          "hex": "#EAE6DD",
+          "source": null,
+          "usedBy": [
+            "minimal-light:state-hover"
+          ]
+        },
+        {
+          "token": "--bs-pal-paper-active",
+          "hex": "#E0DBD0",
+          "source": null,
+          "usedBy": [
+            "minimal-light:state-active",
+            "minimal-light:badge-bg"
+          ]
+        },
+        {
+          "token": "--bs-pal-paper-line",
+          "hex": "#E2DED5",
+          "source": null,
+          "usedBy": [
+            "minimal-light:border"
+          ]
+        },
+        {
+          "token": "--bs-pal-paper-line-strong",
+          "hex": "#7E786D",
+          "source": null,
+          "usedBy": [
+            "minimal-light:border-strong",
+            "minimal-light:scrollbar-thumb"
+          ]
+        },
+        {
+          "token": "--bs-pal-paper-track",
+          "hex": "#DDD8CD",
+          "source": null,
+          "usedBy": [
+            "minimal-light:progress-track"
+          ]
+        },
+        {
+          "token": "--bs-pal-ink-1",
+          "hex": "#1F1D1A",
+          "source": null,
+          "usedBy": [
+            "minimal-light:surface-inverse",
+            "minimal-light:text",
+            "minimal-light:on-selected"
+          ]
+        },
+        {
+          "token": "--bs-pal-ink-2",
+          "hex": "#4F4B45",
+          "source": null,
+          "usedBy": [
+            "minimal-light:text-secondary",
+            "minimal-light:badge-text"
+          ]
+        },
+        {
+          "token": "--bs-pal-ink-3",
+          "hex": "#6A655C",
+          "source": null,
+          "usedBy": [
+            "minimal-light:text-faint",
+            "minimal-light:scrollbar-thumb-hover"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Sade · yumuşak kömür (koyu)",
+      "colors": [
+        {
+          "token": "--bs-pal-charcoal-1",
+          "hex": "#171614",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:bg",
+            "minimal-dark:text-inverse",
+            "minimal-dark:on-accent",
+            "minimal-dark:focus-inner",
+            "minimal-dark:on-seal"
+          ]
+        },
+        {
+          "token": "--bs-pal-charcoal-2",
+          "hex": "#1F1E1B",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:surface",
+            "minimal-dark:scrollbar-track"
+          ]
+        },
+        {
+          "token": "--bs-pal-charcoal-3",
+          "hex": "#121110",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:surface-inset"
+          ]
+        },
+        {
+          "token": "--bs-pal-charcoal-4",
+          "hex": "#292724",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:surface-raised"
+          ]
+        },
+        {
+          "token": "--bs-pal-charcoal-hover",
+          "hex": "#2A2825",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:state-hover",
+            "minimal-dark:wood-dark"
+          ]
+        },
+        {
+          "token": "--bs-pal-charcoal-active",
+          "hex": "#333029",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:state-active",
+            "minimal-dark:wood-light"
+          ]
+        },
+        {
+          "token": "--bs-pal-charcoal-line",
+          "hex": "#2E2C28",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:border",
+            "minimal-dark:badge-bg",
+            "minimal-dark:wood"
+          ]
+        },
+        {
+          "token": "--bs-pal-charcoal-track",
+          "hex": "#3D3B37",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:progress-track"
+          ]
+        },
+        {
+          "token": "--bs-pal-charcoal-line-strong",
+          "hex": "#7F796F",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:border-strong"
+          ]
+        },
+        {
+          "token": "--bs-pal-charcoal-thumb",
+          "hex": "#77716A",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:scrollbar-thumb",
+            "minimal-dark:iron"
+          ]
+        },
+        {
+          "token": "--bs-pal-bone-1",
+          "hex": "#ECE8E1",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:surface-inverse",
+            "minimal-dark:text",
+            "minimal-dark:on-selected"
+          ]
+        },
+        {
+          "token": "--bs-pal-bone-2",
+          "hex": "#B9B3A8",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:text-secondary",
+            "minimal-dark:badge-text"
+          ]
+        },
+        {
+          "token": "--bs-pal-bone-3",
+          "hex": "#9C968B",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:text-faint",
+            "minimal-dark:scrollbar-thumb-hover"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Sade · tek vurgu: kil (Demirhane kor'unun sakin akrabası)",
+      "colors": [
+        {
+          "token": "--bs-pal-clay-light",
+          "hex": "#A94B23",
+          "source": null,
+          "usedBy": [
+            "minimal-light:accent",
+            "minimal-light:accent-text",
+            "minimal-light:marker",
+            "minimal-light:focus",
+            "minimal-light:seal",
+            "minimal-light:progress-start",
+            "minimal-light:progress-mid",
+            "minimal-light:progress-end",
+            "minimal-light:progress-done",
+            "minimal-light:brass",
+            "minimal-light:ember"
+          ]
+        },
+        {
+          "token": "--bs-pal-clay-light-hover",
+          "hex": "#92401C",
+          "source": null,
+          "usedBy": [
+            "minimal-light:accent-hover"
+          ]
+        },
+        {
+          "token": "--bs-pal-clay-light-active",
+          "hex": "#7B3517",
+          "source": null,
+          "usedBy": [
+            "minimal-light:accent-active"
+          ]
+        },
+        {
+          "token": "--bs-pal-clay-light-soft",
+          "hex": "#F3E4DA",
+          "source": null,
+          "usedBy": [
+            "minimal-light:accent-soft",
+            "minimal-light:state-selected"
+          ]
+        },
+        {
+          "token": "--bs-pal-clay-dark",
+          "hex": "#DA8359",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:accent",
+            "minimal-dark:accent-text",
+            "minimal-dark:marker",
+            "minimal-dark:focus",
+            "minimal-dark:seal",
+            "minimal-dark:progress-start",
+            "minimal-dark:progress-mid",
+            "minimal-dark:progress-end",
+            "minimal-dark:progress-done",
+            "minimal-dark:brass",
+            "minimal-dark:ember"
+          ]
+        },
+        {
+          "token": "--bs-pal-clay-dark-hover",
+          "hex": "#E89B74",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:accent-hover"
+          ]
+        },
+        {
+          "token": "--bs-pal-clay-dark-active",
+          "hex": "#C9714A",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:accent-active"
+          ]
+        },
+        {
+          "token": "--bs-pal-clay-dark-soft",
+          "hex": "#3A2A22",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:accent-soft",
+            "minimal-dark:state-selected"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Sade · durum renkleri",
+      "colors": [
+        {
+          "token": "--bs-pal-sade-light-danger",
+          "hex": "#B3261E",
+          "source": null,
+          "usedBy": [
+            "minimal-light:danger",
+            "minimal-light:rug"
+          ]
+        },
+        {
+          "token": "--bs-pal-sade-light-warning",
+          "hex": "#8A5A00",
+          "source": null,
+          "usedBy": [
+            "minimal-light:warning",
+            "minimal-light:lantern"
+          ]
+        },
+        {
+          "token": "--bs-pal-sade-light-success",
+          "hex": "#2B6F2F",
+          "source": null,
+          "usedBy": [
+            "minimal-light:success"
+          ]
+        },
+        {
+          "token": "--bs-pal-sade-light-info",
+          "hex": "#1F5FA8",
+          "source": null,
+          "usedBy": [
+            "minimal-light:info",
+            "minimal-light:sky"
+          ]
+        },
+        {
+          "token": "--bs-pal-sade-light-danger-soft",
+          "hex": "#FBE3E0",
+          "source": null,
+          "usedBy": [
+            "minimal-light:danger-soft"
+          ]
+        },
+        {
+          "token": "--bs-pal-sade-light-warning-soft",
+          "hex": "#FBEBC8",
+          "source": null,
+          "usedBy": [
+            "minimal-light:warning-soft"
+          ]
+        },
+        {
+          "token": "--bs-pal-sade-light-success-soft",
+          "hex": "#DDEEDD",
+          "source": null,
+          "usedBy": [
+            "minimal-light:success-soft"
+          ]
+        },
+        {
+          "token": "--bs-pal-sade-light-info-soft",
+          "hex": "#DCE8F5",
+          "source": null,
+          "usedBy": [
+            "minimal-light:info-soft"
+          ]
+        },
+        {
+          "token": "--bs-pal-sade-dark-danger",
+          "hex": "#F2A29B",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:danger",
+            "minimal-dark:rug"
+          ]
+        },
+        {
+          "token": "--bs-pal-sade-dark-warning",
+          "hex": "#E6B450",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:warning",
+            "minimal-dark:lantern"
+          ]
+        },
+        {
+          "token": "--bs-pal-sade-dark-success",
+          "hex": "#8CCB8F",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:success"
+          ]
+        },
+        {
+          "token": "--bs-pal-sade-dark-info",
+          "hex": "#8DB8E8",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:info",
+            "minimal-dark:sky"
+          ]
+        },
+        {
+          "token": "--bs-pal-sade-dark-danger-soft",
+          "hex": "#3A1F1D",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:danger-soft"
+          ]
+        },
+        {
+          "token": "--bs-pal-sade-dark-warning-soft",
+          "hex": "#35291A",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:warning-soft"
+          ]
+        },
+        {
+          "token": "--bs-pal-sade-dark-success-soft",
+          "hex": "#1F3322",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:success-soft"
+          ]
+        },
+        {
+          "token": "--bs-pal-sade-dark-info-soft",
+          "hex": "#1C2B3D",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:info-soft"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Sade · hâlâ nötr dekor (zaten kullanıldığı yerde düz çizgi) ve gölge adımları",
+      "colors": [
+        {
+          "token": "--bs-pal-sade-warm-gray-1",
+          "hex": "#E3DFD6",
+          "source": null,
+          "usedBy": [
+            "minimal-light:wood-light"
+          ]
+        },
+        {
+          "token": "--bs-pal-sade-warm-gray-2",
+          "hex": "#CFC8BA",
+          "source": null,
+          "usedBy": [
+            "minimal-light:wood"
+          ]
+        },
+        {
+          "token": "--bs-pal-sade-warm-gray-3",
+          "hex": "#B5AD9D",
+          "source": null,
+          "usedBy": [
+            "minimal-light:wood-dark"
+          ]
+        },
+        {
+          "token": "--bs-pal-sade-warm-gray-4",
+          "hex": "#8E887D",
+          "source": null,
+          "usedBy": [
+            "minimal-light:iron"
+          ]
+        },
+        {
+          "token": "--bs-pal-sade-shade-light-1",
+          "hex": "#EFECE5",
+          "source": null,
+          "usedBy": [
+            "minimal-light:shade-1"
+          ]
+        },
+        {
+          "token": "--bs-pal-sade-shade-light-2",
+          "hex": "#E5E1D8",
+          "source": null,
+          "usedBy": [
+            "minimal-light:shade-2"
+          ]
+        },
+        {
+          "token": "--bs-pal-sade-shade-light-3",
+          "hex": "#D9D4C9",
+          "source": null,
+          "usedBy": [
+            "minimal-light:shadow",
+            "minimal-light:shade-3"
+          ]
+        },
+        {
+          "token": "--bs-pal-sade-shade-dark-1",
+          "hex": "#1B1A18",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:shade-1"
+          ]
+        },
+        {
+          "token": "--bs-pal-sade-shade-dark-2",
+          "hex": "#141311",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:shade-2"
+          ]
+        },
+        {
+          "token": "--bs-pal-sade-shade-dark-3",
+          "hex": "#0F0E0D",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:shadow",
+            "minimal-dark:shade-3"
+          ]
+        },
+        {
+          "token": "--bs-pal-sade-glow-dark-1",
+          "hex": "#24231F",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:glow-1"
+          ]
+        },
+        {
+          "token": "--bs-pal-sade-glow-dark-2",
+          "hex": "#292724",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:glow-2"
+          ]
+        },
+        {
+          "token": "--bs-pal-sade-glow-dark-3",
+          "hex": "#2F2D2A",
+          "source": null,
+          "usedBy": [
+            "minimal-dark:glow-3"
+          ]
+        }
+      ]
+    }
+  ],
+  "highlight": {
+    "solid": {
+      "yellow": {
+        "hex": "#F5C518",
+        "meaning": "Önemli"
+      },
+      "green": {
+        "hex": "#5BBF7A",
+        "meaning": "Fikir"
+      },
+      "blue": {
+        "hex": "#5B9BD5",
+        "meaning": "Tanım"
+      },
+      "pink": {
+        "hex": "#E87AA4",
+        "meaning": "Soru"
+      },
+      "purple": {
+        "hex": "#A685E2",
+        "meaning": "Alıntı"
+      }
+    },
+    "ink": "#1E1A16",
+    "note": "Renk tek başına anlam taşımaz: her anlamın etiketi ve simgesi vardır (Önemli yıldız, Fikir ampul, Tanım köşeli T, Soru işareti, Alıntı tırnak)."
+  },
+  "themes": {
+    "smithy-day": {
+      "name": "Demirhane Gündüz",
+      "semantic": {
+        "--bs-color-bg": "#C28B52",
+        "--bs-color-surface": "#ECD3A0",
+        "--bs-color-surface-inset": "#F5DFAE",
+        "--bs-color-surface-raised": "#FBE7B0",
+        "--bs-color-surface-inverse": "#2A1208",
+        "--bs-color-text": "#2A1208",
+        "--bs-color-text-secondary": "#4A230D",
+        "--bs-color-text-faint": "#6B3A1C",
+        "--bs-color-text-inverse": "#FBE7B0",
+        "--bs-color-accent": "#F59A2C",
+        "--bs-color-accent-hover": "#FFB04D",
+        "--bs-color-accent-active": "#DE640B",
+        "--bs-color-on-accent": "#290C04",
+        "--bs-color-accent-text": "#6E1F04",
+        "--bs-color-accent-soft": "#F9BC4B",
+        "--bs-color-state-hover": "#E5BF84",
+        "--bs-color-state-selected": "#F9BC4B",
+        "--bs-color-state-active": "#D6A868",
+        "--bs-color-on-selected": "#290C04",
+        "--bs-color-marker": "#7A3D18",
+        "--bs-color-border": "#D6A868",
+        "--bs-color-border-strong": "#6A3214",
+        "--bs-color-focus": "#290C04",
+        "--bs-color-focus-inner": "#FBDE80",
+        "--bs-color-danger": "#8C2A1E",
+        "--bs-color-warning": "#7A4A00",
+        "--bs-color-success": "#2F5F2A",
+        "--bs-color-info": "#214875",
+        "--bs-color-danger-soft": "#F0C9B4",
+        "--bs-color-warning-soft": "#F9E0A0",
+        "--bs-color-success-soft": "#D5E3B5",
+        "--bs-color-info-soft": "#CFE0E8",
+        "--bs-color-badge-bg": "#7A3D18",
+        "--bs-color-badge-text": "#FBE7B0",
+        "--bs-color-seal": "#F2B52F",
+        "--bs-color-on-seal": "#290C04",
+        "--bs-color-progress-track": "#1B0D09",
+        "--bs-color-progress-start": "#C0791F",
+        "--bs-color-progress-mid": "#F2B52F",
+        "--bs-color-progress-end": "#FBDE80",
+        "--bs-color-progress-done": "#FBDE80",
+        "--bs-color-shadow": "#290C04",
+        "--bs-color-shade-1": "#8E5426",
+        "--bs-color-shade-2": "#A8682F",
+        "--bs-color-shade-3": "#C07F42",
+        "--bs-color-glow-1": "#E8C78E",
+        "--bs-color-glow-2": "#F0D6A0",
+        "--bs-color-glow-3": "#F8E6B8",
+        "--bs-color-scrollbar-track": "#ECD3A0",
+        "--bs-color-scrollbar-thumb": "#7A3D18",
+        "--bs-color-scrollbar-thumb-hover": "#4A230D",
+        "--bs-color-wood": "#E3B87F",
+        "--bs-color-wood-dark": "#8A4A22",
+        "--bs-color-wood-light": "#EBC48D",
+        "--bs-color-brass": "#C0791F",
+        "--bs-color-iron": "#3F4D54",
+        "--bs-color-ember": "#DE640B",
+        "--bs-color-lantern": "#F2B52F",
+        "--bs-color-sky": "#4F8FB0",
+        "--bs-color-rug": "#B84A2A"
+      }
+    },
+    "smithy-night": {
+      "name": "Demirhane Gece",
+      "semantic": {
+        "--bs-color-bg": "#2F180F",
+        "--bs-color-surface": "#1B0D09",
+        "--bs-color-surface-inset": "#140905",
+        "--bs-color-surface-raised": "#4A2216",
+        "--bs-color-surface-inverse": "#F7E8C4",
+        "--bs-color-text": "#F7E8C4",
+        "--bs-color-text-secondary": "#D9B27A",
+        "--bs-color-text-faint": "#B88F5E",
+        "--bs-color-text-inverse": "#1E0903",
+        "--bs-color-accent": "#F59A2C",
+        "--bs-color-accent-hover": "#FFB04D",
+        "--bs-color-accent-active": "#DE640B",
+        "--bs-color-on-accent": "#1E0903",
+        "--bs-color-accent-text": "#F5A742",
+        "--bs-color-accent-soft": "#73391B",
+        "--bs-color-state-hover": "#5A2C18",
+        "--bs-color-state-selected": "#F59A2C",
+        "--bs-color-state-active": "#341B10",
+        "--bs-color-on-selected": "#1E0903",
+        "--bs-color-marker": "#FBDE80",
+        "--bs-color-border": "#6B2A0D",
+        "--bs-color-border-strong": "#A8764A",
+        "--bs-color-focus": "#FBDE80",
+        "--bs-color-focus-inner": "#1E0903",
+        "--bs-color-danger": "#FF9A86",
+        "--bs-color-warning": "#F2B52F",
+        "--bs-color-success": "#9BC46A",
+        "--bs-color-info": "#7FB3D1",
+        "--bs-color-danger-soft": "#4E1C28",
+        "--bs-color-warning-soft": "#4A2E0C",
+        "--bs-color-success-soft": "#23402D",
+        "--bs-color-info-soft": "#132651",
+        "--bs-color-badge-bg": "#4D2111",
+        "--bs-color-badge-text": "#F7E8C4",
+        "--bs-color-seal": "#FBDE80",
+        "--bs-color-on-seal": "#1E0903",
+        "--bs-color-progress-track": "#0B0401",
+        "--bs-color-progress-start": "#C0791F",
+        "--bs-color-progress-mid": "#F2B52F",
+        "--bs-color-progress-end": "#FBDE80",
+        "--bs-color-progress-done": "#FBDE80",
+        "--bs-color-shadow": "#0B0401",
+        "--bs-color-shade-1": "#0E0603",
+        "--bs-color-shade-2": "#140905",
+        "--bs-color-shade-3": "#1B0D09",
+        "--bs-color-glow-1": "#4A2412",
+        "--bs-color-glow-2": "#633116",
+        "--bs-color-glow-3": "#8A4519",
+        "--bs-color-scrollbar-track": "#1B0D09",
+        "--bs-color-scrollbar-thumb": "#A8764A",
+        "--bs-color-scrollbar-thumb-hover": "#D9B27A",
+        "--bs-color-wood": "#73391B",
+        "--bs-color-wood-dark": "#4D2111",
+        "--bs-color-wood-light": "#A84E13",
+        "--bs-color-brass": "#FBDE80",
+        "--bs-color-iron": "#3F4D54",
+        "--bs-color-ember": "#F59A2C",
+        "--bs-color-lantern": "#F2B52F",
+        "--bs-color-sky": "#214875",
+        "--bs-color-rug": "#8C2A1E"
+      }
+    },
+    "minimal-light": {
+      "name": "Sade Açık",
+      "semantic": {
+        "--bs-color-bg": "#F4F2ED",
+        "--bs-color-surface": "#FBFAF7",
+        "--bs-color-surface-inset": "#EDEAE3",
+        "--bs-color-surface-raised": "#FFFFFF",
+        "--bs-color-surface-inverse": "#1F1D1A",
+        "--bs-color-text": "#1F1D1A",
+        "--bs-color-text-secondary": "#4F4B45",
+        "--bs-color-text-faint": "#6A655C",
+        "--bs-color-text-inverse": "#FBFAF7",
+        "--bs-color-accent": "#A94B23",
+        "--bs-color-accent-hover": "#92401C",
+        "--bs-color-accent-active": "#7B3517",
+        "--bs-color-on-accent": "#FFFFFF",
+        "--bs-color-accent-text": "#A94B23",
+        "--bs-color-accent-soft": "#F3E4DA",
+        "--bs-color-state-hover": "#EAE6DD",
+        "--bs-color-state-selected": "#F3E4DA",
+        "--bs-color-state-active": "#E0DBD0",
+        "--bs-color-on-selected": "#1F1D1A",
+        "--bs-color-marker": "#A94B23",
+        "--bs-color-border": "#E2DED5",
+        "--bs-color-border-strong": "#7E786D",
+        "--bs-color-focus": "#A94B23",
+        "--bs-color-focus-inner": "#F4F2ED",
+        "--bs-color-danger": "#B3261E",
+        "--bs-color-warning": "#8A5A00",
+        "--bs-color-success": "#2B6F2F",
+        "--bs-color-info": "#1F5FA8",
+        "--bs-color-danger-soft": "#FBE3E0",
+        "--bs-color-warning-soft": "#FBEBC8",
+        "--bs-color-success-soft": "#DDEEDD",
+        "--bs-color-info-soft": "#DCE8F5",
+        "--bs-color-badge-bg": "#E0DBD0",
+        "--bs-color-badge-text": "#4F4B45",
+        "--bs-color-seal": "#A94B23",
+        "--bs-color-on-seal": "#FFFFFF",
+        "--bs-color-progress-track": "#DDD8CD",
+        "--bs-color-progress-start": "#A94B23",
+        "--bs-color-progress-mid": "#A94B23",
+        "--bs-color-progress-end": "#A94B23",
+        "--bs-color-progress-done": "#A94B23",
+        "--bs-color-shadow": "#D9D4C9",
+        "--bs-color-shade-1": "#EFECE5",
+        "--bs-color-shade-2": "#E5E1D8",
+        "--bs-color-shade-3": "#D9D4C9",
+        "--bs-color-glow-1": "#FBFAF7",
+        "--bs-color-glow-2": "#FBFAF7",
+        "--bs-color-glow-3": "#FFFFFF",
+        "--bs-color-scrollbar-track": "#EDEAE3",
+        "--bs-color-scrollbar-thumb": "#7E786D",
+        "--bs-color-scrollbar-thumb-hover": "#6A655C",
+        "--bs-color-wood": "#CFC8BA",
+        "--bs-color-wood-dark": "#B5AD9D",
+        "--bs-color-wood-light": "#E3DFD6",
+        "--bs-color-brass": "#A94B23",
+        "--bs-color-iron": "#8E887D",
+        "--bs-color-ember": "#A94B23",
+        "--bs-color-lantern": "#8A5A00",
+        "--bs-color-sky": "#1F5FA8",
+        "--bs-color-rug": "#B3261E"
+      }
+    },
+    "minimal-dark": {
+      "name": "Sade Koyu",
+      "semantic": {
+        "--bs-color-bg": "#171614",
+        "--bs-color-surface": "#1F1E1B",
+        "--bs-color-surface-inset": "#121110",
+        "--bs-color-surface-raised": "#292724",
+        "--bs-color-surface-inverse": "#ECE8E1",
+        "--bs-color-text": "#ECE8E1",
+        "--bs-color-text-secondary": "#B9B3A8",
+        "--bs-color-text-faint": "#9C968B",
+        "--bs-color-text-inverse": "#171614",
+        "--bs-color-accent": "#DA8359",
+        "--bs-color-accent-hover": "#E89B74",
+        "--bs-color-accent-active": "#C9714A",
+        "--bs-color-on-accent": "#171614",
+        "--bs-color-accent-text": "#DA8359",
+        "--bs-color-accent-soft": "#3A2A22",
+        "--bs-color-state-hover": "#2A2825",
+        "--bs-color-state-selected": "#3A2A22",
+        "--bs-color-state-active": "#333029",
+        "--bs-color-on-selected": "#ECE8E1",
+        "--bs-color-marker": "#DA8359",
+        "--bs-color-border": "#2E2C28",
+        "--bs-color-border-strong": "#7F796F",
+        "--bs-color-focus": "#DA8359",
+        "--bs-color-focus-inner": "#171614",
+        "--bs-color-danger": "#F2A29B",
+        "--bs-color-warning": "#E6B450",
+        "--bs-color-success": "#8CCB8F",
+        "--bs-color-info": "#8DB8E8",
+        "--bs-color-danger-soft": "#3A1F1D",
+        "--bs-color-warning-soft": "#35291A",
+        "--bs-color-success-soft": "#1F3322",
+        "--bs-color-info-soft": "#1C2B3D",
+        "--bs-color-badge-bg": "#2E2C28",
+        "--bs-color-badge-text": "#B9B3A8",
+        "--bs-color-seal": "#DA8359",
+        "--bs-color-on-seal": "#171614",
+        "--bs-color-progress-track": "#3D3B37",
+        "--bs-color-progress-start": "#DA8359",
+        "--bs-color-progress-mid": "#DA8359",
+        "--bs-color-progress-end": "#DA8359",
+        "--bs-color-progress-done": "#DA8359",
+        "--bs-color-shadow": "#0F0E0D",
+        "--bs-color-shade-1": "#1B1A18",
+        "--bs-color-shade-2": "#141311",
+        "--bs-color-shade-3": "#0F0E0D",
+        "--bs-color-glow-1": "#24231F",
+        "--bs-color-glow-2": "#292724",
+        "--bs-color-glow-3": "#2F2D2A",
+        "--bs-color-scrollbar-track": "#1F1E1B",
+        "--bs-color-scrollbar-thumb": "#77716A",
+        "--bs-color-scrollbar-thumb-hover": "#9C968B",
+        "--bs-color-wood": "#2E2C28",
+        "--bs-color-wood-dark": "#2A2825",
+        "--bs-color-wood-light": "#333029",
+        "--bs-color-brass": "#DA8359",
+        "--bs-color-iron": "#77716A",
+        "--bs-color-ember": "#DA8359",
+        "--bs-color-lantern": "#E6B450",
+        "--bs-color-sky": "#8DB8E8",
+        "--bs-color-rug": "#F2A29B"
+      }
+    }
+  },
+  "reading": {
+    "paper": {
+      "name": "Kağıt",
+      "tokens": {
+        "--bs-reader-bg": "#FAF9F6",
+        "--bs-reader-text": "#1A1A1A",
+        "--bs-reader-muted": "#5C5A55",
+        "--bs-reader-link": "#1F5A99",
+        "--bs-reader-selection": "#D8D4CA",
+        "--bs-reader-rule": "#E2DED5",
+        "--bs-hl-yellow": "rgb(245 197 24 / 0.40)",
+        "--bs-hl-green": "rgb(91 191 122 / 0.40)",
+        "--bs-hl-blue": "rgb(91 155 213 / 0.40)",
+        "--bs-hl-pink": "rgb(232 122 164 / 0.40)",
+        "--bs-hl-purple": "rgb(166 133 226 / 0.40)"
+      }
+    },
+    "sepia": {
+      "name": "Sepya",
+      "tokens": {
+        "--bs-reader-bg": "#F4ECD8",
+        "--bs-reader-text": "#3B2F2F",
+        "--bs-reader-muted": "#6B5A4A",
+        "--bs-reader-link": "#8A3A12",
+        "--bs-reader-selection": "#D3C6A8",
+        "--bs-reader-rule": "#DDD0B4",
+        "--bs-hl-yellow": "rgb(245 197 24 / 0.40)",
+        "--bs-hl-green": "rgb(91 191 122 / 0.40)",
+        "--bs-hl-blue": "rgb(91 155 213 / 0.40)",
+        "--bs-hl-pink": "rgb(232 122 164 / 0.40)",
+        "--bs-hl-purple": "rgb(166 133 226 / 0.40)"
+      }
+    },
+    "dark": {
+      "name": "Koyu",
+      "tokens": {
+        "--bs-reader-bg": "#161514",
+        "--bs-reader-text": "#D8D4CC",
+        "--bs-reader-muted": "#A39E94",
+        "--bs-reader-link": "#8DB8E8",
+        "--bs-reader-selection": "#46433E",
+        "--bs-reader-rule": "#2E2C29",
+        "--bs-hl-yellow": "rgb(245 197 24 / 0.32)",
+        "--bs-hl-green": "rgb(91 191 122 / 0.32)",
+        "--bs-hl-blue": "rgb(91 155 213 / 0.32)",
+        "--bs-hl-pink": "rgb(232 122 164 / 0.32)",
+        "--bs-hl-purple": "rgb(166 133 226 / 0.32)"
+      }
+    },
+    "eink": {
+      "name": "E-mürekkep",
+      "tokens": {
+        "--bs-reader-bg": "#F2F2F0",
+        "--bs-reader-text": "#111111",
+        "--bs-reader-muted": "#444444",
+        "--bs-reader-link": "#111111",
+        "--bs-reader-selection": "#CFCFCB",
+        "--bs-reader-rule": "#C9C9C5",
+        "--bs-hl-yellow": "rgb(245 197 24 / 0.40)",
+        "--bs-hl-green": "rgb(91 191 122 / 0.40)",
+        "--bs-hl-blue": "rgb(91 155 213 / 0.40)",
+        "--bs-hl-pink": "rgb(232 122 164 / 0.40)",
+        "--bs-hl-purple": "rgb(166 133 226 / 0.40)"
+      }
+    },
+    "lantern": {
+      "name": "Fener",
+      "tokens": {
+        "--bs-reader-bg": "#16100A",
+        "--bs-reader-text": "#E6B86F",
+        "--bs-reader-muted": "#B88F5A",
+        "--bs-reader-link": "#FFC76B",
+        "--bs-reader-selection": "#5A3A12",
+        "--bs-reader-rule": "#3A2A18",
+        "--bs-hl-yellow": "rgb(245 197 24 / 0.32)",
+        "--bs-hl-green": "rgb(91 191 122 / 0.32)",
+        "--bs-hl-blue": "rgb(91 155 213 / 0.32)",
+        "--bs-hl-pink": "rgb(232 122 164 / 0.32)",
+        "--bs-hl-purple": "rgb(166 133 226 / 0.32)"
+      }
+    }
+  }
+}

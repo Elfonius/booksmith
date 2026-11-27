@@ -1,0 +1,92 @@
+/*
+ * EPUB reading surface — the format-addition pattern.
+ *
+ * Typography is shared with `text/text.css` (`.bs-text-article`); this file only
+ * completes the EPUB-specific structures (image, table, link, figure) and the reading surface.
+ * Only `--bs-*` tokens: no fixed color/px/duration.
+ */
+
+.bs-page-epub {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bs-epub-article {
+  /* A readable line length in long chapters too: the measure choice (`data-bs-measure`) is in text.css. */
+  max-width: var(--bs-text-measure, var(--bs-size-reading-measure));
+}
+
+.bs-epub-article img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-block: 0.9em;
+  border-radius: var(--bs-radius-sm);
+}
+
+.bs-epub-article figure {
+  margin: 1em 0;
+  max-width: 100%;
+}
+
+.bs-epub-article figcaption {
+  color: var(--bs-reader-muted);
+  font-size: var(--bs-font-size-ui-small);
+  margin-block-start: 0.4em;
+}
+
+.bs-epub-article table {
+  border-collapse: collapse;
+  max-width: 100%;
+  margin-block: 0 1em;
+}
+
+.bs-epub-article th,
+.bs-epub-article td {
+  border: var(--bs-border-width) solid var(--bs-reader-rule);
+  padding: calc(var(--bs-px) * 2) calc(var(--bs-px) * 3);
+  text-align: start;
+  vertical-align: top;
+}
+
+.bs-epub-article th {
+  font-weight: var(--bs-font-weight-semibold);
+}
+
+.bs-epub-article a {
+  color: var(--bs-reader-link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.bs-epub-article a:focus-visible {
+  outline: var(--bs-border-width) solid var(--bs-reader-link);
+  outline-offset: 0.15em;
+}
+
+.bs-epub-external-link,
+.bs-epub-image-missing {
+  color: var(--bs-reader-muted);
+}
+
+.bs-epub-article :is(ul, ol, dl) {
+  padding-inline-start: 1.5em;
+  margin-block: 0 1em;
+}
+
+.bs-epub-article :is(dt) {
+  font-weight: var(--bs-font-weight-semibold);
+}
+
+.bs-epub-article :is(dd) {
+  margin-inline-start: 1.5em;
+  margin-block-end: 0.6em;
+}
+
+.bs-epub-article :is(q, cite) {
+  font-style: italic;
+}
+
+.bs-epub-article :is(sub, sup) {
+  line-height: 0;
+}

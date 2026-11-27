@@ -1,0 +1,145 @@
+{
+  "_aciklama": "check-tokens.mjs izin verisi. Kod değil, veri. px_properties: bu CSS özelliklerinde literal px serbest (değerler listesi). media_breakpoints: @media içinde izinli kırılma noktaları (px). file_rules: dosya/satır bazlı özel izinler; her kayıt için reason zorunlu.",
+  "px_properties": {
+    "border-width": [
+      1
+    ],
+    "border-top-width": [
+      1
+    ],
+    "border-right-width": [
+      1
+    ],
+    "border-bottom-width": [
+      1
+    ],
+    "border-left-width": [
+      1
+    ],
+    "border": [
+      1
+    ],
+    "border-top": [
+      1
+    ],
+    "border-right": [
+      1
+    ],
+    "border-bottom": [
+      1
+    ],
+    "border-left": [
+      1
+    ],
+    "outline": [
+      1
+    ],
+    "outline-width": [
+      1
+    ],
+    "outline-offset": [
+      1
+    ]
+  },
+  "media_breakpoints": [
+    480,
+    640,
+    768,
+    900,
+    1024,
+    1280,
+    1440
+  ],
+  "file_rules": [
+    {
+      "file": "fonts.css",
+      "line": 2,
+      "rule": "font",
+      "reason": "@font-face tanımı: yazı tipi ailesi adı burada TANIMLANIR (token --bs-font-* bu adlara başvurur); identity/fonts dosyalarına göreli yol"
+    },
+    {
+      "file": "fonts.css",
+      "line": 3,
+      "rule": "font",
+      "reason": "@font-face tanımı: yazı tipi ailesi adı burada TANIMLANIR (token --bs-font-* bu adlara başvurur); identity/fonts dosyalarına göreli yol"
+    },
+    {
+      "file": "fonts.css",
+      "line": 4,
+      "rule": "font",
+      "reason": "@font-face tanımı: yazı tipi ailesi adı burada TANIMLANIR (token --bs-font-* bu adlara başvurur); identity/fonts dosyalarına göreli yol"
+    },
+    {
+      "file": "fonts.css",
+      "line": 5,
+      "rule": "font",
+      "reason": "@font-face tanımı: yazı tipi ailesi adı burada TANIMLANIR (token --bs-font-* bu adlara başvurur); identity/fonts dosyalarına göreli yol"
+    },
+    {
+      "file": "fonts.css",
+      "line": 6,
+      "rule": "font",
+      "reason": "@font-face tanımı: yazı tipi ailesi adı burada TANIMLANIR (token --bs-font-* bu adlara başvurur); identity/fonts dosyalarına göreli yol"
+    },
+    {
+      "file": "views/library.css",
+      "line": 235,
+      "rule": "container",
+      "reason": "Kütüphane liste başlığı kapsayıcı genişliği 832 px altında (libscroll) iki sütun düşer (7 sütun ~832 css px ister; sanat pikseli ~2-2,4 css px); düzen kesme noktası, var() @container'da geçersiz"
+    },
+    {
+      "file": "views/library.css",
+      "line": 236,
+      "rule": "container",
+      "reason": "Kütüphane liste başlığı kapsayıcı genişliği 608 px altında (libscroll) üç sütun düşer (5 sütun ~600 css px ister); düzen kesme noktası, var() @container'da geçersiz"
+    },
+    {
+      "file": "views/misc-settings.css",
+      "line": 169,
+      "rule": "container",
+      "reason": "Ayarlar paneli 420 px altında (sepanel) tema/dil ızgarası ve klasör satırı yeniden düzenlenir; düzen kesme noktası, var() @container'da geçersiz"
+    },
+    {
+      "file": "views/reader.css",
+      "line": 101,
+      "rule": "container",
+      "reason": "Okuyucu araç çubuğu 1100 px altında (kapsayıcı) birincil düğme etiketlerini ipucuna düşürür (ADR-042); düzen kesme noktası, var() @container'da geçersiz"
+    },
+    {
+      "file": "views/reader.css",
+      "line": 102,
+      "rule": "container",
+      "reason": "Okuyucu araç çubuğu 780 px altında (kapsayıcı) Tam ekran düğmesini Diğer'e ve başlık/yazar ile Geri etiketini gizler (ADR-042); düzen kesme noktası, var() @container'da geçersiz"
+    },
+    {
+      "file": "views/reader.css",
+      "line": 103,
+      "rule": "container",
+      "reason": "Okuyucu araç çubuğu 560 px altında (kapsayıcı) Vurgula ve Not düğmelerini Diğer'e ve başlığı gizler (ADR-042); düzen kesme noktası, var() @container'da geçersiz"
+    },
+    {
+      "file": "views/reader.css",
+      "line": 558,
+      "rule": "container",
+      "reason": "Demirhane plaket düğmeleri 780 px altında (kapsayıcı) 22'den 20 sanat pikseline iner (W1: sığma payı); 101. satırın eşiğiyle aynı kesme noktası, var() @container'da geçersiz"
+    },
+    {
+      "file": "app.css",
+      "line": 31,
+      "rule": "rgb",
+      "reason": "Sürükle-bırak örtüsünün yarı saydam zemini: color-mix yalnız token yüzeyinden türer (%84 saydamlık), sabit renk yok; görünüm dosyasındaki kopya yerine tek global tanım"
+    },
+    {
+      "file": "app.css",
+      "line": 280,
+      "rule": "rgb",
+      "reason": "Sade seçili durum (2026-11-13, WCAG 1.4.11): yıkama yalnız token'dan türer: color-mix(marker %26, saydam); koyu/açık Sade'de aynı oran, sabit renk yok (ürün src/styles/shell.css ile aynı)"
+    },
+    {
+      "file": "views/reader.css",
+      "line": 65,
+      "rule": "rgb",
+      "reason": "W3.1: highlight alt çizgi rengi yalnız token'lardan türer: color-mix(anlam rengi %62, okuma metni); okuma temasında açık sayfada koyulaşır, koyu sayfada açılır. Sabit renk yok"
+    }
+  ]
+}

@@ -1,0 +1,490 @@
+/*
+ * workshop.css — Workshop screen (same geometry as the North Star `views/workshop.css`).
+ *
+ * Only --bs-* tokens and calc(var(--bs-px) * n) are used. The scene itself (snow, forge
+ * flicker, sound bar) lives in `ambient.css`; this file has the layout and the sign.
+ * Smithy: wood-plaque sign (`bs-plate`), small covers and a seal on the "Forged" shelf.
+ * Minimal: no pixel scene, plaque, sprite or seal; the same content as a calm typographic page.
+ */
+
+/* ---------------------------------------------------------------- top strip */
+
+.bs-wk-top {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--bs-px) * 6);
+}
+
+/* The heading plate is the shared `PageHead` (pagehead.css). */
+
+html[data-style='minimal'] .bs-wk-top {
+  align-items: flex-end;
+  padding-bottom: calc(var(--bs-px) * 4);
+  border-bottom: var(--bs-border-width) solid var(--bs-color-border);
+  /* The top bar (.bs-topbar) already provides 12 pixels of side padding; a second 12 would push the heading 12 pixels in from the body. */
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- frame and layout */
+
+.bs-wk {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  color: var(--bs-color-text);
+}
+
+.bs-wk-case.bs-frame {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: calc(var(--bs-px) * 6);
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--bs-color-surface);
+}
+
+html[data-style='minimal'] .bs-wk-case.bs-frame {
+  padding: calc(var(--bs-px) * 8) calc(var(--bs-px) * 12) calc(var(--bs-px) * 12);
+  background: transparent;
+}
+
+.bs-wk-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--bs-px) * 8);
+  min-width: 0;
+}
+
+/* Side by side: scene on the left (integer scale, see `plan.ts`), sign in the right column. */
+.bs-wk-layout[data-mode='side'] {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: calc(var(--bs-px) * 10);
+}
+
+.bs-wk-stage {
+  flex: none;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 6);
+  width: var(--bs-wk-scene-w);
+}
+
+.bs-wk-board {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 6);
+  min-width: 0;
+  width: 100%;
+  padding-bottom: calc(var(--bs-px) * 6);
+}
+
+.bs-wk-layout[data-mode='side'] .bs-wk-board {
+  flex: 1;
+  width: auto;
+}
+
+/* In the stacked layout the sign is centered at the same width as the scene (reading measure: scene width). */
+.bs-wk-layout[data-mode='stack'] .bs-wk-board {
+  width: max(var(--bs-wk-scene-w), calc(var(--bs-px) * 150));
+  max-width: 100%;
+}
+
+html[data-style='minimal'] .bs-wk-layout {
+  align-items: stretch;
+}
+
+html[data-style='minimal'] .bs-wk-board,
+html[data-style='minimal'] .bs-wk-sound {
+  width: 100%;
+  max-width: calc(var(--bs-px) * 340);
+}
+
+/* ---------------------------------------------------------------- greeting */
+
+.bs-wk-hello {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 3);
+  padding: calc(var(--bs-px) * 7) calc(var(--bs-px) * 9);
+  color: var(--bs-color-text);
+}
+
+.bs-wk-greet {
+  margin: 0;
+  font: var(--bs-font-display-weight) var(--bs-font-size-pixel-2) / 1.25 var(--bs-font-display);
+  letter-spacing: var(--bs-font-display-tracking);
+  color: var(--bs-color-text);
+  overflow-wrap: anywhere;
+}
+
+html[data-style='minimal'] .bs-wk-greet {
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-headline) / var(--bs-line-height-tight)
+    var(--bs-font-display);
+}
+
+/* ---------------------------------------------------------------- returning quote */
+
+.bs-wk-quote {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 3);
+  padding: calc(var(--bs-px) * 7) calc(var(--bs-px) * 9);
+  align-items: flex-start;
+}
+
+.bs-wk-lead,
+.bs-wk-h {
+  margin: 0;
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-display-weight) var(--bs-font-size-pixel-1) / 1.2 var(--bs-font-display);
+  letter-spacing: var(--bs-font-display-tracking);
+}
+
+html[data-style='minimal'] .bs-wk-lead,
+html[data-style='minimal'] .bs-wk-h {
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / 1.2 var(--bs-font-ui);
+}
+
+.bs-wk-q {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.bs-wk-q p {
+  margin: 0;
+  font: italic var(--bs-font-weight-regular) var(--bs-font-size-ui-large) / 1.55 var(--bs-font-ui);
+  color: var(--bs-color-text);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 12;
+  overflow: hidden;
+}
+
+/* In Minimal, headings are Inter: the quote stays in the reading face (serif), so two families (Inter + serif). */
+html[data-style='minimal'] .bs-wk-q p {
+  font-family: var(--bs-font-reading);
+}
+
+html[data-style='minimal'] .bs-wk-q {
+  padding-left: calc(var(--bs-px) * 6);
+  border-left: calc(var(--bs-px) * 1) solid var(--bs-color-border-strong);
+}
+
+.bs-wk-note {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 1);
+  color: var(--bs-color-text);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui) / 1.45 var(--bs-font-ui);
+}
+
+.bs-wk-note-l {
+  color: var(--bs-color-text-secondary);
+  font-size: var(--bs-font-size-ui-small);
+}
+
+.bs-wk-note-t {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.bs-wk-src {
+  margin: 0;
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / 1.3 var(--bs-font-ui);
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------- "Forged" shelf and subheading */
+
+.bs-wk-forged {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 2);
+  min-width: 0;
+  padding-bottom: calc(var(--bs-px) * 4);
+}
+
+.bs-wk-hd {
+  margin: 0;
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / 1.3 var(--bs-font-ui);
+}
+
+/* ---------------------------------------------------------------- "Forged" shelf */
+
+.bs-wk-books {
+  list-style: none;
+  margin: calc(var(--bs-px) * 2) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--bs-px) * 6) calc(var(--bs-px) * 4);
+}
+
+.bs-wk-book {
+  min-width: 0;
+  width: calc(var(--bs-px) * 34);
+}
+
+.bs-wk-book-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--bs-px) * 2);
+  color: var(--bs-color-text);
+  text-decoration: none;
+  text-align: center;
+}
+
+.bs-wk-book-link:focus-visible {
+  outline: calc(var(--bs-px) * 1) solid var(--bs-color-focus);
+  outline-offset: calc(var(--bs-px) * 1);
+}
+
+.bs-wk-cover {
+  position: relative;
+  display: block;
+  width: calc(var(--bs-px) * 20);
+  height: calc(var(--bs-px) * 30);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+}
+
+.bs-wk-book-link:hover .bs-wk-cover {
+  transform: translateY(calc(var(--bs-px) * -1));
+}
+
+/* 12x12 seal at half scale (6x6): at the corner of the small cover. */
+.bs-wk-stamp {
+  position: absolute;
+  right: calc(var(--bs-px) * -2);
+  bottom: calc(var(--bs-px) * -2);
+  width: calc(var(--bs-px) * 6);
+  height: calc(var(--bs-px) * 6);
+  background: var(--bs-art-seal) 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+
+.bs-wk-book-t {
+  max-width: 100%;
+  color: var(--bs-color-text);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / 1.25 var(--bs-font-ui);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.bs-wk-book-a {
+  max-width: 100%;
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / 1.2 var(--bs-font-ui);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------------------------------------------------------------- Minimal: card page */
+
+/*
+ * Minimal: no pixel scene. The page is a two-column grid (Apprentice corner + quote side by side; greeting and "Forged" full
+ * width), so the right half does not stay empty in a wide window. "Forged" is a grid of
+ * mini covers as in Smithy (no seal sprite).
+ */
+html[data-style='minimal'] .bs-wk-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--bs-px) * 150)), 1fr));
+  align-items: start;
+  gap: calc(var(--bs-px) * 6) calc(var(--bs-px) * 8);
+  padding-bottom: 0;
+}
+
+html[data-style='minimal'] .bs-wk-hello,
+html[data-style='minimal'] .bs-wk-forged,
+html[data-style='minimal'] .bs-wk-board:not(:has(.bs-wk-quote)) .bs-wk-apprentice,
+html[data-style='minimal'] .bs-wk-skeleton > .bs-wk-skel,
+html[data-style='minimal'] .bs-wk-error > * {
+  grid-column: 1 / -1;
+}
+
+html[data-style='minimal'] .bs-wk-hello {
+  padding: 0;
+}
+
+html[data-style='minimal'] .bs-wk-apprentice,
+html[data-style='minimal'] .bs-wk-quote,
+html[data-style='minimal'] .bs-wk-forged,
+html[data-style='minimal'] .bs-wk-sound {
+  background: var(--bs-color-surface-raised);
+  border: var(--bs-border-width) solid var(--bs-color-border);
+  border-radius: var(--bs-radius-lg);
+  box-shadow: var(--bs-shadow-1);
+  padding: calc(var(--bs-px) * 8) calc(var(--bs-px) * 10);
+}
+
+html[data-style='minimal'] .bs-wk-books {
+  gap: calc(var(--bs-px) * 6) calc(var(--bs-px) * 5);
+}
+
+html[data-style='minimal'] .bs-wk-book-link:hover .bs-wk-book-t {
+  text-decoration: underline;
+}
+
+/* ---------------------------------------------------------------- skeleton and error */
+
+.bs-wk-skeleton {
+  gap: calc(var(--bs-px) * 6);
+}
+
+.bs-wk-skel {
+  display: block;
+  background: var(--bs-color-surface-inset);
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-border);
+}
+
+.bs-wk-skel-hello {
+  height: calc(var(--bs-px) * 36);
+}
+
+.bs-wk-skel-quote {
+  height: calc(var(--bs-px) * 56);
+}
+
+.bs-wk-error {
+  align-items: flex-start;
+}
+
+/* ---------------------------------------------------------------- Minimal under-scene sound bar */
+
+.bs-wk-sound {
+  min-width: 0;
+}
+
+html[data-style='minimal'] .bs-wk-sound .bs-ws-sound {
+  padding: 0;
+  background: none;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--bs-px) * 4) calc(var(--bs-px) * 8);
+}
+
+html[data-style='minimal'] .bs-wk-sound .bs-ws-sound .bs-slider {
+  flex: 1 1 calc(var(--bs-px) * 80);
+  max-width: calc(var(--bs-px) * 140);
+}
+
+/*
+ * Smithy: the under-scene sound bar is tight, a single row's worth, on this screen (the note text stays in Settings and the
+ * library scene); so scene + sound + shelf fit without scrolling in the default window (1200x800, 125%).
+ */
+html[data-style='smithy'] .bs-wk .bs-ws-note {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- plaque of the day (above library) */
+
+.bs-wk-today {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 5);
+  min-width: 0;
+  padding: calc(var(--bs-px) * 3) calc(var(--bs-px) * 6);
+  color: var(--bs-color-text);
+}
+
+.bs-wk-today-t {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui) / 1.3 var(--bs-font-ui);
+  overflow-wrap: anywhere;
+}
+
+.bs-wk-today-go {
+  flex: none;
+}
+
+.bs-wk-today-x {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: calc(var(--bs-px) * 10);
+  height: calc(var(--bs-px) * 10);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bs-color-text-secondary);
+  cursor: pointer;
+}
+
+.bs-wk-today-x:hover {
+  background: var(--bs-color-state-hover);
+  color: var(--bs-color-text);
+}
+
+.bs-wk-today-x:focus-visible {
+  outline: calc(var(--bs-px) * 1) solid var(--bs-color-focus);
+  outline-offset: calc(var(--bs-px) * 1);
+}
+
+.bs-wk-today-x .bs-svg {
+  width: calc(var(--bs-px) * 6);
+  height: calc(var(--bs-px) * 6);
+  stroke-width: 2;
+}
+
+/* Minimal: no plaque; a single line with a thin bottom rule. */
+html[data-style='minimal'] .bs-wk-today {
+  margin: calc(var(--bs-px) * 6) calc(var(--bs-px) * 12) 0;
+  padding: calc(var(--bs-px) * 2) 0 calc(var(--bs-px) * 4);
+  border-bottom: var(--bs-border-width) solid var(--bs-color-border);
+}
+
+html[data-style='minimal'] .bs-wk-today .bs-btn {
+  height: calc(var(--bs-px) * 16);
+}
+
+html[data-style='minimal'] .bs-wk-today .bs-ic {
+  display: none;
+}
+
+/*
+ * Smithy: the under-scene sound bar is ONE ROW on this screen (toggle + status + slider side by side); scene + sound + shelf fit
+ * without scrolling in the default window (1200x800, 125%). In Minimal the bar stays vertical in the page flow.
+ */
+html[data-style='smithy'] .bs-wk .bs-ws-sound {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--bs-px) * 3) calc(var(--bs-px) * 8);
+  padding: calc(var(--bs-px) * 6) calc(var(--bs-px) * 8);
+}
+
+html[data-style='smithy'] .bs-wk .bs-ws-sound-row {
+  /* Shrinkable and wrapping: `flex: none` kept the row at its widest content and pushed the status text outside the plaque at 200%. */
+  flex: 0 1 auto;
+  max-width: 100%;
+}
+
+html[data-style='smithy'] .bs-wk .bs-ws-sound .bs-slider {
+  flex: 1 1 calc(var(--bs-px) * 80);
+}

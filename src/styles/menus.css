@@ -1,0 +1,584 @@
+/*
+ * menus.css — small surfaces: context menu / dropdown menu, dialog, notification (toast), shortcut
+ * help, Personalize. The SAME frame language as the sidebar, library shelf, reader panel and Settings cards:
+ *
+ *   outer shell = `.bs-panel` 9-slice `frame` (shell.css) + leather texture (`--bs-art-leather` in both day and night)
+ *   inner body  = parchment (day) / leather (night) + stitch ring (`.bs-stitcher::before`), a single dark outer line
+ *   row         = flat at rest; on hover a `label-hover` plaque, selected is a `btn` plaque (same as the reader panel rows)
+ *   separator   = stitch strip (`--bs-art-stitch-h`)
+ *   heading     = pixel-1 + ember bead (same as the Settings/Notebook/Stats label); UPPERCASE is produced in JS
+ *   toast       = `label` plaque; the "Undo" button is a `btn` plaque
+ *
+ * Minimal (`data-style='minimal'`) STAYS a flat surface + thin 1 pixel frame: no plaque, stitch, icon or pixel
+ * type; here only spacing, alignment, readability. The focus ring (`--bs-focus-ring`, double layer) is never
+ * removed. Only `--bs-*` tokens: no fixed color/px/typeface.
+ */
+
+/* ---------------------------------------------------------------- shared (Minimal + Smithy) */
+.bs-menu-sep {
+  height: var(--bs-border-width);
+  margin: calc(var(--bs-px) * 2) calc(var(--bs-px) * 3);
+  background: var(--bs-color-border);
+}
+
+/* The icon slot exists only in Smithy (12x12 sprite). */
+.bs-menu-ic {
+  display: none;
+}
+
+.bs-toast {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 4);
+}
+
+.bs-toast-t {
+  min-width: 0;
+}
+
+/* ---------------------------------------------------------------- Smithy: outer shell (leather) */
+html[data-style='smithy'] .bs-menu-pop,
+html[data-style='smithy'] .bs-pers-pop,
+html[data-style='smithy'] .bs-dialog.bs-panel {
+  background-color: var(--bs-color-surface);
+  background-image: var(--bs-art-leather);
+  background-size: calc(var(--bs-px) * 32) calc(var(--bs-px) * 32);
+  background-repeat: repeat;
+}
+
+/* Inner body: parchment (day) / leather (night) + stitch ring (`.bs-stitcher::before`) + dark outer line. */
+html[data-style='smithy'] .bs-menu,
+html[data-style='smithy'] .bs-dlg-in,
+html[data-style='smithy'] .bs-pers-panel {
+  background-color: var(--bs-color-surface);
+  background-image: var(--bs-art-parch);
+  background-size: calc(var(--bs-px) * 36) calc(var(--bs-px) * 36);
+  background-repeat: repeat;
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+}
+
+html[data-theme='smithy-night'] .bs-menu,
+html[data-theme='smithy-night'] .bs-dlg-in,
+html[data-theme='smithy-night'] .bs-pers-panel {
+  background-image: var(--bs-art-leather);
+  background-size: calc(var(--bs-px) * 32) calc(var(--bs-px) * 32);
+}
+
+/* Ember bead: in front of the pixel headings (same sprite and size as shell.css `.bs-se-h::before`). */
+html[data-style='smithy'] .bs-menu-h::before,
+html[data-style='smithy'] .bs-dialog-h::before,
+html[data-style='smithy'] .bs-ph::before,
+html[data-style='smithy'] .bs-ptitle::before,
+html[data-style='smithy'] .bs-rd-kgh::before,
+html[data-style='smithy'] .bs-pers-o[aria-checked='true'] .bs-pers-n::before {
+  content: '';
+  display: inline-block;
+  flex: none;
+  width: calc(var(--bs-px) * 4);
+  height: calc(var(--bs-px) * 4);
+  margin-right: calc(var(--bs-px) * 3);
+  background: var(--bs-art-ember-4) calc(var(--bs-px) * -8) 0 / calc(var(--bs-px) * 28)
+    calc(var(--bs-px) * 4) no-repeat;
+  image-rendering: pixelated;
+}
+
+/* ---------------------------------------------------------------- Smithy: menu */
+html[data-style='smithy'] .bs-menu {
+  gap: calc(var(--bs-px) * 1);
+  padding: calc(var(--bs-px) * 4);
+  min-width: calc(var(--bs-px) * 96);
+}
+
+html[data-style='smithy'] .bs-menu-h {
+  display: flex;
+  align-items: center;
+  padding: calc(var(--bs-px) * 3) calc(var(--bs-px) * 4) calc(var(--bs-px) * 2);
+  color: var(--bs-color-accent-text);
+  font: var(--bs-font-display-weight) var(--bs-font-size-pixel-1) / 1 var(--bs-font-display);
+  letter-spacing: 0;
+}
+
+html[data-style='smithy'] .bs-menu-sep {
+  height: calc(var(--bs-px) * 2);
+  margin: calc(var(--bs-px) * 2) calc(var(--bs-px) * 1);
+  background: var(--bs-art-stitch-h) repeat-x left center / calc(var(--bs-px) * 8)
+    calc(var(--bs-px) * 2);
+}
+
+/* Row: flat at rest (no plaque visible), `label-hover` on hover/focus, selected `btn`. Row >= 32 css px. */
+html[data-style='smithy'] .bs-menu-i {
+  --bs-9: var(--bs-art-label-hover);
+  --s: 3;
+  --e: 6;
+  --f: 6;
+  min-height: calc(var(--bs-px) * 16);
+  padding: calc(var(--bs-px) * 2) calc(var(--bs-px) * 5);
+  gap: calc(var(--bs-px) * 4);
+  border-radius: 0;
+}
+
+html[data-style='smithy'] .bs-menu-i::after {
+  opacity: 0;
+}
+
+html[data-style='smithy'] .bs-menu-i:hover,
+html[data-style='smithy'] .bs-menu-i:focus-visible {
+  background: none;
+}
+
+html[data-style='smithy'] .bs-menu-i:hover::after,
+html[data-style='smithy'] .bs-menu-i:focus-visible::after,
+html[data-style='smithy'] .bs-menu-i[aria-checked='true']::after {
+  opacity: 1;
+}
+
+html[data-style='smithy'] .bs-menu-i[aria-checked='true'] {
+  --bs-9: var(--bs-art-btn);
+  --s: 4;
+  --e: 8;
+  --f: 14;
+  color: var(--bs-color-on-accent);
+  font-weight: var(--bs-font-weight-semibold);
+}
+
+html[data-style='smithy'] .bs-menu-i[aria-checked='true']:hover,
+html[data-style='smithy'] .bs-menu-i[aria-checked='true']:focus-visible {
+  --bs-9: var(--bs-art-btn-hover);
+}
+
+/* Check mark: an empty square at rest, a dark filled square when selected (readable on the orange plaque). */
+html[data-style='smithy'] .bs-menu-mark {
+  width: calc(var(--bs-px) * 5);
+  height: calc(var(--bs-px) * 5);
+  border-radius: 0;
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-text-secondary);
+}
+
+html[data-style='smithy'] [aria-checked='true'] > .bs-menu-mark {
+  background: var(--bs-color-on-accent);
+  box-shadow: none;
+}
+
+html[data-style='smithy'] .bs-menu-hint {
+  color: var(--bs-color-text-secondary);
+}
+
+html[data-style='smithy'] .bs-menu-i[aria-checked='true'] .bs-menu-hint {
+  color: inherit;
+}
+
+/* Menu icons: 12x12 multicolor sprite, whole-multiple scale (12 art pixels). */
+html[data-style='smithy'] .bs-menu-ic {
+  display: block;
+  flex: none;
+  width: calc(var(--bs-px) * 12);
+  height: calc(var(--bs-px) * 12);
+  background: center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+
+html[data-style='smithy'] .bs-menu-ic[data-icon='open'] {
+  background-image: var(--bs-art-menu-open);
+}
+
+html[data-style='smithy'] .bs-menu-ic[data-icon='shelf'] {
+  background-image: var(--bs-art-menu-shelf);
+}
+
+html[data-style='smithy'] .bs-menu-ic[data-icon='queue'] {
+  background-image: var(--bs-art-menu-queue);
+}
+
+html[data-style='smithy'] .bs-menu-ic[data-icon='folder'] {
+  background-image: var(--bs-art-menu-folder);
+}
+
+html[data-style='smithy'] .bs-menu-ic[data-icon='bin'] {
+  background-image: var(--bs-art-menu-bin);
+}
+
+html[data-style='smithy'] .bs-menu-ic[data-icon='info'] {
+  background-image: var(--bs-art-menu-info);
+}
+
+/* ---------------------------------------------------------------- Smithy: selector list (`ThemedSelect`) */
+/* Same language as the menu: outer leather, inner parchment/leather + stitch ring, row hover `label-hover`, selected `btn`. */
+html[data-style='smithy'] .bs-select-list {
+  background-color: var(--bs-color-surface);
+  background-image: var(--bs-art-leather);
+  background-size: calc(var(--bs-px) * 32) calc(var(--bs-px) * 32);
+  background-repeat: repeat;
+}
+
+html[data-style='smithy'] .bs-select-in {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 1);
+  padding: calc(var(--bs-px) * 4);
+  background-color: var(--bs-color-surface);
+  background-image: var(--bs-art-parch);
+  background-size: calc(var(--bs-px) * 36) calc(var(--bs-px) * 36);
+  background-repeat: repeat;
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+}
+
+html[data-theme='smithy-night'] .bs-select-in {
+  background-image: var(--bs-art-leather);
+  background-size: calc(var(--bs-px) * 32) calc(var(--bs-px) * 32);
+}
+
+html[data-style='smithy'] .bs-select-o {
+  --bs-9: var(--bs-art-label-hover);
+  --s: 3;
+  --e: 6;
+  --f: 6;
+  padding: calc(var(--bs-px) * 2) calc(var(--bs-px) * 5);
+  border-radius: 0;
+}
+
+html[data-style='smithy'] .bs-select-o::after {
+  opacity: 0;
+}
+
+html[data-style='smithy'] .bs-select-o:hover,
+html[data-style='smithy'] .bs-select-o[aria-selected='true'] {
+  background: none;
+}
+
+html[data-style='smithy'] .bs-select-o:hover::after,
+html[data-style='smithy'] .bs-select-o:focus-visible::after,
+html[data-style='smithy'] .bs-select-o[aria-selected='true']::after {
+  opacity: 1;
+}
+
+html[data-style='smithy'] .bs-select-o[aria-selected='true'] {
+  --bs-9: var(--bs-art-btn);
+  --s: 4;
+  --e: 8;
+  --f: 14;
+  color: var(--bs-color-on-accent);
+}
+
+html[data-style='smithy'] .bs-select-o[aria-selected='true']:hover,
+html[data-style='smithy'] .bs-select-o[aria-selected='true']:focus-visible {
+  --bs-9: var(--bs-art-btn-hover);
+}
+
+/* ---------------------------------------------------------------- Smithy: dialog */
+html[data-style='smithy'] .bs-dlg-in {
+  padding: calc(var(--bs-px) * 9) calc(var(--bs-px) * 10) calc(var(--bs-px) * 8);
+}
+
+html[data-style='smithy'] .bs-dialog-h {
+  display: flex;
+  align-items: center;
+  margin-bottom: calc(var(--bs-px) * 5);
+  color: var(--bs-color-text);
+  font: var(--bs-font-display-weight) var(--bs-font-size-pixel-1) / var(--bs-line-height-tight)
+    var(--bs-font-display);
+  letter-spacing: var(--bs-font-display-tracking);
+}
+
+html[data-style='smithy'] .bs-dialog-b {
+  color: var(--bs-color-text);
+}
+
+html[data-style='smithy'] .bs-dialog-a {
+  gap: calc(var(--bs-px) * 5);
+}
+
+/* So a three-action dialog (e.g. missing file, TR) stays on one line: the body is slightly wide, the button padding narrow. */
+html[data-style='smithy'] .bs-dialog:not(.bs-rd-helpdlg) {
+  max-width: calc(var(--bs-px) * 272);
+}
+
+html[data-style='smithy'] .bs-dialog-a .bs-btn {
+  padding-inline: calc(var(--bs-px) * 6);
+}
+
+/* ---------------------------------------------------------------- Smithy: notification */
+html[data-style='smithy'] .bs-toast {
+  gap: calc(var(--bs-px) * 6);
+  min-height: calc(var(--bs-px) * 20);
+  padding: calc(var(--bs-px) * 4) calc(var(--bs-px) * 8);
+  background: var(--bs-color-surface);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+html[data-style='smithy'] .bs-toast-act {
+  height: calc(var(--bs-px) * 16);
+  padding: 0 calc(var(--bs-px) * 6);
+}
+
+/* ---------------------------------------------------------------- Smithy: shortcut help */
+html[data-style='smithy'] .bs-rd-kgh {
+  display: flex;
+  align-items: center;
+  margin-bottom: calc(var(--bs-px) * 3);
+  color: var(--bs-color-accent-text);
+  font: var(--bs-font-display-weight) var(--bs-font-size-pixel-1) / 1 var(--bs-font-display);
+  letter-spacing: 0;
+}
+
+html[data-style='smithy'] .bs-rd-keys {
+  gap: calc(var(--bs-px) * 4);
+}
+
+html[data-style='smithy'] .bs-rd-keys kbd {
+  --bs-9: var(--bs-art-label);
+  --s: 3;
+  --e: 6;
+  --f: 6;
+  min-width: calc(var(--bs-px) * 12);
+  padding: calc(var(--bs-px) * 3) calc(var(--bs-px) * 5);
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  text-align: center;
+}
+
+html[data-style='smithy'] .bs-rd-keyrow {
+  align-items: center;
+}
+
+html[data-style='smithy'] .bs-rd-helpnote {
+  color: var(--bs-color-text);
+}
+
+/* ---------------------------------------------------------------- Personalize: layout (Minimal + Smithy) */
+.bs-pers-panel {
+  width: calc(var(--bs-px) * 168);
+  max-width: calc(100vw - var(--bs-space-16));
+  gap: calc(var(--bs-px) * 5);
+}
+
+.bs-pers-panel .bs-ph {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 3);
+  margin: 0;
+}
+
+.bs-pers-cur {
+  margin-left: auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bs-pers-panel .bs-ph-row {
+  gap: calc(var(--bs-px) * 4);
+}
+
+.bs-pers-panel .bs-ptitle {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+.bs-pers-x {
+  flex: none;
+  width: calc(var(--bs-px) * 16);
+  height: calc(var(--bs-px) * 16);
+  padding: 0;
+}
+
+.bs-pers-themes,
+.bs-pers-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--bs-px) * 3);
+}
+
+.bs-pers-swatches {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: calc(var(--bs-px) * 2);
+}
+
+.bs-pers-o {
+  flex-direction: column;
+  align-items: stretch;
+  gap: calc(var(--bs-px) * 3);
+  min-width: 0;
+  min-height: 0;
+  padding: calc(var(--bs-px) * 3);
+}
+
+.bs-pers-o-chips {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(var(--bs-px) * 16);
+}
+
+.bs-pers-n {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui-small) / var(--bs-line-height-tight)
+    var(--bs-font-ui);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bs-pers-o-chips .bs-pers-n {
+  font-size: var(--bs-font-size-ui);
+}
+
+.bs-pers-o .bs-mi-th {
+  height: calc(var(--bs-px) * 24);
+}
+
+.bs-pers-o .bs-mi-th-scene {
+  background-position: calc(var(--bs-px) * -296) calc(var(--bs-px) * -2);
+}
+
+.bs-pers-o .bs-mi-rt-sw {
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--bs-px) * 18);
+  padding: 0;
+}
+
+.bs-pers-o .bs-mi-rt-aa {
+  font-size: var(--bs-font-size-ui);
+}
+
+.bs-pers-pop .bs-pfoot {
+  justify-content: stretch;
+}
+
+.bs-pers-all {
+  width: 100%;
+}
+
+/* ---------------------------------------------------------------- Personalize: Minimal (flat surface, thin frame) */
+html[data-style='minimal'] .bs-pers-o {
+  background: var(--bs-color-surface-inset);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border-strong);
+  border-radius: var(--bs-radius-md);
+}
+
+html[data-style='minimal'] .bs-pers-o:hover {
+  background: var(--bs-color-state-hover);
+}
+
+html[data-style='minimal'] .bs-pers-o[aria-checked='true'] {
+  background: var(--bs-color-state-selected);
+  box-shadow: inset 0 0 0 calc(var(--bs-px) * 2) var(--bs-color-marker);
+  color: var(--bs-color-on-selected);
+}
+
+html[data-style='minimal'] .bs-pers-o .bs-mi-th,
+html[data-style='minimal'] .bs-pers-o .bs-mi-rt-sw {
+  border-radius: var(--bs-radius-sm);
+}
+
+html[data-style='minimal'] .bs-pers-o .bs-opt-mark {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- Personalize: Smithy (plaques) */
+html[data-style='smithy'] .bs-pers-panel {
+  padding: calc(var(--bs-px) * 6) calc(var(--bs-px) * 6) calc(var(--bs-px) * 7);
+}
+
+html[data-style='smithy'] .bs-pgroup {
+  gap: calc(var(--bs-px) * 3);
+}
+
+html[data-style='smithy'] .bs-pers-panel .bs-ph {
+  color: var(--bs-color-accent-text);
+  font: var(--bs-font-display-weight) var(--bs-font-size-pixel-1) / 1 var(--bs-font-display);
+  letter-spacing: 0;
+}
+
+html[data-style='smithy'] .bs-pers-panel .bs-ptitle {
+  color: var(--bs-color-text);
+}
+
+html[data-style='smithy'] .bs-pers-panel .bs-pn {
+  color: var(--bs-color-text-secondary);
+}
+
+html[data-style='smithy'] .bs-pers-o {
+  --bs-9: var(--bs-art-label);
+  --s: 3;
+  --e: 6;
+  --f: 6;
+  padding: calc(var(--bs-px) * 5);
+  background: none;
+  border-radius: 0;
+}
+
+html[data-style='smithy'] .bs-pers-o-swatches {
+  padding: calc(var(--bs-px) * 4);
+}
+
+html[data-style='smithy'] .bs-pers-o:hover {
+  background: none;
+  --bs-9: var(--bs-art-label-hover);
+}
+
+html[data-style='smithy'] .bs-pers-o[aria-checked='true'] {
+  --bs-9: var(--bs-art-btn);
+  --s: 4;
+  --e: 8;
+  --f: 14;
+  color: var(--bs-color-on-accent);
+}
+
+html[data-style='smithy'] .bs-pers-o[aria-checked='true']:hover {
+  --bs-9: var(--bs-art-btn-hover);
+}
+
+html[data-style='smithy'] .bs-pers-o .bs-mi-th,
+html[data-style='smithy'] .bs-pers-o .bs-mi-rt-sw {
+  border-radius: 0;
+}
+
+/* The focus ring (double layer) never goes away: the same when selected/hovered. */
+.bs-pers-o:focus-visible,
+.bs-pers-o[aria-checked]:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+  z-index: 1;
+}
+
+/* ---------------------------------------------------------------- Minimal: spacing, alignment, readability */
+html[data-style='minimal'] .bs-menu {
+  padding: calc(var(--bs-px) * 1);
+}
+
+html[data-style='minimal'] .bs-menu-h {
+  padding: calc(var(--bs-px) * 3) calc(var(--bs-px) * 5) calc(var(--bs-px) * 2);
+}
+
+html[data-style='minimal'] .bs-menu-i {
+  padding: calc(var(--bs-px) * 2) calc(var(--bs-px) * 5);
+}
+
+html[data-style='minimal'] .bs-toast {
+  padding: calc(var(--bs-px) * 4) calc(var(--bs-px) * 6);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+html[data-style='minimal'] .bs-dlg-in {
+  padding: calc(var(--bs-px) * 2);
+}
+
+html[data-style='minimal'] .bs-rd-keys kbd {
+  min-width: calc(var(--bs-px) * 12);
+  text-align: center;
+}
+
+html[data-style='minimal'] .bs-pers-panel {
+  gap: calc(var(--bs-px) * 6);
+}

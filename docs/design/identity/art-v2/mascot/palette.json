@@ -1,0 +1,14 @@
+{
+  "poses": [
+    "idle",
+    "thinking",
+    "speaking",
+    "reading",
+    "sleeping",
+    "waving"
+  ],
+  "canvas": 64,
+  "scale": 8.0,
+  "colors": 32,
+  "outline": "#290c04"
+}

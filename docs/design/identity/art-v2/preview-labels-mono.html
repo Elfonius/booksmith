@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>art-v2 önizleme: etiket ikonları ve Sade Atölye çizgi simgeleri (denetim A7/A3, 2026-11-14)</title>
+<style>
+  html, body { margin: 0; font: 12px "Segoe UI", system-ui, sans-serif; }
+  body { padding: 18px 22px 40px; background: #1d140d; color: #eadbc0; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p { margin: 0 0 14px; color: #bfa98a; max-width: 80ch; }
+  h2 { font-size: 14px; margin: 22px 0 8px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .panel { padding: 12px 14px; border-radius: 4px; }
+  .day { background: #cf9c63; color: #290c04; }
+  .night { background: #2a150d; color: #eadbc0; }
+  .light { background: #f6f6f2; color: #222228; }
+  .dark { background: #16161a; color: #e6e6e8; }
+  .cell { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; margin: 0 6px 6px 0; font-size: 10px; }
+  .cell small { opacity: 0.75; }
+  /* Color sprites: 1x, 3x, 8x, integer scales, no smoothing. */
+  .px img { image-rendering: pixelated; display: block; }
+  .s1 img { width: 16px; height: 16px; }
+  .s3 img { width: 48px; height: 48px; }
+  .s8 img { width: 128px; height: 128px; }
+  /* Single-color icons: PNG mask + currentColor (the path components will use). */
+  .mask { display: block; background-color: currentColor; image-rendering: pixelated;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+  .m1 { width: 16px; height: 16px; }
+  .m3 { width: 48px; height: 48px; }
+  .m8 { width: 128px; height: 128px; }
+  /* Path for components: `mask-image: url(/art/common/mono/mono-<name>.svg|png)` + `background-color: currentColor`. */
+  .svgmask { -webkit-mask-image: var(--u); mask-image: var(--u); }
+</style>
+</head>
+<body>
+<h1>Etiket ikonları ve Sade Atölye çizgi simgeleri</h1>
+<p>Kaynak: <code>tools/reader-icons.mjs</code> (<code>import</code>, <code>check</code>, <code>you</code>, <code>apprentice</code>; Demirhane gündüz/gece, 16x16 çok renkli) ve
+<code>tools/mono-icons.mjs</code> (10 Atölye eşyası, 16x16 tek renkli, <code>currentColor</code>; Sade açık/koyu). Yollar kaynak klasöre göredir; ürün kopyası <code>public/art/**</code>.</p>
+
+<h2>Demirhane: etiket ikonları (1x, 3x, 8x)</h2>
+<div class="row">
+  <div class="panel day">
+    <div class="px"><span class="cell s1"><img src="day/icon-import.png" alt=""><small>import</small></span>
+      <span class="cell s1"><img src="day/icon-check.png" alt=""><small>check</small></span>
+      <span class="cell s1"><img src="day/icon-you.png" alt=""><small>you</small></span>
+      <span class="cell s1"><img src="day/icon-apprentice.png" alt=""><small>apprentice</small></span></div>
+    <div class="px"><span class="cell s3"><img src="day/icon-import.png" alt=""></span><span class="cell s3"><img src="day/icon-check.png" alt=""></span><span class="cell s3"><img src="day/icon-you.png" alt=""></span><span class="cell s3"><img src="day/icon-apprentice.png" alt=""></span></div>
+    <div class="px"><span class="cell s8"><img src="day/icon-import.png" alt=""></span><span class="cell s8"><img src="day/icon-check.png" alt=""></span><span class="cell s8"><img src="day/icon-you.png" alt=""></span><span class="cell s8"><img src="day/icon-apprentice.png" alt=""></span></div>
+  </div>
+  <div class="panel night">
+    <div class="px"><span class="cell s1"><img src="night/icon-import.png" alt=""><small>import</small></span>
+      <span class="cell s1"><img src="night/icon-check.png" alt=""><small>check</small></span>
+      <span class="cell s1"><img src="night/icon-you.png" alt=""><small>you</small></span>
+      <span class="cell s1"><img src="night/icon-apprentice.png" alt=""><small>apprentice</small></span></div>
+    <div class="px"><span class="cell s3"><img src="night/icon-import.png" alt=""></span><span class="cell s3"><img src="night/icon-check.png" alt=""></span><span class="cell s3"><img src="night/icon-you.png" alt=""></span><span class="cell s3"><img src="night/icon-apprentice.png" alt=""></span></div>
+    <div class="px"><span class="cell s8"><img src="night/icon-import.png" alt=""></span><span class="cell s8"><img src="night/icon-check.png" alt=""></span><span class="cell s8"><img src="night/icon-you.png" alt=""></span><span class="cell s8"><img src="night/icon-apprentice.png" alt=""></span></div>
+  </div>
+</div>
+
+<h2>Sade: Atölye eşyaları, tek renk (1x, 3x, 8x; açık ve koyu)</h2>
+<div class="row" id="mono"></div>
+<script>
+  /* GENERATED: tools/build-mono-icons.mjs rewrites this block from the grid (the SVG is inlined because masks cannot load under file://). */
+  /*MONO-BEGIN*/
+  const MONO = {
+    candle: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" shape-rendering=\"crispEdges\"><path fill=\"currentColor\" d=\"M7 1h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM7 4h1v1h-1zM7 5h1v1h-1zM5 6h6v1h-6zM5 7h1v1h-1zM10 7h1v1h-1zM5 8h1v1h-1zM9 8h2v1h-2zM5 9h1v1h-1zM9 9h2v1h-2zM5 10h1v1h-1zM10 10h1v1h-1zM1 11h2v1h-2zM5 11h1v1h-1zM10 11h1v1h-1zM0 12h1v1h-1zM3 12h2v1h-2zM11 12h2v1h-2zM1 13h2v1h-2zM4 13h8v1h-8z\"/></svg>",
+    hourglass: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" shape-rendering=\"crispEdges\"><path fill=\"currentColor\" d=\"M2 1h12v1h-12zM4 2h1v1h-1zM11 2h1v1h-1zM4 3h1v1h-1zM11 3h1v1h-1zM5 4h1v1h-1zM7 4h2v1h-2zM10 4h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM7 6h2v1h-2zM7 7h2v1h-2zM6 8h1v1h-1zM9 8h1v1h-1zM5 9h1v1h-1zM10 9h1v1h-1zM4 10h1v1h-1zM11 10h1v1h-1zM4 11h1v1h-1zM7 11h2v1h-2zM11 11h1v1h-1zM4 12h1v1h-1zM6 12h4v1h-4zM11 12h1v1h-1zM4 13h8v1h-8zM2 14h12v1h-12z\"/></svg>",
+    anvil: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" shape-rendering=\"crispEdges\"><path fill=\"currentColor\" d=\"M9 1h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM0 4h14v1h-14zM2 5h2v1h-2zM13 5h1v1h-1zM4 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h2v1h-2zM12 8h2v1h-2zM6 9h1v1h-1zM11 9h1v1h-1zM6 10h1v1h-1zM11 10h1v1h-1zM4 11h2v1h-2zM12 11h2v1h-2zM3 12h1v1h-1zM14 12h1v1h-1zM3 13h12v1h-12z\"/></svg>",
+    scrolls: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" shape-rendering=\"crispEdges\"><path fill=\"currentColor\" d=\"M1 2h7v1h-7zM1 3h1v1h-1zM7 3h1v1h-1zM2 4h1v1h-1zM6 4h1v1h-1zM9 4h6v1h-6zM2 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM14 5h1v1h-1zM2 6h3v1h-3zM6 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM6 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM2 8h3v1h-3zM6 8h1v1h-1zM10 8h4v1h-4zM2 9h1v1h-1zM6 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM2 10h3v1h-3zM6 10h1v1h-1zM10 10h4v1h-4zM2 11h1v1h-1zM6 11h1v1h-1zM10 11h1v1h-1zM13 11h1v1h-1zM1 12h1v1h-1zM7 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM1 13h7v1h-7zM9 13h1v1h-1zM14 13h1v1h-1zM9 14h6v1h-6z\"/></svg>",
+    vase: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" shape-rendering=\"crispEdges\"><path fill=\"currentColor\" d=\"M7 0h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM7 2h1v1h-1zM9 2h2v1h-2zM7 3h1v1h-1zM10 3h1v1h-1zM7 4h1v1h-1zM4 5h3v1h-3zM8 5h4v1h-4zM6 6h1v1h-1zM9 6h1v1h-1zM6 7h1v1h-1zM9 7h1v1h-1zM5 8h1v1h-1zM10 8h1v1h-1zM4 9h1v1h-1zM11 9h1v1h-1zM3 10h1v1h-1zM12 10h1v1h-1zM3 11h1v1h-1zM12 11h1v1h-1zM3 12h1v1h-1zM12 12h1v1h-1zM4 13h1v1h-1zM11 13h1v1h-1zM5 14h6v1h-6z\"/></svg>",
+    ivy: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" shape-rendering=\"crispEdges\"><path fill=\"currentColor\" d=\"M8 0h1v1h-1zM5 1h1v1h-1zM8 1h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM4 3h1v1h-1zM6 3h3v1h-3zM5 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM8 6h3v1h-3zM12 6h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM5 8h1v1h-1zM8 8h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM8 9h1v1h-1zM4 10h1v1h-1zM6 10h3v1h-3zM5 11h1v1h-1zM8 11h1v1h-1zM11 11h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM8 13h3v1h-3zM12 13h1v1h-1zM8 14h1v1h-1zM11 14h1v1h-1zM8 15h1v1h-1z\"/></svg>",
+    mug: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" shape-rendering=\"crispEdges\"><path fill=\"currentColor\" d=\"M5 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM5 2h1v1h-1zM9 2h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM2 5h10v1h-10zM2 6h1v1h-1zM11 6h1v1h-1zM2 7h10v1h-10zM2 8h1v1h-1zM11 8h1v1h-1zM13 8h2v1h-2zM2 9h1v1h-1zM12 9h1v1h-1zM15 9h1v1h-1zM2 10h1v1h-1zM12 10h1v1h-1zM15 10h1v1h-1zM2 11h1v1h-1zM12 11h1v1h-1zM15 11h1v1h-1zM2 12h1v1h-1zM11 12h1v1h-1zM13 12h2v1h-2zM3 13h8v1h-8z\"/></svg>",
+    bookends: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" shape-rendering=\"crispEdges\"><path fill=\"currentColor\" d=\"M6 3h4v1h-4zM1 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM6 5h7v1h-7zM14 5h1v1h-1zM1 6h1v1h-1zM3 6h4v1h-4zM9 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM6 7h1v1h-1zM9 7h4v1h-4zM14 7h1v1h-1zM1 8h1v1h-1zM3 8h4v1h-4zM9 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM6 10h4v1h-4zM12 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM1 13h14v1h-14z\"/></svg>",
+    owl: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" shape-rendering=\"crispEdges\"><path fill=\"currentColor\" d=\"M2 1h2v1h-2zM12 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM1 3h1v1h-1zM5 3h6v1h-6zM14 3h1v1h-1zM1 4h1v1h-1zM3 4h4v1h-4zM9 4h4v1h-4zM14 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM3 6h1v1h-1zM5 6h2v1h-2zM9 6h1v1h-1zM11 6h2v1h-2zM14 6h1v1h-1zM1 7h1v1h-1zM3 7h4v1h-4zM9 7h4v1h-4zM14 7h1v1h-1zM1 8h1v1h-1zM7 8h2v1h-2zM14 8h1v1h-1zM1 9h1v1h-1zM7 9h2v1h-2zM14 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM13 11h1v1h-1zM3 12h1v1h-1zM7 12h2v1h-2zM12 12h1v1h-1zM3 13h10v1h-10zM1 14h14v1h-14z\"/></svg>",
+    catsit: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" shape-rendering=\"crispEdges\"><path fill=\"currentColor\" d=\"M2 1h1v1h-1zM6 1h1v1h-1zM2 2h5v1h-5zM2 3h2v1h-2zM6 3h1v1h-1zM2 4h1v1h-1zM6 4h1v1h-1zM3 5h1v1h-1zM6 5h1v1h-1zM3 6h1v1h-1zM7 6h1v1h-1zM3 7h1v1h-1zM8 7h1v1h-1zM3 8h1v1h-1zM9 8h1v1h-1zM12 8h2v1h-2zM3 9h2v1h-2zM10 9h1v1h-1zM14 9h1v1h-1zM3 10h2v1h-2zM11 10h1v1h-1zM14 10h1v1h-1zM3 11h2v1h-2zM11 11h1v1h-1zM14 11h1v1h-1zM3 12h2v1h-2zM12 12h1v1h-1zM14 12h1v1h-1zM2 13h12v1h-12z\"/></svg>",
+  };
+  /*MONO-END*/
+  const items = Object.keys(MONO);
+  const root = document.getElementById('mono');
+  for (const theme of ['light', 'dark']) {
+    const panel = document.createElement('div');
+    panel.className = 'panel ' + theme;
+    for (const size of ['m1', 'm3', 'm8']) {
+      const line = document.createElement('div');
+      for (const id of items) {
+        const cell = document.createElement('span');
+        cell.className = 'cell';
+        const icon = document.createElement('span');
+        icon.className = 'mask svgmask ' + size;
+        icon.style.setProperty('--u', 'url("data:image/svg+xml,' + encodeURIComponent(MONO[id]) + '")');
+        cell.appendChild(icon);
+        if (size === 'm1') {
+          const label = document.createElement('small');
+          label.textContent = id;
+          cell.appendChild(label);
+        }
+        line.appendChild(cell);
+      }
+      panel.appendChild(line);
+    }
+    root.appendChild(panel);
+  }
+</script>
+</body>
+</html>

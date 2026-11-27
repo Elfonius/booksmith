@@ -1,0 +1,257 @@
+<!doctype html>
+<!--
+  Positive-control fixture for step 54 (zoom).
+  Implements the EXPECTED behaviour: Ctrl+wheel (CDP), '+'/'-' keys, Ctrl+0 and the zoom buttons change
+  the rendered page AND the `[data-bs-zoom-readout]` indicator; the wheel anchors on the point UNDER THE CURSOR
+  (text stays in place within +-8 px); a wheel without Ctrl does not zoom; there is no native
+  browser zoom (devicePixelRatio/innerWidth/--bs-px do not change).
+  The OS input (`54.os-wheel`) runs ONLY in the exe; this fixture tests the CDP variant.
+  No external resources (0 network requests).
+-->
+<html lang="en" data-theme="smithy-night" data-reading-theme="lantern">
+  <head>
+    <meta charset="utf-8" />
+    <title>U0.4b fixture 54 — zoom</title>
+    <style>
+      :root {
+        --bs-px: 2px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #14110d;
+        color: #e6b86f;
+        font-family: system-ui, sans-serif;
+      }
+      .bs-rd-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 48px;
+        padding: 0 12px;
+        background: #211a12;
+        border-bottom: 1px solid #3a2a18;
+      }
+      .bs-rd-tb {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 32px;
+        padding: 0;
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+        color: inherit;
+        font:
+          600 14px/1 system-ui,
+          sans-serif;
+        cursor: pointer;
+      }
+      .bs-rd-tb:hover {
+        background: rgb(255 255 255 / 10%);
+      }
+      .bs-rd-zoom {
+        margin-inline-start: auto;
+        font:
+          600 14px/1 system-ui,
+          sans-serif;
+      }
+      .bs-rd-view {
+        position: relative;
+        height: calc(100vh - 48px);
+        overflow: hidden;
+        background: #0d0b08;
+      }
+      .bs-rd-page-host {
+        position: absolute;
+        inset: 0;
+      }
+      [data-bs-page] {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 560px;
+        height: 700px;
+        overflow: hidden;
+        background: #faf9f6;
+        color: #1a1a1a;
+        font:
+          16px/1.5 Georgia,
+          'Times New Roman',
+          serif;
+        box-shadow: 0 4px 18px rgb(0 0 0 / 45%);
+      }
+      [data-bs-page] canvas {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .bs-text-layer {
+        position: absolute;
+        inset: 0;
+      }
+      .bs-text-layer span {
+        position: absolute;
+        width: 76%;
+        white-space: nowrap;
+      }
+      .bs-highlight-layer {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .bs-highlight {
+        position: absolute;
+        background: rgb(245 197 24 / 40%);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bs-rd-bar" role="toolbar" aria-label="Reader toolbar">
+      <button type="button" class="bs-rd-tb" data-act="zout" aria-label="Zoom out">−</button>
+      <button type="button" class="bs-rd-tb" data-act="zin" aria-label="Zoom in">+</button>
+      <button type="button" class="bs-rd-tb" data-act="highlight" aria-label="Highlight">H</button>
+      <span class="bs-rd-zoom" data-bs-zoom-readout aria-live="polite">100%</span>
+    </div>
+    <div class="bs-rd-view" role="document" aria-label="Fixture page">
+      <div class="bs-rd-page-host">
+        <div data-bs-page data-bs-page-width="560" data-bs-page-height="700">
+          <canvas data-bs-page-canvas width="560" height="700" aria-hidden="true"></canvas>
+          <div class="bs-text-layer">
+            <span style="left: 8%; top: 9%">The forge is quiet in the early morning.</span>
+            <span style="left: 8%; top: 20%">An anvil waits beside the cold hearth.</span>
+            <span style="left: 8%; top: 31%">Sparks remember every hammer blow.</span>
+            <span style="left: 8%; top: 42%">A lantern burns above the workbench.</span>
+            <span style="left: 8%; top: 53%">Paper pages turn without a sound.</span>
+            <span style="left: 8%; top: 64%">The book keeps its place for the reader.</span>
+            <span style="left: 8%; top: 75%">Coals settle into a slow orange glow.</span>
+          </div>
+          <div class="bs-highlight-layer"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        'use strict';
+        var host = document.querySelector('.bs-rd-page-host');
+        var page = document.querySelector('[data-bs-page]');
+        var readout = document.querySelector('[data-bs-zoom-readout]');
+        var WIDTH = 560;
+        var HEIGHT = 700;
+        var scale = 1;
+
+        function layout(next, anchor) {
+          scale = Math.max(0.4, Math.min(3, next));
+          var hostRect = host.getBoundingClientRect();
+          var previous = page.getBoundingClientRect();
+          var fx = 0.5;
+          var fy = 0.5;
+          if (anchor && previous.width > 0 && previous.height > 0) {
+            fx = Math.min(1, Math.max(0, (anchor.x - previous.left) / previous.width));
+            fy = Math.min(1, Math.max(0, (anchor.y - previous.top) / previous.height));
+          }
+          var width = WIDTH * scale;
+          var height = HEIGHT * scale;
+          page.style.width = width + 'px';
+          page.style.height = height + 'px';
+          page.style.fontSize = 16 * scale + 'px';
+          if (anchor) {
+            // Anchor: the cursor's in-page ratio is preserved, so the same text stays under the cursor.
+            page.style.left = anchor.x - hostRect.left - fx * width + 'px';
+            page.style.top = anchor.y - hostRect.top - fy * height + 'px';
+          } else {
+            page.style.left = (host.clientWidth - width) / 2 + 'px';
+            page.style.top = (host.clientHeight - height) / 2 + 'px';
+          }
+          page.dataset.scale = String(scale);
+          readout.textContent = Math.round(scale * 100) + '%';
+        }
+
+        host.addEventListener(
+          'wheel',
+          function (event) {
+            if (!event.ctrlKey) return; // plain wheel: NO zoom
+            event.preventDefault();
+            var factor = event.deltaY < 0 ? 1.15 : 1 / 1.15;
+            layout(scale * factor, { x: event.clientX, y: event.clientY });
+          },
+          { passive: false },
+        );
+
+        document.addEventListener('keydown', function (event) {
+          if (event.ctrlKey && (event.key === '0' || event.key === 'Numpad0')) {
+            event.preventDefault();
+            layout(1, null);
+            return;
+          }
+          if (event.key === '+' || event.key === '=') {
+            event.preventDefault();
+            layout(scale * 1.1, null);
+            return;
+          }
+          if (event.key === '-' || event.key === '_') {
+            event.preventDefault();
+            layout(scale / 1.1, null);
+          }
+        });
+
+        document.querySelector('[data-act="zin"]').addEventListener('click', function () {
+          layout(scale * 1.1, null);
+        });
+        document.querySelector('[data-act="zout"]').addEventListener('click', function () {
+          layout(scale / 1.1, null);
+        });
+
+        // Selection -> highlight: the selection rectangles are stored page-locally AT THE MOMENT of selection; even if
+        // clicking the button collapses the selection, the highlight paints the same rectangles.
+        var highlightLayer = document.querySelector('.bs-highlight-layer');
+        var storedRects = [];
+        function storeSelectionRects() {
+          var selection = window.getSelection();
+          if (!selection || selection.rangeCount === 0 || selection.isCollapsed) return;
+          var pageRect = page.getBoundingClientRect();
+          storedRects = Array.from(selection.getRangeAt(0).getClientRects())
+            .filter(function (rect) {
+              return rect.width > 0 && rect.height > 0;
+            })
+            .map(function (rect) {
+              return {
+                x: rect.x - pageRect.left,
+                y: rect.y - pageRect.top,
+                width: rect.width,
+                height: rect.height,
+              };
+            });
+        }
+        // `selectionchange` arrives asynchronously: on a slow run the button's mousedown may be handled before the
+        // selection collapses. The button's mousedown (before the default action) stores the selection
+        // synchronously; so the highlight is painted independently of the selection's timing.
+        document.addEventListener('selectionchange', storeSelectionRects);
+        document
+          .querySelector('[data-act="highlight"]')
+          .addEventListener('mousedown', storeSelectionRects, true);
+        document.querySelector('[data-act="highlight"]').addEventListener('click', function () {
+          for (var rect of storedRects) {
+            var mark = document.createElement('div');
+            mark.className = 'bs-highlight';
+            mark.style.left = rect.x + 'px';
+            mark.style.top = rect.y + 'px';
+            mark.style.width = rect.width + 'px';
+            mark.style.height = rect.height + 'px';
+            highlightLayer.appendChild(mark);
+          }
+        });
+
+        layout(1, null);
+      })();
+    </script>
+  </body>
+</html>

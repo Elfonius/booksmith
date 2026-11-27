@@ -1,0 +1,23 @@
+{
+  "description": "B0.10 ratchet tabanı (ürün src/). Her girdi: dosya + kural + mevcut sayı + gerekçe. Sayı artarsa denetim başarısız olur; azalırsa girdi güncellenmelidir (node scripts/check-product-tokens.mjs --update-baseline).",
+  "entries": [
+    {
+      "file": "src/readers/pdf/text-layer.css",
+      "rule": "font-literal",
+      "count": 1,
+      "reason": "unreviewed (B8.8/B8.9): font-size pdf.js çalışma zamanı değişkenlerinden (--text-scale-factor, --font-height) türüyor; sabit aile/boyut değeri değil"
+    },
+    {
+      "file": "src/screens/libraryData.ts",
+      "rule": "embedded-text",
+      "count": 47,
+      "reason": "mock-mode sample data (not shown in real mode)"
+    },
+    {
+      "file": "src/shell/ui.tsx",
+      "rule": "motion-literal",
+      "count": 2,
+      "reason": "unreviewed (B8.8/B8.9): tooltip gecikmesi (setTimeout 450 ms) ve toast süresi (3200 ms) sabit literal (ui.tsx:286, 310)"
+    }
+  ]
+}

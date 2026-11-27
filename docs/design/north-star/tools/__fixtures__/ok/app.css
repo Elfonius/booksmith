@@ -1,0 +1,20 @@
+/* Clean fixture: #fff, 12px, red and Turkish text in a comment are not checked. */
+body {
+  font-family: var(--bs-font-ui);
+  font-size: var(--bs-font-size-ui);
+  line-height: var(--bs-line-height-ui);
+  color: var(--bs-color-text);
+  background: var(--bs-color-surface);
+  margin: 0;
+}
+.shell { padding: calc(var(--bs-px) * 8); }
+.frame { border: 1px solid var(--bs-color-border); outline: 1px solid transparent; }
+.btn { transition: background var(--bs-motion-fast) var(--bs-ease-standard); animation: none; }
+.pixel { font-family: var(--bs-font-display); font-size: var(--bs-font-size-pixel-1); }
+.gap { margin: 0; padding: 0px; }
+.line { color: currentColor; background: inherit; }
+.icon { background-image: url("icons/book.svg"); }
+@media (min-width: 900px) { .shell { padding: calc(var(--bs-px) * 16); } }
+@media (max-width: 480px) { .shell { padding: calc(var(--bs-px) * 4); } }
+.zlayer { z-index: var(--bs-z-toolbar); }
+.zlocal { z-index: 2; }

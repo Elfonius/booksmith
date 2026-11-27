@@ -1,0 +1,27 @@
+/* views/mascot.css — Apprentice mascot. Product counterpart: src/styles/mascot.css + src/screens/Mascot.tsx.
+   RULE: color/px/font/duration ONLY via tokens; art size is calc(var(--bs-px) * n). Sprite 64x64 art pixels, 1x (whole multiple),
+   image-rendering: pixelated. Decorative (aria-hidden); the meaning is in the adjacent text. Never placed over reading text.
+   Minimal: no motion; standing poses drop to "bust" height. The sleeping and reading poses cannot be cropped. */
+
+.ns-mascot { --bs-mascot-full: calc(var(--bs-px) * 64); --bs-mascot-bust: calc(var(--bs-px) * 38); --bs-mascot-bust-w: calc(var(--bs-px) * 40); --bs-mascot-bust-x: calc(var(--bs-px) * -12); --bs-mascot-cycle: calc(var(--bs-motion-slow) * 16); display: inline-block; flex: none; width: var(--bs-mascot-full); height: var(--bs-mascot-full); overflow: hidden; line-height: 0; pointer-events: none; user-select: none; }
+.ns-mascot[data-size="bust"] { width: var(--bs-mascot-bust-w); height: var(--bs-mascot-bust); }
+.ns-mascot[data-size="bust"] > img { margin-inline-start: var(--bs-mascot-bust-x); }
+.ns-mascot > img { display: block; width: var(--bs-mascot-full); height: var(--bs-mascot-full); image-rendering: pixelated; }
+/* Breathing: 2 frames, a 1 art-pixel shift (no easing) */
+.ns-mascot[data-breathe="true"] > img { animation: ns-mascot-breathe var(--bs-mascot-cycle) steps(1, end) infinite; }
+@keyframes ns-mascot-breathe { 0%, 49.99% { transform: translateY(0); } 50%, 100% { transform: translateY(var(--bs-px)); } }
+html[data-animations="off"] .ns-mascot > img, html[data-style="minimal"] .ns-mascot > img { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ns-mascot > img { animation: none; } }
+html[data-style="minimal"] .ns-mascot[data-size="full"]:not([data-pose="sleeping"]):not([data-pose="reading"]) { width: var(--bs-mascot-bust-w); height: var(--bs-mascot-bust); }
+html[data-style="minimal"] .ns-mascot[data-size="full"]:not([data-pose="sleeping"]):not([data-pose="reading"]) > img { margin-inline-start: var(--bs-mascot-bust-x); }
+
+/* Mascot + description card (Settings > AI, Workshop) */
+.ns-mascot-card { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--bs-px) * 4) calc(var(--bs-px) * 6); color: var(--bs-color-text); }
+.ns-mascot-card-text { display: flex; flex: 1 1 calc(var(--bs-px) * 90); flex-direction: column; align-items: flex-start; gap: calc(var(--bs-px) * 2); min-width: 0; }
+.ns-mascot-card-h { margin: 0; color: var(--bs-color-text); font: var(--bs-font-display-weight) var(--bs-font-size-pixel-1) / 1 var(--bs-font-display); letter-spacing: var(--bs-font-display-tracking); }
+html[data-style="minimal"] .ns-mascot-card-h { font: var(--bs-font-weight-semibold) var(--bs-font-size-ui-large) / var(--bs-line-height-tight) var(--bs-font-ui); }
+.ns-mascot-card-p { margin: 0; color: var(--bs-color-text-secondary); font: var(--bs-font-weight-regular) var(--bs-font-size-ui) / var(--bs-line-height-ui) var(--bs-font-ui); }
+.wk-apprentice { padding: calc(var(--bs-px) * 5) calc(var(--bs-px) * 9); }
+html[data-style="minimal"] .wk-apprentice { padding: 0; }
+/* Reader Apprentice panel: bust in the header, full-size sleeping when off */
+.ai-off-mascot { display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--bs-px) * 3); }

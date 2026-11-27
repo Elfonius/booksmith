@@ -1,0 +1,30 @@
+/*
+ * sidebar-fade.css — soft fade on the scrollable edge of the menu list.
+ *
+ * `Sidebar.tsx` `fadeEdges` writes `nav[data-fade]`: `bottom` (hidden item below), `top`, `both`. The fade is a
+ * GRADIENT MASK and is NOT an icon mask (no `mask-image` in `shell.css`; icons are sprite
+ * tokens), which is why it is in a separate file. Only --bs-* tokens and calc(var(--bs-px) * n); the opaque end of the gradient is
+ * `--bs-color-text` (alpha only determines the edge, the color is not visible).
+ */
+
+.bs-navlist[data-fade='bottom'] {
+  mask-image: linear-gradient(
+    to bottom,
+    var(--bs-color-text) calc(100% - var(--bs-px) * 10),
+    transparent
+  );
+}
+
+.bs-navlist[data-fade='top'] {
+  mask-image: linear-gradient(to bottom, transparent, var(--bs-color-text) calc(var(--bs-px) * 10));
+}
+
+.bs-navlist[data-fade='both'] {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    var(--bs-color-text) calc(var(--bs-px) * 10),
+    var(--bs-color-text) calc(100% - var(--bs-px) * 10),
+    transparent
+  );
+}

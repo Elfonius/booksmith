@@ -1,0 +1,41 @@
+# gitleaks configuration (v8.30.1)
+#
+# Default rules are kept; an exception is defined only for the known
+# false positives below.
+#
+# `docs/design/identity/palette.json` stores the colour palette under a
+# `"token": "--bs-pal-…"` field. The `generic-api-key` rule sees the key name
+# "token" and takes the value for a secret; the file holds only colour names and
+# hex values. The exception applies to this file and this rule only; a real key
+# is still caught by another rule (aws-access-token, private-key, github-pat, ...).
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Design palette: the 'token' field is a --bs-pal-* colour name, not a secret"
+paths = ['''docs/design/identity/palette\.json$''']
+targetRules = ["generic-api-key"]
+
+# Synthetic test constants: the `generic-api-key` rule sees `TOKEN`/`key` names and takes the value for a secret.
+# All three are made-up strings (not real provider keys); the exception applies only when path AND exact value
+# match together, and only for this rule. The same rule still fires in another file or on another value.
+[[allowlists]]
+description = "Fake provider test: the TOKEN constant is sequential digits (0123456789ab)"
+condition = "AND"
+paths = ['''scripts/smoke/fake-provider\.test\.mjs$''']
+regexes = ['''^0123456789ab$''']
+targetRules = ["generic-api-key"]
+
+[[allowlists]]
+description = "IPC contract test: synthetic key (sk-synthetic-1234567890abcd); masking is tested"
+condition = "AND"
+paths = ['''src/ipc/contract\.test\.ts$''']
+regexes = ['''^sk-synthetic-1234567890abcd$''']
+targetRules = ["generic-api-key"]
+
+[[allowlists]]
+description = "Smoke step: TOKEN_ERROR is an expectation label (56.expectation-missing), not a secret"
+condition = "AND"
+paths = ['''scripts/smoke/steps/56-page-theme\.mjs$''']
+regexes = ['''^56\.expectation-missing$''']
+targetRules = ["generic-api-key"]

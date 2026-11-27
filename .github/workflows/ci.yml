@@ -1,0 +1,500 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    # Default types (opened, synchronize, reopened) plus `labeled`, so that adding the `smoke-real`
+    # label starts a run (on a `labeled` event only the smoke-real job runs). Giving `types`
+    # drops the defaults, which is why all three are listed.
+    types: [opened, synchronize, reopened, labeled]
+  # Manual run (Actions tab). One of the triggers of the `smoke-real` job; see the job's `if:` line.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.event.action == 'labeled' && format('label-{0}', github.event.label.name) || 'code' }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  NODE_VERSION: "24"
+  # The pnpm version comes from the `packageManager` field in package.json (single source).
+
+jobs:
+  docs:
+    name: Docs
+    if: github.event.action != 'labeled'
+    timeout-minutes: 15
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      # The version is read from `package.json > packageManager`; passing a separate
+      # `version` here would make the two sources conflict (ERR_PNPM_BAD_PM_VERSION).
+      - uses: pnpm/action-setup@v6.1.0
+      - name: Install corpus tooling
+        if: hashFiles('scripts/corpus/package.json') != '' && hashFiles('scripts/corpus/pnpm-lock.yaml') != ''
+        # The repository root has a pnpm-workspace.yaml; without --ignore-workspace pnpm would
+        # install the root workspace and the corpus tooling's own dependencies (pdf-lib) would
+        # not land in scripts/corpus/node_modules.
+        run: pnpm --dir scripts/corpus install --frozen-lockfile --ignore-workspace
+      - name: Script tests
+        run: node --test "scripts/**/*.test.mjs"
+      - name: Validate corpus manifest
+        run: node scripts/corpus/validate-manifest.mjs --allow-missing
+      # Token and hard-coded-text ratchet for product `src/` (Node built-ins only; no root install needed).
+      - name: Product token and text ratchet
+        if: hashFiles('scripts/check-product-tokens.mjs') != ''
+        run: node scripts/check-product-tokens.mjs
+      - name: Design contrast check
+        if: hashFiles('docs/design/tools/check-contrast.mjs') != ''
+        run: node docs/design/tools/check-contrast.mjs
+      - name: North Star token check
+        if: hashFiles('docs/design/north-star/tools/check-tokens.mjs') != ''
+        run: node docs/design/north-star/tools/check-tokens.mjs
+      - name: North Star i18n check
+        if: hashFiles('docs/design/north-star/tools/check-i18n.mjs') != ''
+        run: node docs/design/north-star/tools/check-i18n.mjs
+
+  node:
+    name: Frontend
+    if: github.event.action != 'labeled'
+    timeout-minutes: 30
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Detect package.json
+        id: detect
+        run: |
+          if [ -f package.json ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "present=false" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@v7.1.0
+        if: steps.detect.outputs.present == 'true'
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: pnpm/action-setup@v6.1.0
+        if: steps.detect.outputs.present == 'true'
+      - name: Install
+        if: steps.detect.outputs.present == 'true'
+        run: pnpm install --frozen-lockfile
+      - name: Lint
+        if: steps.detect.outputs.present == 'true'
+        run: pnpm lint
+      - name: Format check
+        if: steps.detect.outputs.present == 'true'
+        run: pnpm format:check
+      - name: Art sync check (read-only)
+        if: steps.detect.outputs.present == 'true'
+        run: pnpm sync:art:check
+      - name: Typecheck
+        if: steps.detect.outputs.present == 'true'
+        run: pnpm typecheck
+      - name: Unit tests
+        if: steps.detect.outputs.present == 'true'
+        run: pnpm test
+      # Script tests also run the corpus tests (static `pdf-lib` import); the corpus dependencies
+      # are installed separately from the root (see the docs job). BS_REQUIRE_DEPS=1: in this job
+      # the root is installed, so a missing `jsdom`/`playwright-core`/`pngjs`/`axe-core` fails the
+      # dependency tests instead of skipping them (the docs job skips them).
+      - name: Install corpus tooling
+        if: steps.detect.outputs.present == 'true'
+        run: pnpm --dir scripts/corpus install --frozen-lockfile --ignore-workspace
+      # With BS_REQUIRE_DEPS=1, script tests that need Chromium (ambience render, matrix collector)
+      # fail when no browser is found. `scripts/lib/browser.mjs` picks the newest
+      # chromium_headless_shell-<n> directory under %LOCALAPPDATA%/ms-playwright; the pinned
+      # playwright-core's own CLI installs exactly the revision this version expects. Only the
+      # headless shell is downloaded (not full Chromium).
+      - name: Install headless Chromium (script tests)
+        if: steps.detect.outputs.present == 'true'
+        run: pnpm exec playwright-core install chromium-headless-shell
+      - name: Script tests (deps required)
+        if: steps.detect.outputs.present == 'true'
+        run: BS_REQUIRE_DEPS=1 pnpm test:scripts
+      - name: Build
+        if: steps.detect.outputs.present == 'true'
+        run: pnpm build
+      # e2e does not run in this job. `pnpm e2e` (scripts/ui-shot.mjs) needs an installed
+      # chrome-headless-shell, which `scripts/lib/browser.mjs` locates (BS_CHROME or the newest
+      # version under %LOCALAPPDATA%/ms-playwright; it never downloads). The step above installs the
+      # browser for the script tests only. The real-app smoke run lives in the separate
+      # `smoke-real` job (manual runs or pull requests labelled `smoke-real` only).
+
+  rust:
+    name: Rust
+    if: github.event.action != 'labeled'
+    timeout-minutes: 30
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Detect Cargo.toml
+        id: detect
+        run: |
+          if [ -f Cargo.toml ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "present=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Format
+        if: steps.detect.outputs.present == 'true' && (hashFiles('src-tauri/Cargo.toml') != '' || hashFiles('crates/**/Cargo.toml') != '')
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        if: steps.detect.outputs.present == 'true' && (hashFiles('src-tauri/Cargo.toml') != '' || hashFiles('crates/**/Cargo.toml') != '')
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Test
+        if: steps.detect.outputs.present == 'true' && (hashFiles('src-tauri/Cargo.toml') != '' || hashFiles('crates/**/Cargo.toml') != '')
+        run: cargo test --workspace --no-fail-fast
+      # The ts-rs export tests (`cargo test -p booksmith-core`, ipc.rs and export.rs) rewrite the
+      # files in src/ipc/generated/ during the test step above. Any difference from the committed
+      # copy, or any new untracked file, turns this step red.
+      - name: ts-rs drift (generated TS types are current)
+        if: steps.detect.outputs.present == 'true' && (hashFiles('src-tauri/Cargo.toml') != '' || hashFiles('crates/**/Cargo.toml') != '')
+        run: |
+          git diff --exit-code -- src/ipc/generated
+          test -z "$(git ls-files --others --exclude-standard -- src/ipc/generated)"
+
+  # Dependency audit: fails on a high-severity advisory (see docs/security.md).
+  deps-audit:
+    name: Dependency audit
+    if: github.event.action != 'labeled'
+    timeout-minutes: 10
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      # The version is read from `package.json > packageManager`; passing a separate
+      # `version` here would make the two sources conflict (ERR_PNPM_BAD_PM_VERSION).
+      - uses: pnpm/action-setup@v6.1.0
+      - name: Audit corpus tooling
+        if: hashFiles('scripts/corpus/package.json') != '' && hashFiles('scripts/corpus/pnpm-lock.yaml') != ''
+        run: pnpm --dir scripts/corpus audit --audit-level=high
+      - name: Detect root package.json
+        id: root
+        run: |
+          if [ -f package.json ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "present=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Audit product dependencies
+        if: steps.root.outputs.present == 'true'
+        run: pnpm audit --audit-level=high
+
+  # Secret scan: gitleaks-action needs a license on organization accounts, so a pinned binary
+  # is downloaded from the GitHub release and its sha256 is verified.
+  secrets-scan:
+    name: Secret scan
+    if: github.event.action != 'labeled'
+    timeout-minutes: 10
+    runs-on: windows-latest
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+      GITLEAKS_SHA256: "d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e"
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Download and verify gitleaks
+        run: |
+          f="gitleaks_${GITLEAKS_VERSION}_windows_x64.zip"
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          # On the Windows runner RUNNER_TEMP contains backslashes; convert it to a POSIX path
+          # for curl/sha256sum/unzip (otherwise the file lands elsewhere and the hash check fails).
+          tmp="$(cygpath -u "$RUNNER_TEMP")/gitleaks"
+          mkdir -p "$tmp"
+          curl -fsSL -o "$tmp/$f" "$base/$f"
+          curl -fsSL -o "$tmp/checksums.txt" "$base/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          expected=$(grep " \*\?$f\$" "$tmp/checksums.txt" | cut -d' ' -f1)
+          actual=$(sha256sum "$tmp/$f" | cut -d' ' -f1)
+          echo "gitleaks sha256 expected=$expected actual=$actual pinned=$GITLEAKS_SHA256"
+          [ "$expected" = "$GITLEAKS_SHA256" ] || { echo "checksums.txt does not match pinned sha256"; exit 1; }
+          [ "$actual" = "$expected" ] || { echo "archive sha256 mismatch"; exit 1; }
+          unzip -oq "$tmp/$f" -d "$tmp"
+      - name: Scan history
+        run: '"$(cygpath -u "$RUNNER_TEMP")/gitleaks/gitleaks.exe" detect --source . --redact --no-banner'
+
+  # Browser-based design checks: product e2e plus the North Star functional and contrast tools.
+  # Manual only (workflow_dispatch): skipped on push, pull request and `labeled` events (CI minutes).
+  # Informational (`continue-on-error`): pixels can differ between Edge (installed on the runner)
+  # and a local headless shell. Once it has been stable for several consecutive dispatch runs it
+  # can be made a hard gate (drop `continue-on-error` and update the test; the trigger stays
+  # dispatch). No browser is downloaded: `scripts/lib/browser.mjs` falls back to the `msedge`
+  # channel when no local shell exists and `CI` is set. Every step runs under `!cancelled()`, so a
+  # single red step does not hide the other results.
+  design-browser:
+    name: Design checks
+    if: github.event_name == 'workflow_dispatch'
+    continue-on-error: true
+    timeout-minutes: 40
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: pnpm/action-setup@v6.1.0
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Build
+        run: pnpm build
+      - name: Product e2e (ui-shot)
+        run: pnpm e2e
+      - name: North Star test-ui
+        if: "!cancelled()"
+        run: node docs/design/north-star/tools/test-ui.mjs
+      - name: North Star test-reader
+        if: "!cancelled()"
+        run: node docs/design/north-star/tools/test-reader.mjs
+      - name: North Star test-notes
+        if: "!cancelled()"
+        run: node docs/design/north-star/tools/test-notes.mjs
+      - name: North Star test-misc
+        if: "!cancelled()"
+        run: node docs/design/north-star/tools/test-misc.mjs
+      - name: North Star test-palette
+        if: "!cancelled()"
+        run: node docs/design/north-star/tools/test-palette.mjs
+      - name: North Star test-themeeditor
+        if: "!cancelled()"
+        run: node docs/design/north-star/tools/test-themeeditor.mjs
+      - name: North Star test-ai
+        if: "!cancelled()"
+        run: node docs/design/north-star/tools/test-ai.mjs
+      - name: North Star contrast audit (reader)
+        if: "!cancelled()"
+        run: node docs/design/north-star/tools/audit-contrast-reader.mjs
+      - name: North Star contrast audit (notes)
+        if: "!cancelled()"
+        run: node docs/design/north-star/tools/audit-contrast-notes.mjs
+      - name: North Star contrast audit (misc)
+        if: "!cancelled()"
+        run: node docs/design/north-star/tools/audit-contrast-misc.mjs
+      - name: North Star contrast audit (ai)
+        if: "!cancelled()"
+        run: node docs/design/north-star/tools/audit-contrast-ai.mjs
+      - name: North Star contrast audit (palette)
+        if: "!cancelled()"
+        run: node docs/design/north-star/tools/audit-contrast-palette.mjs
+      - name: North Star contrast audit (themeeditor)
+        if: "!cancelled()"
+        run: node docs/design/north-star/tools/audit-contrast-themeeditor.mjs
+
+  # Real-app smoke run: the release exe is built, started with an isolated APPDATA and driven
+  # through WebView2 over CDP. Windows runners are expensive, so the job NEVER runs on push; only
+  #   - manually (workflow_dispatch), or
+  #   - on a pull request labelled `smoke-real` (when the label is added and on every push while
+  #     it is set).
+  # Unlabelled pull requests and pushes skip the job. On a `labeled` event only this job runs, and
+  # only if the label is `smoke-real`; the other jobs skip `labeled` events (labelling must not
+  # burn CI minutes). The job builds its own exe, so it has no `needs`. While the label is set,
+  # every push (synchronize) runs all jobs plus this one; remove the label after the gate run.
+  # The local Open-dialog path is not exercised here (`--ipc-add`); that path is covered by the
+  # local gate. Only the steps listed in BS_SMOKE_ALLOW_SKIP may skip.
+  smoke-real:
+    name: Smoke (real app, Windows)
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'smoke-real') && (github.event.action != 'labeled' || github.event.label.name == 'smoke-real'))
+    timeout-minutes: 90
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      # The version is read from `package.json > packageManager` (see the docs job).
+      - uses: pnpm/action-setup@v6.1.0
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      # The corpus generator (scripts/corpus/generate-smoke-set.mjs) needs `pdf-lib`; because the
+      # root has a pnpm-workspace.yaml, --ignore-workspace is required (see the docs job).
+      - name: Install corpus tooling
+        run: pnpm --dir scripts/corpus install --frozen-lockfile --ignore-workspace
+      # The exe does not start without the WebView2 runtime. `cmd` shell: MSYS (bash) mangles the
+      # `/v` argument as if it were a path. The version is logged; a machine-wide (HKLM) or
+      # per-user (HKCU) install is accepted; if neither exists the step fails with a clear message.
+      - name: WebView2 runtime probe
+        shell: cmd
+        run: |
+          reg query "HKLM\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" /v pv 2>nul || reg query "HKCU\Software\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" /v pv || (echo ::error::WebView2 runtime not found on this runner image - EdgeUpdate client key missing & exit /b 1)
+      - name: Rust toolchain version
+        id: rustc
+        run: |
+          rustc --version
+          echo "version=$(rustc --version | sed 's/[^A-Za-z0-9._-]/-/g')" >> "$GITHUB_OUTPUT"
+      # Key: operating system + rustc version + Cargo.lock. When the compiler changes, `target` is
+      # not reused. Size: `target` can reach several GB (the repository cache quota is 10 GB).
+      - name: Cache cargo registry and target
+        id: cargo-cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: smoke-real-cargo-${{ runner.os }}-${{ steps.rustc.outputs.version }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: |
+            smoke-real-cargo-${{ runner.os }}-${{ steps.rustc.outputs.version }}-
+      # The corpus is deterministic but slow to generate (~2.5 min); real-smoke.mjs caches it under
+      # BS_SMOKE_OUT/corpus-25. Key: generator inputs plus the corpus dependency lockfile.
+      - name: Cache smoke corpus
+        id: corpus-cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: ${{ runner.temp }}/bs-smoke/corpus-25
+          key: smoke-real-corpus-${{ runner.os }}-${{ hashFiles('scripts/corpus/generate-smoke-set.mjs', 'scripts/corpus/generate-pdf.mjs', 'scripts/corpus/fonts/**', 'scripts/corpus/pnpm-lock.yaml') }}
+      - name: Mark build start
+        run: echo "BUILD_START=$(date +%s)" >> "$GITHUB_ENV"
+      - name: Build release exe
+        run: pnpm tauri build --no-bundle
+      - name: Build facts to job summary
+        env:
+          CARGO_CACHE_HIT: ${{ steps.cargo-cache.outputs.cache-hit }}
+          CORPUS_CACHE_HIT: ${{ steps.corpus-cache.outputs.cache-hit }}
+        run: |
+          exe="target/release/booksmith-tauri.exe"
+          test -f "$exe" || { echo "::error::release exe missing: $exe"; exit 1; }
+          size=$(stat -c %s "$exe")
+          secs=$(( $(date +%s) - BUILD_START ))
+          {
+            echo "### smoke-real build"
+            echo "- booksmith-tauri.exe: ${size} bytes"
+            echo "- build step: ${secs} s (cargo cache hit: ${CARGO_CACHE_HIT:-false}, corpus cache hit: ${CORPUS_CACHE_HIT:-false})"
+            echo "- $(rustc --version)"
+          } >> "$GITHUB_STEP_SUMMARY"
+      # The `runner` context is not available in job-level `env` (step level only), hence
+      # BS_SMOKE_OUT is set here.
+      - name: Real exe smoke (IPC add path)
+        env:
+          BS_SMOKE_OUT: ${{ runner.temp }}/bs-smoke
+          # The test-hook root is the output/corpus/work directory itself (runner.temp, not the
+          # repository `target/`); the harness requires all paths to stay under the root, so the
+          # root is never loosened.
+          BS_TEST_ROOT: ${{ runner.temp }}/bs-smoke
+          # Environment-limited skips that must not fail the gate (comma-separated step list; only
+          # these two): 54: a hosted runner has no interactive foreground window, so OS-level input
+          # cannot be sent (`NO_TARGET:foreground`); it runs locally. 60: needs an empty library,
+          # while the `--ipc-add` run is seeded.
+          BS_SMOKE_ALLOW_SKIP: "54,60"
+        run: node scripts/real-smoke.mjs --ipc-add
+      # The summary JSON is always uploaded (`always()`: also on cancel and timeout); screenshots
+      # only on failure. The corpus (large) and the temporary data directory (run-*) are not
+      # uploaded. Retention is short: the evidence is meant for inspecting recent runs.
+      - name: Upload smoke summary
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: smoke-real-summary
+          path: ${{ runner.temp }}/bs-smoke/real-smoke-summary.json
+          if-no-files-found: warn
+          retention-days: 7
+      # Launch diagnostics. On a fatal CDP/launch error real-smoke.mjs keeps the isolated work
+      # directory; the WebView2 log (`--enable-logging --v=1`) lives in the profile there. On a
+      # successful run the directory has been deleted (`if-no-files-found: warn`). The glob picks
+      # only the WebView2 profile: the corpus and run data are not uploaded.
+      - name: Upload smoke diagnostics (WebView2 log)
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: smoke-real-diag
+          path: |
+            ${{ runner.temp }}/bs-smoke/run-*/AppData/Local/BookSmith/webview2/**
+            ${{ runner.temp }}/bs-smoke/run-*/AppData/Local/BookSmith/logs/**
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Upload smoke screenshots (failure only)
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: smoke-real-shots
+          path: ${{ runner.temp }}/bs-smoke/shots/**
+          if-no-files-found: warn
+          retention-days: 7
+
+  # Linux build, tests and unsigned packaging (.deb + .AppImage). Manual only (workflow_dispatch)
+  # to save CI minutes; tagged releases are built by release.yml.
+  linux:
+    name: Linux build
+    if: github.event_name == 'workflow_dispatch'
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Linux system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libwebkit2gtk-4.1-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            libsecret-1-dev \
+            pkg-config \
+            build-essential \
+            libfuse2 \
+            patchelf \
+            squashfs-tools
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: pnpm/action-setup@v6.1.0
+      - name: Install JS dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Test
+        run: cargo test --workspace --no-fail-fast
+      - name: Build unsigned Linux bundles (.deb + .AppImage)
+        run: pnpm tauri build --bundles deb,appimage
+      - name: Upload Linux packages
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: booksmith-linux-packages
+          path: |
+            target/release/bundle/deb/*.deb
+            target/release/bundle/appimage/*.AppImage
+          if-no-files-found: warn
+          retention-days: 7
+
+  # macOS build, tests and unsigned .dmg packaging (no Apple Developer account). Manual only
+  # (workflow_dispatch) to save CI minutes; tagged releases are built by release.yml.
+  macos:
+    name: macOS build
+    if: github.event_name == 'workflow_dispatch'
+    timeout-minutes: 60
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: pnpm/action-setup@v6.1.0
+      - name: Install JS dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Test
+        run: cargo test --workspace --no-fail-fast
+      - name: Build unsigned macOS bundle (.dmg)
+        run: pnpm tauri build --bundles dmg
+      - name: Upload macOS package
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: booksmith-macos-dmg
+          path: target/release/bundle/dmg/*.dmg
+          if-no-files-found: warn
+          retention-days: 7

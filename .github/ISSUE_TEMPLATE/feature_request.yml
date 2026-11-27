@@ -1,0 +1,37 @@
+name: Feature request
+description: Suggest an idea or improvement
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        BookSmith is a calm, local-first reading app. Ideas that need accounts, cloud services or silent network access are unlikely to fit. Please describe the problem first.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem do you want to solve?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Reading (PDF / EPUB / comics / text)
+        - Library
+        - Highlights, notes and Notebook
+        - Room (ambience, focus timer)
+        - Apprentice (opt-in AI)
+        - Themes and appearance
+        - Languages
+        - Other

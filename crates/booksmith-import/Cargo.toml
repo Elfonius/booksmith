@@ -1,0 +1,21 @@
+[package]
+name = "booksmith-import"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+publish = false
+description = "BookSmith library scan, hashing, dedupe, metadata extraction and cover handling."
+
+[dependencies]
+booksmith-core = { path = "../booksmith-core" }
+booksmith-store = { path = "../booksmith-store" }
+rusqlite = { version = "0.41.0", features = ["bundled"] }
+sha2 = "0.10"
+thiserror = { workspace = true }
+uuid = { version = "1", features = ["v7"] }
+
+[dev-dependencies]
+tempfile = "3"

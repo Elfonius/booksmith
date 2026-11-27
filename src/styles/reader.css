@@ -1,0 +1,3706 @@
+/*
+ * reader.css — Reader: the prototype's toolbar and page stage live inside the
+ * shell (the sidebar stays visible).
+ *
+ * Source: docs/design/north-star/views/reader.css. The reading surface has no
+ * pixel decoration (vector text, --bs-reader-* colors); identity lives only in
+ * the toolbar, selection bar, progress bar and edge strip.
+ *
+ * Rule: no hard-coded color/size/font/duration; sizes use calc(var(--bs-px) * n).
+ */
+
+.bs-rd {
+  --bs-rd-strip-w: 0;
+  --bs-rd-bar-h: calc(var(--bs-px) * 26);
+  --bs-rd-padx: 14;
+  --bs-rd-panel-w: 0;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: var(--bs-rd-strip-w) minmax(0, 1fr);
+  grid-template-areas: 'strip stage';
+  grid-template-rows: minmax(0, 1fr);
+  gap: calc(var(--bs-px) * 4);
+}
+
+/*
+ * The panel opens on the right: a column is added and the stage shrinks to the REMAINING width.
+ * At every tier the panel takes up space in the flow (no overlay): the page/book
+ * is centered in the remaining area and its right edge never slides under an open panel.
+ */
+.bs-rd[data-panel-open='1'] {
+  --bs-rd-panel-w: calc(var(--bs-px) * 150);
+  grid-template-columns: var(--bs-rd-strip-w) minmax(0, 1fr) var(--bs-rd-panel-w);
+  grid-template-areas: 'strip stage panel';
+}
+
+html[data-layout='mid'] .bs-rd[data-panel-open='1'] {
+  --bs-rd-panel-w: calc(var(--bs-px) * 130);
+}
+
+/* Narrow window/thin panel: the panel still takes a column; it only gets narrower. */
+html[data-layout='compact'] .bs-rd[data-panel-open='1'] {
+  --bs-rd-panel-w: calc(var(--bs-px) * 140);
+}
+
+.bs-rd-strip {
+  grid-area: strip;
+}
+
+.bs-rd-stage {
+  grid-area: stage;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Smithy bar is 28 art pixels (label plate with 3 px edge + 22 px plaque button); Minimal stays at 26. */
+html[data-style='smithy'] .bs-rd,
+html[data-style='smithy'] .bs-rd-bar {
+  --bs-rd-bar-h: calc(var(--bs-px) * 28);
+}
+
+/* ---------------------------------------------------------------- edge strip (Smithy only) */
+html[data-style='smithy'] .bs-rd {
+  --bs-rd-strip-w: calc(var(--bs-px) * 24);
+}
+
+html[data-style='smithy'][data-layout='mid'] .bs-rd {
+  --bs-rd-strip-w: calc(var(--bs-px) * 36);
+}
+
+html[data-style='smithy'][data-layout='full'] .bs-rd {
+  --bs-rd-strip-w: calc(var(--bs-px) * 84);
+}
+
+.bs-rd-strip {
+  display: block;
+  align-self: start;
+  margin-top: calc(var(--bs-rd-bar-h) + calc(var(--bs-px) * 4));
+  height: calc(var(--bs-px) * 384);
+  max-height: calc(100% - var(--bs-rd-bar-h) - calc(var(--bs-px) * 4));
+  background: var(--bs-art-scene-reader-strip) center bottom / calc(var(--bs-px) * 84)
+    calc(var(--bs-px) * 384) no-repeat;
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+}
+
+html[data-style='minimal'] .bs-rd-strip {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- toolbar (in the shell top bar) */
+.bs-rd-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: var(--bs-z-toolbar);
+  --bs-rd-bar-h: calc(var(--bs-px) * 26);
+  height: var(--bs-rd-bar-h);
+  min-height: var(--bs-rd-bar-h);
+  padding: 0 calc(var(--bs-px) * 4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--bs-px) * 4);
+  background: var(--bs-color-surface);
+  color: var(--bs-color-text);
+  container-type: inline-size;
+  /* Coming back completes within 150 ms: fast token. */
+  transition: opacity var(--bs-motion-fast) var(--bs-ease-standard);
+}
+
+/*
+ * Quiet reading: the bar is `position: absolute`, so it does not leave the layout
+ * when it retracts: the page box and the reserved top space
+ * (`--bs-rd-bar-h`) stay fixed. Hiding is opacity + pointer events only;
+ * NO `inert`/`aria-hidden`/`visibility` — the bar stays in the DOM and Tab focus
+ * brings it back (no invisible focus trap). The cursor is hidden only over the
+ * page area.
+ */
+.bs-rd[data-quiet='1'] .bs-rd-bar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bs-rd[data-quiet='1'] .bs-rd-view {
+  cursor: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bs-rd-bar,
+  .bs-rd-foot {
+    transition: none;
+  }
+
+  .bs-rd-foot::before,
+  .bs-rd-info {
+    transition: none;
+  }
+}
+
+.bs-rd-grp {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 1);
+  min-width: 0;
+}
+
+.bs-rd-g-l {
+  flex: 1 1 0;
+  gap: calc(var(--bs-px) * 4);
+}
+
+.bs-rd-g-c {
+  flex: none;
+}
+
+.bs-rd-g-r {
+  /*
+   * Fit gate (720 css = 360 art at 200%): the right group takes only as much room as its CONTENT
+   * (`flex-basis: auto`); the spare space goes to the book title. With `flex: 1 1 0`
+   * the left/right space was split evenly: at 720 only ~100 art was left for the right group,
+   * and four primary buttons + More (109 art) overflowed by 9 art = 18 css. The measurement is pinned by
+   * `toolbarLayout.test.ts::toolbar_fits_at_720_css_200_percent`;
+   * the overflow decision still lives in the `Toolbar.tsx` measurement.
+   * If the bar overflows, the measurement moves secondary controls into the `More` menu;
+   * no control is hidden by CSS alone (step 53 `53.parity`). `safe`:
+   * overflow grows to the right and stays measurable (plain `flex-end` would push the overflow to the left
+   * edge).
+   */
+  flex: 0 1 auto;
+  min-width: 0;
+  justify-content: safe flex-end;
+}
+
+.bs-rd-tb {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: calc(var(--bs-px) * 2);
+  height: calc(var(--bs-px) * 20);
+  min-width: calc(var(--bs-px) * 20);
+  padding: 0 calc(var(--bs-px) * 2);
+  color: var(--bs-color-text);
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui) / 1 var(--bs-font-ui);
+  outline: none;
+  cursor: default;
+  border-radius: var(--bs-radius-sm);
+}
+
+.bs-rd-tb:hover:not(:disabled) {
+  background: var(--bs-color-state-hover);
+}
+
+.bs-rd-tb[aria-pressed='true'] {
+  background: var(--bs-color-state-selected);
+  color: var(--bs-color-on-selected);
+}
+
+.bs-rd-tb:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+  z-index: 1;
+}
+
+.bs-rd-tb:disabled {
+  color: var(--bs-color-text-faint);
+}
+
+.bs-rd-tb .bs-ic {
+  width: calc(var(--bs-px) * 16);
+  height: calc(var(--bs-px) * 16);
+}
+
+.bs-rd-tb .bs-svg {
+  width: calc(var(--bs-px) * 8);
+  height: calc(var(--bs-px) * 8);
+}
+
+.bs-rd-tb-l {
+  padding-right: calc(var(--bs-px) * 2);
+}
+
+.bs-rd-sep {
+  flex: none;
+  align-self: center;
+  width: var(--bs-border-width);
+  height: calc(var(--bs-px) * 10);
+  margin: 0 calc(var(--bs-px) * 2);
+  background: var(--bs-color-border-strong);
+}
+
+/*
+ * Smithy toolbar buttons use the same plaque language as the sidebar.
+ * No plate at rest (the bar itself is the `label` plate); `label-hover` on hover, and the brass `btn`
+ * plate while pressed (open panel, search, fullscreen, open popover); the separator is a stitch strip.
+ * The icon is 16 art pixels = an exact integer scale (no shrinking/blur; the `*` rule sets `pixelated`).
+ * Minimal is unaffected by this block: `.bs-rd-tb::after` is hidden in Minimal (shell.css).
+ */
+html[data-style='smithy'] .bs-rd-tb {
+  --bs-9: none;
+  --s: 3;
+  --e: 6;
+  --f: 6;
+  height: calc(var(--bs-px) * 22);
+  min-width: calc(var(--bs-px) * 22);
+  padding: 0 calc(var(--bs-px) * 3);
+  border-radius: 0;
+}
+
+html[data-style='smithy'] .bs-rd-tb:hover:not(:disabled) {
+  background: none;
+  --bs-9: var(--bs-art-label-hover);
+}
+
+html[data-style='smithy'] .bs-rd-tb[aria-pressed='true'],
+html[data-style='smithy'] .bs-rd-tb[aria-expanded='true'] {
+  background: none;
+  --bs-9: var(--bs-art-btn);
+  --s: 4;
+  --e: 8;
+  --f: 14;
+  color: var(--bs-color-on-accent);
+}
+
+html[data-style='smithy'] .bs-rd-tb[aria-pressed='true']:hover:not(:disabled),
+html[data-style='smithy'] .bs-rd-tb[aria-expanded='true']:hover:not(:disabled) {
+  --bs-9: var(--bs-art-btn-hover);
+}
+
+html[data-style='smithy'] .bs-rd-tb:disabled .bs-ic {
+  opacity: 0.45;
+}
+
+html[data-style='smithy'] .bs-rd-sep {
+  width: calc(var(--bs-px) * 2);
+  height: calc(var(--bs-px) * 14);
+  margin: 0 calc(var(--bs-px) * 2);
+  background: var(--bs-art-stitch-v) repeat-y center / calc(var(--bs-px) * 2) calc(var(--bs-px) * 8);
+}
+
+/*
+ * On a narrow bar (tiers <= 780 css px) buttons drop to 20 art pixels: the old fit margin is kept
+ * (a 22-pixel plaque would overflow the bar by ~30 css px with 6 buttons). The icon stays at an exact 16; the plaque edge
+ * runs 1 pixel below the icon.
+ */
+@container (max-width: 780px) {
+  html[data-style='smithy'] .bs-rd-tb {
+    min-width: calc(var(--bs-px) * 20);
+    padding: 0 calc(var(--bs-px) * 2);
+  }
+}
+
+.bs-rd-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: calc(var(--bs-px) * 1);
+}
+
+.bs-rd-t1 {
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui) / 1.1 var(--bs-font-reading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bs-rd-t2 {
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / 1.1 var(--bs-font-ui);
+  color: var(--bs-color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/*
+ * Tiers are keyed to the bar's OWN width: 1100 / 780 /
+ * 560 css px. React already renders labels per tier; these rules keep the same contract in CSS
+ * for the first frame/measurement delay. The back
+ * link's "Library" label stays visible down to 780 (contract).
+ */
+@container (max-width: 1100px) {
+  .bs-rd-g-r .bs-rd-tb-l {
+    display: none;
+  }
+}
+
+@container (max-width: 780px) {
+  .bs-rd-back .bs-rd-tb-l,
+  .bs-rd-t2 {
+    display: none;
+  }
+}
+
+/*
+ * 1100-1200 css px band: text labels are still visible (>1100) but the Turkish labels ("Genişliğe sığdır", "Görünüm", "Tam ekran")
+ * shortened the subtitle by ~20 css px (matrix `text-truncated`, Minimal TR 125% = 1152 css px). Instead of a truncated half author name, the
+ * subtitle fades in this band; the title and the back button label stay.
+ */
+@container (min-width: 1101px) and (max-width: 1200px) {
+  .bs-rd-t2 {
+    display: none;
+  }
+}
+
+@container (max-width: 560px) {
+  .bs-rd-title,
+  .bs-rd-pgof {
+    display: none;
+  }
+}
+
+.bs-rd-pg {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 2);
+  margin: 0;
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui) / 1 var(--bs-font-ui);
+}
+
+.bs-rd-pgin {
+  width: calc(var(--bs-px) * 24);
+  height: calc(var(--bs-px) * 16);
+  padding: 0 calc(var(--bs-px) * 2);
+  text-align: center;
+  background: var(--bs-color-surface-inset);
+  border: 0;
+  color: var(--bs-color-text);
+  box-shadow:
+    inset 0 var(--bs-border-width) 0 var(--bs-color-shade-1),
+    inset 0 calc(var(--bs-border-width) * -1) 0 var(--bs-color-border);
+  border-radius: var(--bs-radius-sm);
+  appearance: textfield;
+}
+
+.bs-rd-pgin::-webkit-inner-spin-button,
+.bs-rd-pgin::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.bs-rd-pgin:focus-visible {
+  outline: none;
+  box-shadow: var(--bs-focus-ring);
+}
+
+.bs-rd-pgof {
+  color: var(--bs-color-text-secondary);
+}
+
+/* ---------------------------------------------------------------- zoom */
+/*
+ * In the toolbar's middle slot next to the page box: − [%] +. The percent
+ * label is a `ThemedSelect`, narrowed so it fits the bar.
+ */
+.bs-rd-zoom {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 1);
+  margin-inline-start: calc(var(--bs-px) * 4);
+}
+
+.bs-rd-zoom .bs-select-t {
+  min-width: calc(var(--bs-px) * 22);
+  min-height: calc(var(--bs-px) * 16);
+  padding: 0 calc(var(--bs-px) * 1);
+  justify-content: center;
+  gap: calc(var(--bs-px) * 1);
+  background: transparent;
+  box-shadow: none;
+  border-radius: var(--bs-radius-sm);
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui) / 1 var(--bs-font-ui);
+}
+
+.bs-rd-zoom .bs-select-t:hover:not(:disabled) {
+  background: var(--bs-color-state-hover);
+}
+
+.bs-rd-zoom .bs-select-t[aria-expanded='true'] {
+  background: var(--bs-color-state-selected);
+  color: var(--bs-color-on-selected);
+  box-shadow: none;
+}
+
+.bs-rd-zoom .bs-select-t:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+
+.bs-rd-zoom .bs-select-c {
+  width: calc(var(--bs-px) * 6);
+  height: calc(var(--bs-px) * 6);
+}
+
+/*
+ * The Personalize button is visible at every width: theme/language/reading theme
+ * are chosen only from the panel; the wide bar has no other picker.
+ */
+.bs-rd-look {
+  display: inline-flex;
+}
+
+/*
+ * Tier rules are defined above on the `.bs-rd-bar` container: 1100 / 780 / 560 css px
+ * . The split of controls between bar and menu moves into the `More` menu via the
+ * `Toolbar.tsx` measurement; here only the text decorations shorten.
+ */
+
+/*
+ * `selected-distinct`: in the Personalize panel the selected and hover radio
+ * rows stand out through the row background, not only a small mark. Row states
+ * are `--bs-color-row-*` tokens: by default shared state colors; in Minimal
+ * Dark they are defined separately in tokens.css because they sit one palette step from the raised surface
+ * (>= 12/255; `src/styles/reader-panel-tokens.test.ts`).
+ * The panel's base style is in shell.css; these rules live in the file that owns them
+ * and apply wherever the panel is used (sidebar included).
+ */
+.bs-pers-panel .bs-opt:hover {
+  background: var(--bs-color-row-hover);
+}
+
+.bs-pers-panel .bs-opt[aria-checked='true'] {
+  background: var(--bs-color-row-selected);
+  color: var(--bs-color-on-row-selected);
+}
+
+/* ---------------------------------------------------------------- stage and page surface */
+.bs-rd-sheet {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: calc(var(--bs-size-reading-measure) + calc(var(--bs-px) * 2 * var(--bs-rd-padx)));
+  margin: calc(var(--bs-rd-bar-h) + calc(var(--bs-px) * 4)) auto 0;
+  background: var(--bs-reader-bg);
+  color: var(--bs-reader-text);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-reading) / var(--bs-line-height-reading)
+    var(--bs-font-reading);
+  box-shadow:
+    0 0 0 var(--bs-border-width) var(--bs-color-shadow),
+    var(--bs-shadow-2);
+  border-radius: var(--bs-radius-sm);
+  isolation: isolate;
+}
+
+.bs-rd-view {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  outline: none;
+}
+
+.bs-rd-view:focus-visible {
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border-strong);
+}
+
+/* The single/spread page scroll container is also keyboard focusable (↑/↓ scrolling). */
+.bs-rd-page-host:focus-visible {
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border-strong);
+}
+
+.bs-rd-view ::selection {
+  background: var(--bs-reader-selection);
+  color: inherit;
+}
+
+.bs-rd-page-host {
+  position: absolute;
+  inset: calc(var(--bs-px) * 6) calc(var(--bs-px) * var(--bs-rd-padx));
+  display: flex;
+  /*
+   * When the page overflows because of zoom it scrolls. `margin: auto` on the surface centers
+   * the content when it fits and drops to 0 when it overflows: content starts at the beginning and scrolls
+   * (`safe center` is not needed; overflowing content is not clipped).
+   */
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/*
+ * In spread mode the stage is not limited to a single-column reading measure; the two pages
+ * fit together. Paper background and shadow move from the stage to the pages (like the comic's
+ * transparent surface), so the two pages read separately.
+ */
+/*
+ * Free zoom: in fixed-page engines (PDF, comic) the reading area is an endless TABLE; the page(s)
+ * sit on top of the table, and zooming scales the page up/down. The stage is not limited to a single-column reading measure; paper
+ * background and shadow move from the stage to the pages. `data-bs-table` comes from Reader (all view modes); the `spread` layout
+ * already used the same table. Reflowable formats (TXT/MD/EPUB/DOCX) stay a paper column at the reading measure.
+ */
+.bs-rd[data-bs-table='1'] .bs-rd-sheet,
+.bs-rd[data-bs-layout='spread'] .bs-rd-sheet {
+  max-width: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.bs-rd[data-bs-table='1'] .bs-rd-continuous {
+  background: transparent;
+}
+
+/* The single-page table extends to the window edge: a zoomed page is not clipped at the edge margin. */
+.bs-rd[data-bs-table='1'] .bs-rd-page-host {
+  inset: 0;
+}
+
+.bs-rd[data-bs-table='1'] .bs-rd-continuous-page {
+  box-shadow:
+    0 0 0 var(--bs-border-width) var(--bs-color-shadow),
+    var(--bs-shadow-2);
+}
+
+.bs-rd[data-bs-layout='spread'] .bs-rd-spread-slot > .bs-page:not(.bs-page-comic) {
+  box-shadow:
+    0 0 0 var(--bs-border-width) var(--bs-color-shadow),
+    var(--bs-shadow-2);
+}
+
+/* Single page: the surface is the size of one page; the page sits on the table with a shadow (the single counterpart of the spread slot shadow). */
+.bs-rd[data-bs-table='1']
+  .bs-rd-zoom-surface
+  > :is(.bs-page:not(.bs-page-comic, .bs-page-crop), .bs-page-crop) {
+  box-shadow:
+    0 0 0 var(--bs-border-width) var(--bs-color-shadow),
+    var(--bs-shadow-2);
+}
+
+/*
+ * A stable gutter is reserved only on a page container that actually scrolls. When Fit page
+ * fits there is no gutter and the page is exactly centered horizontally. When it overflows,
+ * `SinglePageView` writes this marker and width jumps are prevented.
+ */
+.bs-rd-page-host[data-bs-scroll='1'] {
+  scrollbar-gutter: stable;
+}
+
+/*
+ * Scroll surface: size = fit size × zoom (Reader writes it).
+ * The page is absolutely positioned; in the live preview CSS `scale()` fills this box.
+ */
+.bs-rd-zoom-surface {
+  position: relative;
+  flex: none;
+  margin: auto;
+}
+
+.bs-rd-zoom-surface > .bs-page {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+
+/*
+ * A reflowable text (TXT/MD/EPUB) page stays short: vertically centering the surface
+ * started the content from the middle of the page. Reflowable content always starts at the top
+ * margin; the fixed-page PDF/CBZ surface (full height) is unchanged.
+ * One shared rule: Reader writes the `data-bs-reflow` marker from the engine kind.
+ */
+.bs-rd[data-bs-reflow='1'] .bs-rd-zoom-surface {
+  align-self: flex-start;
+  margin-block: 0;
+}
+
+/* ---------------------------------------------------------------- page theme */
+/*
+ * The PDF canvas is drawn as white paper/black ink; the reading theme is applied through a single SVG
+ * two-tone filter (`PageThemeFilter`). The filter only
+ * colors the canvas: the text, highlight and search layers stay in the DOM, so selection and
+ * alignment do not change. With the `paper` theme the page has no filter (white paper).
+ */
+.bs-rd-page-host[data-page-theme]:not([data-page-theme='paper']) .bs-page-canvas {
+  filter: url(#bs-page-map);
+}
+
+/*
+ * Hidden filter definition: invisible but still referenceable. A zero-size box is used
+ * instead of `display:none` (the filter reference keeps resolving).
+ */
+.bs-page-filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- continuous scroll */
+/*
+ * Virtualized page strip: the layout height is written to the content surface
+ * (by the component), and page boxes are absolutely positioned. Only visible + buffer pages
+ * are attached to the DOM; the canvas pool is bounded in the component.
+ */
+.bs-rd-continuous {
+  overflow-x: auto;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  background: var(--bs-reader-bg);
+  /* The themed bar uses the single shared root pattern (shell.css `*`); no copy here. */
+}
+
+.bs-rd-continuous-content {
+  position: relative;
+  min-width: 100%;
+}
+
+.bs-rd-continuous-page {
+  position: absolute;
+  left: 0;
+  /* Skeleton: no spinner; a fixed pattern until the canvas is ready. */
+  background: repeating-conic-gradient(
+      var(--bs-color-surface-inset) 0 25%,
+      var(--bs-color-state-hover) 0 50%
+    )
+    0 0 / calc(var(--bs-px) * 4) calc(var(--bs-px) * 4);
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+}
+
+.bs-rd-continuous-page-host {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.bs-rd-continuous-page-host > .bs-page {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* ---------------------------------------------------------------- spread */
+/*
+ * The surface (`.bs-rd-zoom-surface`) is the size of the pair; the pair sits in one container so the CSS
+ * preview scale (`scale()`) enlarges both pages together. Slots are laid out
+ * horizontally; a slot facing nothing (cover, a lone last page) is an empty slot. The gutter is
+ * inline `column-gap` (art pixels, written by Reader); it does not scale with the page size.
+ */
+.bs-rd-zoom-surface > .bs-rd-spread {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  transform-origin: 0 0;
+}
+
+.bs-rd-spread-slot,
+.bs-rd-spread-blank {
+  position: relative;
+  flex: none;
+}
+
+.bs-rd-spread-slot > .bs-page {
+  position: relative;
+}
+
+/* The page-theme filter is also applied per page in continuous mode. */
+.bs-rd-continuous-page-host[data-page-theme]:not([data-page-theme='paper']) .bs-page-canvas {
+  filter: url(#bs-page-map);
+}
+
+/* ---------------------------------------------------------------- bottom progress: line that warms like an ember */
+/*
+ * At rest only a 2-art-pixel thin line is visible; the plaque and
+ * the "page N / M" detail appear only on hover or when focus is inside. The box keeps a 12-art-pixel height
+ * (hit area, WCAG 2.5.8 24 css px); the detail plaque overlaps the TOP of the box and does not push the layout.
+ */
+.bs-rd-foot {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  height: calc(var(--bs-px) * 12);
+  margin-top: calc(var(--bs-px) * 2);
+  /*
+   * In quiet reading it uses the SAME data-quiet state and the same fast
+   * transition as the top bar. Height and top margin stay reserved with `flex: none`: the
+   * page area does not shift while hiding. Hiding is opacity + pointer events only; the DOM and keyboard
+   * access are preserved (no `inert`/`visibility`).
+   */
+  transition: opacity var(--bs-motion-fast) var(--bs-ease-standard);
+}
+
+.bs-rd[data-quiet='1'] .bs-rd-foot {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Plaque: absent at rest, becomes a frame on hover/focus. */
+.bs-rd-foot::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: var(--bs-color-surface);
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+  border-radius: var(--bs-radius-sm);
+  opacity: 0;
+  transition: opacity var(--bs-motion-fast) var(--bs-ease-standard);
+}
+
+.bs-rd-foot:hover::before,
+.bs-rd-foot:focus-within::before {
+  opacity: 1;
+}
+
+/* Detail ("2–3 / 12"): a small plaque above the line; not interactive (the pointer passes to the bar underneath). */
+.bs-rd-info {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 100%;
+  margin-bottom: calc(var(--bs-px) * 1);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 5);
+  padding: calc(var(--bs-px) * 2) calc(var(--bs-px) * 4);
+  background: var(--bs-color-surface);
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+  border-radius: var(--bs-radius-sm);
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--bs-motion-fast) var(--bs-ease-standard);
+}
+
+.bs-rd-foot:hover .bs-rd-info,
+.bs-rd-foot:focus-within .bs-rd-info {
+  opacity: 1;
+}
+
+.bs-rd-info > * {
+  min-width: 0;
+}
+
+.bs-rd-fsp {
+  display: none;
+}
+
+/*
+ * The CONTAINER of the draggable bar in the bottom strip. The line, handle and hit
+ * area live in the component's own file (`progress-track.css`); only layout is here.
+ * A 12-art-pixel height guarantees WCAG 2.5.8's 24×24 target while `--bs-px` is at least
+ * 2 css px.
+ */
+.bs-rd-track {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--bs-px) * 12);
+}
+
+/* ---------------------------------------------------------------- selection bar and note editor */
+.bs-rd-sel {
+  position: fixed;
+  z-index: var(--bs-z-panel);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 1);
+  padding: calc(var(--bs-px) * 3) calc(var(--bs-px) * 4);
+  background: var(--bs-color-surface);
+  color: var(--bs-color-text);
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.bs-rd-cbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 2);
+  height: calc(var(--bs-px) * 16);
+  padding: 0 calc(var(--bs-px) * 3) 0 calc(var(--bs-px) * 2);
+  color: var(--bs-color-text);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  outline: none;
+  cursor: default;
+  white-space: nowrap;
+  border-radius: var(--bs-radius-sm);
+}
+
+.bs-rd-cbtn:hover {
+  background: var(--bs-color-state-hover);
+}
+
+.bs-rd-cbtn:active {
+  background: var(--bs-color-state-active);
+}
+
+.bs-rd-cbtn:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+
+/*
+ * Selection bar. Buttons carry the `marker`/`quill` sprite, color buttons carry an ember-paint
+ * drop (16 art pixels, `icon-drop*`); the last used color sits on the brass plate
+ * (`aria-current`). Button order does not change: 1 Highlight, 2 Note (smoke scripts find them by index), then the colors.
+ * Minimal shows only text buttons + flat color dots (same layout).
+ */
+.bs-rd-sel .bs-rd-cbtn .bs-ic {
+  width: calc(var(--bs-px) * 16);
+  height: calc(var(--bs-px) * 16);
+}
+
+.bs-rd-sel .bs-rd-cbtn .bs-svg {
+  width: calc(var(--bs-px) * 8);
+  height: calc(var(--bs-px) * 8);
+}
+
+.bs-rd-sel-sep {
+  flex: none;
+  align-self: center;
+  width: var(--bs-border-width);
+  height: calc(var(--bs-px) * 10);
+  margin: 0 calc(var(--bs-px) * 2);
+  background: var(--bs-color-border-strong);
+}
+
+.bs-rd-hlpick {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 1);
+}
+
+.bs-rd-hl {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: calc(var(--bs-px) * 20);
+  height: calc(var(--bs-px) * 20);
+  padding: 0;
+  outline: none;
+  cursor: default;
+  border-radius: var(--bs-radius-sm);
+  --bs-9: none;
+  --s: 3;
+  --e: 6;
+  --f: 6;
+}
+
+.bs-rd-hl-cap {
+  align-self: center;
+  padding: 0 calc(var(--bs-px) * 2);
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  white-space: nowrap;
+}
+
+.bs-rd-hl:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+  z-index: 1;
+}
+
+.bs-rd-hl-drop {
+  display: block;
+  width: calc(var(--bs-px) * 16);
+  height: calc(var(--bs-px) * 16);
+  background: center / 100% 100% no-repeat;
+}
+
+.bs-rd-hl-drop[data-c='yellow'] {
+  background-image: var(--bs-art-icon-dropyellow);
+  --c: var(--bs-hl-yellow-solid);
+}
+.bs-rd-hl-drop[data-c='green'] {
+  background-image: var(--bs-art-icon-dropgreen);
+  --c: var(--bs-hl-green-solid);
+}
+.bs-rd-hl-drop[data-c='blue'] {
+  background-image: var(--bs-art-icon-dropblue);
+  --c: var(--bs-hl-blue-solid);
+}
+.bs-rd-hl-drop[data-c='pink'] {
+  background-image: var(--bs-art-icon-droppink);
+  --c: var(--bs-hl-pink-solid);
+}
+.bs-rd-hl-drop[data-c='purple'] {
+  background-image: var(--bs-art-icon-droppurple);
+  --c: var(--bs-hl-purple-solid);
+}
+
+/*
+ * Smithy: the selection bar is a `label` plate; buttons use `label-hover` on hover and the last used color a `btn`
+ * brass plate. The 9-slice layer uses the same mechanism as in the shell (`shell.css`); only selectors specific to this bar.
+ */
+html[data-style='smithy'] .bs-rd-sel {
+  --bs-9: var(--bs-art-label);
+  --s: 3;
+  --e: 6;
+  --f: 6;
+  isolation: isolate;
+  gap: calc(var(--bs-px) * 1);
+  padding: calc(var(--bs-px) * 4);
+  background: none;
+  border-radius: 0;
+}
+
+html[data-style='smithy'] .bs-rd-sel::after,
+html[data-style='smithy'] .bs-rd-sel .bs-rd-cbtn::after,
+html[data-style='smithy'] .bs-rd-hl::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--bs-9);
+  background-position:
+    left top,
+    right top,
+    left bottom,
+    right bottom,
+    calc(var(--bs-px) * var(--s)) top,
+    calc(var(--bs-px) * var(--s)) bottom,
+    left calc(var(--bs-px) * var(--s)),
+    right calc(var(--bs-px) * var(--s)),
+    calc(var(--bs-px) * var(--s)) calc(var(--bs-px) * var(--s));
+  background-size:
+    calc(var(--bs-px) * var(--s)) calc(var(--bs-px) * var(--s)),
+    calc(var(--bs-px) * var(--s)) calc(var(--bs-px) * var(--s)),
+    calc(var(--bs-px) * var(--s)) calc(var(--bs-px) * var(--s)),
+    calc(var(--bs-px) * var(--s)) calc(var(--bs-px) * var(--s)),
+    calc(var(--bs-px) * var(--e)) calc(var(--bs-px) * var(--s)),
+    calc(var(--bs-px) * var(--e)) calc(var(--bs-px) * var(--s)),
+    calc(var(--bs-px) * var(--s)) calc(var(--bs-px) * var(--f)),
+    calc(var(--bs-px) * var(--s)) calc(var(--bs-px) * var(--f)),
+    calc(var(--bs-px) * var(--e)) calc(var(--bs-px) * var(--f));
+  background-repeat:
+    no-repeat, no-repeat, no-repeat, no-repeat, repeat-x, repeat-x, repeat-y, repeat-y, repeat;
+}
+
+html[data-style='smithy'] .bs-rd-sel .bs-rd-cbtn {
+  position: relative;
+  isolation: isolate;
+  height: calc(var(--bs-px) * 20);
+  padding: 0 calc(var(--bs-px) * 4) 0 calc(var(--bs-px) * 2);
+  border-radius: 0;
+  --bs-9: none;
+  --s: 3;
+  --e: 6;
+  --f: 6;
+}
+
+html[data-style='smithy'] .bs-rd-sel .bs-rd-cbtn:hover,
+html[data-style='smithy'] .bs-rd-hl:hover {
+  background: none;
+  --bs-9: var(--bs-art-label-hover);
+}
+
+html[data-style='smithy'] .bs-rd-sel .bs-rd-cbtn:active {
+  background: none;
+  --bs-9: var(--bs-art-btn);
+  --s: 4;
+  --e: 8;
+  --f: 14;
+}
+
+html[data-style='smithy'] .bs-rd-hl {
+  border-radius: 0;
+}
+
+html[data-style='smithy'] .bs-rd-hl[aria-current='true'],
+html[data-style='smithy'] .bs-rd-hl[aria-current='true']:hover {
+  --bs-9: var(--bs-art-btn);
+  --s: 4;
+  --e: 8;
+  --f: 14;
+}
+
+html[data-style='smithy'] .bs-rd-sel-sep {
+  width: calc(var(--bs-px) * 2);
+  height: calc(var(--bs-px) * 14);
+  margin: 0 calc(var(--bs-px) * 1);
+  background: var(--bs-art-stitch-v) repeat-y center / calc(var(--bs-px) * 2) calc(var(--bs-px) * 8);
+}
+
+/* Minimal: the bar must stand apart from the page surface (it used to be frameless and vanished on a light page). */
+html[data-style='minimal'] .bs-rd-sel {
+  box-shadow: var(--bs-shadow-2);
+  border-radius: var(--bs-radius-md);
+}
+
+/* Minimal: no icon; the color button is a flat colored round dot; the last used color gets an accent ring. */
+html[data-style='minimal'] .bs-rd-sel .bs-rd-cbtn .bs-ic {
+  display: none;
+}
+
+html[data-style='minimal'] .bs-rd-hl {
+  width: calc(var(--bs-px) * 14);
+  height: calc(var(--bs-px) * 16);
+}
+
+html[data-style='minimal'] .bs-rd-hl:hover {
+  background: var(--bs-color-state-hover);
+}
+
+html[data-style='minimal'] .bs-rd-hl-drop {
+  width: calc(var(--bs-px) * 8);
+  height: calc(var(--bs-px) * 8);
+  border-radius: 50%;
+  background: var(--c);
+  /* The inner ring uses the text color (>= 7:1): light yellow/green/blue drops alone on a white background gave 1.4-3:1 (WCAG 1.4.11); with the secondary color the ring left 2.9:1 against blue/purple drops (matrix). */
+  box-shadow: inset 0 0 0 calc(var(--bs-border-width) * 2) var(--bs-color-text);
+}
+
+/* Color chip of the Panel > Notes row: the same drop/dot, color only; the row body does not change. */
+.bs-rd-pnl-qrow {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--bs-px) * 2);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.bs-rd-pnl-qrow > .bs-rd-hl-drop {
+  flex: none;
+  margin-top: calc(var(--bs-px) * -2);
+  margin-bottom: calc(var(--bs-px) * -2);
+}
+
+html[data-style='minimal'] .bs-rd-pnl-qrow > .bs-rd-hl-drop {
+  margin-top: calc(var(--bs-px) * 1);
+  margin-bottom: 0;
+}
+
+/*
+ * Last used color: the ring does not spill outside the drop (a 2-art-pixel outer ring grew the drop from 16 -> 24 css px and set it
+ * apart from its siblings; matrix `icon-size`). The mark is the button's own background (selected tone): a shape/area cue, not color alone.
+ */
+html[data-style='minimal'] .bs-rd-hl[aria-current='true'] {
+  background: var(--bs-color-state-selected);
+}
+
+/*
+ * ---------------------------------------------------------------- note editor
+ * Single writing surface (`NoteEditor.tsx`): selection note (`.bs-rd-note`, fixed position) and page note
+ * (`.bs-rd-pagenote`, top right). Smithy: `frame` border + parchment (night: leather) paper + stitch ring,
+ * a ruled writing area (line spacing = line height, lines 1 device pixel), ember-paint
+ * drops in the bottom strip, `btn` Save and `label` Cancel plaques. Minimal: the current flat look, size only.
+ */
+.bs-rd-note {
+  position: fixed;
+  z-index: var(--bs-z-panel);
+}
+
+.bs-rd-nedit {
+  --bs-nedit-lh: calc(var(--bs-px) * 11);
+  display: flex;
+  flex-direction: column;
+  width: calc(var(--bs-px) * 164);
+  max-width: calc(100vw - var(--bs-space-4) * 2);
+  min-height: calc(var(--bs-px) * 80);
+  background: var(--bs-color-surface);
+  color: var(--bs-color-text);
+}
+
+.bs-rd-nedit-paper {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 3);
+  min-width: 0;
+}
+
+.bs-rd-nedit-head {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--bs-px) * 2);
+  min-width: 0;
+}
+
+.bs-rd-nedit-head .bs-ic {
+  flex: none;
+  width: calc(var(--bs-px) * 16);
+  height: calc(var(--bs-px) * 16);
+}
+
+.bs-rd-nedit-title {
+  align-self: center;
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+}
+
+/* Selected quote: serif, at most two lines, then "…". The left bar is the color of the selected ember paint. */
+.bs-rd-nedit-quote {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding-inline-start: calc(var(--bs-px) * 3);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  border-inline-start: calc(var(--bs-px) * 2) solid var(--bs-color-marker);
+  color: var(--bs-color-text-secondary);
+  font: italic var(--bs-font-weight-regular) var(--bs-font-size-ui) / 1.4 var(--bs-font-reading);
+  overflow-wrap: anywhere;
+}
+
+.bs-rd-nedit[data-note-color='yellow'] .bs-rd-nedit-quote {
+  border-inline-start-color: var(--bs-hl-yellow-solid);
+}
+.bs-rd-nedit[data-note-color='green'] .bs-rd-nedit-quote {
+  border-inline-start-color: var(--bs-hl-green-solid);
+}
+.bs-rd-nedit[data-note-color='blue'] .bs-rd-nedit-quote {
+  border-inline-start-color: var(--bs-hl-blue-solid);
+}
+.bs-rd-nedit[data-note-color='pink'] .bs-rd-nedit-quote {
+  border-inline-start-color: var(--bs-hl-pink-solid);
+}
+.bs-rd-nedit[data-note-color='purple'] .bs-rd-nedit-quote {
+  border-inline-start-color: var(--bs-hl-purple-solid);
+}
+
+/* Writing area: ruled for a paper feel (line = line height); the lines scroll with the text. */
+.bs-rd-note-input {
+  display: block;
+  width: 100%;
+  height: calc(var(--bs-nedit-lh) * 4);
+  resize: none;
+  overflow-y: auto;
+  padding: 0 calc(var(--bs-px) * 1);
+  background-color: transparent;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--bs-nedit-lh) - var(--bs-border-width)),
+    var(--bs-color-border-strong) calc(var(--bs-nedit-lh) - var(--bs-border-width)),
+    var(--bs-color-border-strong) var(--bs-nedit-lh)
+  );
+  background-attachment: local;
+  border: 0;
+  outline: none;
+  color: var(--bs-color-text);
+  box-shadow: none;
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui) / var(--bs-nedit-lh)
+    var(--bs-font-reading);
+}
+
+.bs-rd-note-input:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+
+.bs-rd-note-input::placeholder {
+  color: var(--bs-color-text-secondary);
+  opacity: 1;
+  font-style: italic;
+}
+
+.bs-rd-nedit-hint {
+  margin: 0;
+  min-height: calc(var(--bs-px) * 7);
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / 1.4 var(--bs-font-ui);
+}
+
+.bs-rd-nedit-colors {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: calc(var(--bs-px) * 2);
+}
+
+.bs-rd-nedit-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(var(--bs-px) * 2);
+}
+
+.bs-rd-nbtn {
+  justify-content: center;
+  height: calc(var(--bs-px) * 20);
+  min-width: calc(var(--bs-px) * 36);
+  padding: 0 calc(var(--bs-px) * 5);
+}
+
+.bs-rd-nbtn:disabled {
+  opacity: 0.55;
+}
+
+/* Minimal: plain paper; Save has an accent background, the writing area has no rules, and the frame is separated from the surface by a shadow. */
+html[data-style='minimal'] .bs-rd-nedit {
+  padding: calc(var(--bs-px) * 5);
+  box-shadow:
+    0 0 0 var(--bs-border-width) var(--bs-color-border-strong),
+    var(--bs-shadow-2);
+  border-radius: var(--bs-radius-md);
+}
+
+html[data-style='minimal'] .bs-rd-nedit-head .bs-ic {
+  display: none;
+}
+
+html[data-style='minimal'] .bs-rd-note-input {
+  padding: calc(var(--bs-px) * 2);
+  background-image: none;
+  background-color: var(--bs-color-surface-inset);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border);
+  font-family: var(--bs-font-ui);
+}
+
+html[data-style='minimal'] .bs-rd-note-input:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+
+html[data-style='minimal'] .bs-rd-nbtn-save:not(:disabled) {
+  background: var(--bs-color-accent);
+  color: var(--bs-color-on-accent);
+  border-radius: var(--bs-radius-sm);
+}
+
+/* Smithy: paper (day parchment, night leather) + stitch ring + dark outer line. */
+html[data-style='smithy'] :is(.bs-rd-nedit-paper, .bs-rd-lookbody) {
+  padding: calc(var(--bs-px) * 5);
+  background-color: var(--bs-color-surface);
+  background-image: var(--bs-art-parch);
+  background-size: calc(var(--bs-px) * 36) calc(var(--bs-px) * 36);
+  background-repeat: repeat;
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+}
+
+html[data-theme='smithy-night'] :is(.bs-rd-nedit-paper, .bs-rd-lookbody) {
+  background-image: var(--bs-art-leather);
+  background-size: calc(var(--bs-px) * 32) calc(var(--bs-px) * 32);
+}
+
+html[data-style='smithy'] :is(.bs-rd-nedit-paper, .bs-rd-lookbody)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--bs-art-stitch);
+  background-position:
+    left top,
+    right top,
+    left bottom,
+    right bottom,
+    calc(var(--bs-px) * 2) top,
+    calc(var(--bs-px) * 2) bottom,
+    left calc(var(--bs-px) * 2),
+    right calc(var(--bs-px) * 2);
+  background-size:
+    calc(var(--bs-px) * 2) calc(var(--bs-px) * 2),
+    calc(var(--bs-px) * 2) calc(var(--bs-px) * 2),
+    calc(var(--bs-px) * 2) calc(var(--bs-px) * 2),
+    calc(var(--bs-px) * 2) calc(var(--bs-px) * 2),
+    calc(var(--bs-px) * 8) calc(var(--bs-px) * 2),
+    calc(var(--bs-px) * 8) calc(var(--bs-px) * 2),
+    calc(var(--bs-px) * 2) calc(var(--bs-px) * 8),
+    calc(var(--bs-px) * 2) calc(var(--bs-px) * 8);
+  background-repeat:
+    no-repeat, no-repeat, no-repeat, no-repeat, repeat-x, repeat-x, repeat-y, repeat-y;
+}
+
+/* Page note heading: same language as the panel section heading (pixel-1). */
+html[data-style='smithy'] .bs-rd-nedit-title {
+  color: var(--bs-color-accent-text);
+  font: var(--bs-font-display-weight) var(--bs-font-size-pixel-1) / 1 var(--bs-font-display);
+  letter-spacing: 0;
+}
+
+html[data-style='smithy'] .bs-rd-nedit-hint {
+  padding-inline-start: calc(var(--bs-px) * 1);
+}
+
+html[data-style='smithy'] .bs-rd-hl-cap {
+  color: var(--bs-color-text);
+}
+
+html[data-style='smithy'] .bs-rd-nbtn {
+  --bs-9: var(--bs-art-label);
+  --s: 3;
+  --e: 6;
+  --f: 6;
+  border-radius: 0;
+}
+
+html[data-style='smithy'] .bs-rd-nbtn:hover {
+  background: none;
+  --bs-9: var(--bs-art-label-hover);
+}
+
+html[data-style='smithy'] .bs-rd-nbtn-save {
+  --bs-9: var(--bs-art-btn);
+  --s: 4;
+  --e: 8;
+  --f: 14;
+  color: var(--bs-color-on-accent);
+}
+
+html[data-style='smithy'] .bs-rd-nbtn-save:hover {
+  --bs-9: var(--bs-art-btn-hover);
+}
+
+html[data-style='smithy'] .bs-rd-nbtn-save:disabled {
+  --bs-9: var(--bs-art-label);
+  --s: 3;
+  --e: 6;
+  --f: 6;
+  color: var(--bs-color-text-secondary);
+}
+
+/* 9-slice plaque layer (same mechanism as in the shell; a separate list for these surfaces, `shell.css` owns the other one). */
+html[data-style='smithy'] :is(.bs-rd-nbtn, .bs-rd-look-opt, .bs-rd-look-step, .bs-rd-look-card) {
+  position: relative;
+  isolation: isolate;
+}
+
+html[data-style='smithy']
+  :is(.bs-rd-nbtn, .bs-rd-look-opt, .bs-rd-look-step, .bs-rd-look-card)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--bs-9);
+  background-position:
+    left top,
+    right top,
+    left bottom,
+    right bottom,
+    calc(var(--bs-px) * var(--s)) top,
+    calc(var(--bs-px) * var(--s)) bottom,
+    left calc(var(--bs-px) * var(--s)),
+    right calc(var(--bs-px) * var(--s)),
+    calc(var(--bs-px) * var(--s)) calc(var(--bs-px) * var(--s));
+  background-size:
+    calc(var(--bs-px) * var(--s)) calc(var(--bs-px) * var(--s)),
+    calc(var(--bs-px) * var(--s)) calc(var(--bs-px) * var(--s)),
+    calc(var(--bs-px) * var(--s)) calc(var(--bs-px) * var(--s)),
+    calc(var(--bs-px) * var(--s)) calc(var(--bs-px) * var(--s)),
+    calc(var(--bs-px) * var(--e)) calc(var(--bs-px) * var(--s)),
+    calc(var(--bs-px) * var(--e)) calc(var(--bs-px) * var(--s)),
+    calc(var(--bs-px) * var(--s)) calc(var(--bs-px) * var(--f)),
+    calc(var(--bs-px) * var(--s)) calc(var(--bs-px) * var(--f)),
+    calc(var(--bs-px) * var(--e)) calc(var(--bs-px) * var(--f));
+  background-repeat:
+    no-repeat, no-repeat, no-repeat, no-repeat, repeat-x, repeat-x, repeat-y, repeat-y, repeat;
+}
+
+/* ---------------------------------------------------------------- search bar (middle slot of the toolbar) */
+/*
+ * Search is inline; the old absolute position is gone, the bar does not
+ * cover the page or shift the layout (toolbar height is fixed).
+ */
+.bs-rd-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 2);
+  height: calc(var(--bs-px) * 20);
+  padding: 0 calc(var(--bs-px) * 1);
+  background: var(--bs-color-surface-inset);
+  color: var(--bs-color-text);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border);
+  border-radius: var(--bs-radius-sm);
+}
+
+/*
+ * The input and counter are ONE field; the counter stays pinned on the right inside the field (no overflow, no sticking to the edge).
+ * The focus ring is on the field itself (`:focus-within`); the input has no second ring.
+ */
+.bs-rd-search-field {
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-width: calc(var(--bs-px) * 68);
+  width: calc(var(--bs-px) * 96);
+  height: calc(var(--bs-px) * 16);
+  background: var(--bs-color-surface);
+  box-shadow:
+    inset 0 var(--bs-border-width) 0 var(--bs-color-shade-1),
+    inset 0 calc(var(--bs-border-width) * -1) 0 var(--bs-color-border);
+}
+
+.bs-rd-search-field:focus-within {
+  box-shadow: var(--bs-focus-ring);
+}
+
+.bs-rd-search-input {
+  flex: 1 1 auto;
+  min-width: calc(var(--bs-px) * 64);
+  width: calc(var(--bs-px) * 64);
+  height: 100%;
+  padding: 0 calc(var(--bs-px) * 2);
+  background: none;
+  border: 0;
+  outline: none;
+  color: var(--bs-color-text);
+  box-shadow: none;
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+}
+
+.bs-rd-search-input:focus-visible {
+  box-shadow: none;
+}
+
+.bs-rd-search-input::placeholder {
+  color: var(--bs-color-text-secondary);
+  opacity: 1;
+}
+
+.bs-rd-search-input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.bs-rd-search-count {
+  position: relative;
+  flex: none;
+  padding: 0 calc(var(--bs-px) * 2);
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.bs-rd-search-count:empty {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- search results list */
+/*
+ * Not a panel: a left-aligned dropdown list under the search bar. It is aligned
+ * with the search box, does not cover half the page width, and its height is capped at 46vh.
+ */
+.bs-rd-results {
+  position: absolute;
+  top: calc(100% + calc(var(--bs-px) * 2));
+  left: 0;
+  right: auto;
+  z-index: var(--bs-z-popover);
+  display: flex;
+  flex-direction: column;
+  width: calc(var(--bs-px) * 140);
+  max-width: calc(100vw - calc(var(--bs-px) * 16));
+  max-height: 46vh;
+  /* Smithy: inner padding of the 9-slice frame (`.bs-panel` --s = 7 art pixels). */
+  padding: calc(var(--bs-px) * 7);
+  overflow: hidden;
+  background: var(--bs-color-surface);
+  color: var(--bs-color-text);
+  border-radius: 0;
+}
+
+.bs-rd-results-head {
+  flex: none;
+  padding: calc(var(--bs-px) * 1) calc(var(--bs-px) * 1) calc(var(--bs-px) * 2);
+}
+
+.bs-rd-results-count {
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.bs-rd-results-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 calc(var(--bs-px) * 2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.bs-rd-result {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 1);
+  padding: calc(var(--bs-px) * 2) calc(var(--bs-px) * 2);
+  color: var(--bs-color-text);
+  cursor: default;
+  box-shadow: inset 0 calc(var(--bs-border-width) * -1) 0 var(--bs-color-border);
+}
+
+.bs-rd-result:hover {
+  background: var(--bs-color-state-hover);
+}
+
+.bs-rd-result[aria-selected='true'] {
+  background: var(--bs-color-state-selected);
+  color: var(--bs-color-on-selected);
+}
+
+.bs-rd-result-loc {
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+}
+
+.bs-rd-result[aria-selected='true'] .bs-rd-result-loc {
+  color: inherit;
+}
+
+.bs-rd-result-snip {
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui) / var(--bs-line-height-ui)
+    var(--bs-font-reading);
+  overflow-wrap: anywhere;
+}
+
+.bs-rd-result-snip mark {
+  background: var(--bs-hl-yellow-solid);
+  color: var(--bs-hl-ink);
+}
+
+/*
+ * The selected row's background can be close to yellow (Smithy: honey yellow): the matching fragment is drawn inverted there (dark
+ * background, text in the selected-background color). The `on-selected`/`state-selected` pair is >= 4.5:1 (check-contrast.mjs
+ * "marked fragment in selected row"); it stays distinct from the selection background and the row text (4 themes).
+ */
+.bs-rd-result[aria-selected='true'] .bs-rd-result-snip mark {
+  background: var(--bs-color-on-selected);
+  color: var(--bs-color-state-selected);
+}
+
+.bs-rd-result-clip::before {
+  content: '…';
+  padding-inline: calc(var(--bs-px) * 1);
+}
+
+.bs-rd-results-empty,
+.bs-rd-results-more {
+  margin: 0;
+  padding: calc(var(--bs-px) * 2);
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+.bs-rd-results-more {
+  flex: none;
+  padding-top: calc(var(--bs-px) * 1);
+  box-shadow: inset 0 var(--bs-border-width) 0 var(--bs-color-border);
+}
+
+html[data-style='minimal'] .bs-rd-results {
+  padding: calc(var(--bs-px) * 3);
+  background: var(--bs-color-surface-raised);
+  border: var(--bs-border-width) solid var(--bs-color-border-strong);
+  border-radius: var(--bs-radius-lg);
+  box-shadow: var(--bs-shadow-2);
+}
+
+/*
+ * On a narrow bar the field shortens; the counter word ("matches") is visually removed but stays for screen readers.
+ * The count and three controls stay visible (no clash with the title/back button at 1100 css px and below).
+ */
+@container (max-width: 1100px) {
+  .bs-rd-search-field {
+    width: calc(var(--bs-px) * 66);
+  }
+
+  .bs-rd-search-rest {
+    position: absolute;
+    width: var(--bs-border-width);
+    height: var(--bs-border-width);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@container (max-width: 780px) {
+  .bs-rd-search-field {
+    width: calc(var(--bs-px) * 58);
+  }
+}
+
+@container (max-width: 560px) {
+  .bs-rd-search-field {
+    width: calc(var(--bs-px) * 48);
+  }
+}
+
+/*
+ * While search is open the middle slot (field + three buttons) grows and takes the book title's place: the field narrows by one tier and the right group's
+ * text labels (icon + tooltip stay) are removed earlier. Thresholds were chosen by measurement (real exe, matrix
+ * `reader-search-open`); the tier decision (`toolbarLayoutFor`) does not change, only the visual label is removed in this state.
+ * While search is open the title is removed at every width (no half "Sm…" left; the book name stays in the window title and the panel);
+ * it returns when search closes.
+ */
+.bs-rd-bar[data-search='1'] .bs-rd-t2 {
+  display: none;
+}
+
+.bs-rd-bar[data-search='1'] .bs-rd-title {
+  display: none;
+}
+
+.bs-rd-bar[data-search='1'] .bs-rd-search-field {
+  width: calc(var(--bs-px) * 80);
+}
+
+@container (max-width: 1400px) {
+  .bs-rd-bar[data-search='1'] .bs-rd-g-r .bs-rd-tb-l {
+    display: none;
+  }
+}
+
+@container (max-width: 1100px) {
+  .bs-rd-bar[data-search='1'] .bs-rd-search-field {
+    width: calc(var(--bs-px) * 72);
+  }
+}
+
+@container (max-width: 780px) {
+  .bs-rd-bar[data-search='1'] .bs-rd-search-field {
+    width: calc(var(--bs-px) * 64);
+  }
+
+  /* Smithy: Previous/Next/Close are 18 instead of 20 art pixels (Minimal buttons must stay the same size as their siblings, `icon-size`): at 200% (720 css px) the title was still truncated to "Smoke Bo...". */
+  html[data-style='smithy'] .bs-rd-bar[data-search='1'] .bs-rd-search .bs-rd-tb {
+    min-width: calc(var(--bs-px) * 18);
+    padding: 0 calc(var(--bs-px) * 1);
+  }
+}
+
+@container (max-width: 560px) {
+  .bs-rd-bar[data-search='1'] .bs-rd-search-field {
+    width: calc(var(--bs-px) * 56);
+  }
+}
+
+/*
+ * While the results list is open it can overlap the bookmark ribbon at the page's top-right corner (the search field sits half-width
+ * in the middle slot; in narrow windows and at 1920 width the list covers the ribbon, matrix `rect-overlap`). A covered ribbon could not be clicked
+ * and was invisible anyway, so the ribbon is hidden while the list is open (it returns when the list closes, e.g. on a click on the page).
+ */
+.bs-rd-stage:has(.bs-rd-results) .bs-rd-bmtab {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- Highlight hint without a selection */
+.bs-rd-hint-wrap {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+.bs-rd-hint {
+  position: absolute;
+  top: calc(100% + calc(var(--bs-px) * 2));
+  right: 0;
+  z-index: var(--bs-z-popover);
+  width: max-content;
+  max-width: calc(var(--bs-px) * 110);
+  padding: calc(var(--bs-px) * 2) calc(var(--bs-px) * 3);
+  background: var(--bs-color-surface-raised);
+  color: var(--bs-color-text);
+  box-shadow:
+    0 0 0 var(--bs-border-width) var(--bs-color-shadow),
+    var(--bs-shadow-2);
+  border-radius: var(--bs-radius-sm);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+/* ---------------------------------------------------------------- page note marker */
+/*
+ * The marker sits in the page's top margin: it does not touch the text layer or the
+ * highlight alignment. Target is at least 12 art pixels = 24 css px at 100%.
+ */
+/*
+ * The page note marker sits to the LEFT of the bookmark ribbon (ribbon is 10-28 art pixels from the right; North Star `.rd-pagemark` right: 28).
+ * The earlier right: 2 put the marker on top of the ribbon (matrix `reader-page-note-marker`, `rect-overlap`, 24 cells).
+ */
+.bs-rd-pagemark {
+  position: absolute;
+  top: calc(var(--bs-px) * 2);
+  right: calc(var(--bs-px) * 28);
+  z-index: var(--bs-z-popover);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(var(--bs-px) * 12);
+  min-height: calc(var(--bs-px) * 12);
+  padding: 0;
+  color: var(--bs-color-text);
+  background: var(--bs-color-surface);
+  outline: none;
+  cursor: default;
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+  border-radius: var(--bs-radius-sm);
+}
+
+.bs-rd-pagemark:hover {
+  background: var(--bs-color-state-hover);
+}
+
+.bs-rd-pagemark:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+  z-index: 1;
+}
+
+.bs-rd-pagemark .bs-ic {
+  width: calc(var(--bs-px) * 16);
+  height: calc(var(--bs-px) * 16);
+}
+
+html[data-style='smithy'] .bs-rd-pagemark {
+  min-width: calc(var(--bs-px) * 20);
+  min-height: calc(var(--bs-px) * 20);
+}
+
+/* ---------------------------------------------------------------- page note box */
+.bs-rd-pagenote {
+  position: absolute;
+  top: calc(var(--bs-rd-bar-h) + calc(var(--bs-px) * 4));
+  right: 0;
+  z-index: var(--bs-z-panel);
+}
+
+.bs-rd-pagenote-list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 1);
+}
+
+.bs-rd-pagenote-pick {
+  width: 100%;
+  padding: calc(var(--bs-px) * 2) calc(var(--bs-px) * 3);
+  text-align: left;
+  color: var(--bs-color-text);
+  background: var(--bs-color-surface-inset);
+  outline: none;
+  cursor: default;
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+  border-radius: var(--bs-radius-sm);
+}
+
+.bs-rd-pagenote-pick:hover {
+  background: var(--bs-color-state-hover);
+}
+
+.bs-rd-pagenote-pick:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+
+.bs-rd-cbtn-danger {
+  color: var(--bs-color-danger);
+}
+
+.bs-rd-pagefail {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--bs-px) * 8);
+  z-index: var(--bs-z-popover);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 4);
+  max-width: calc(100% - var(--bs-space-4) * 2);
+  padding: calc(var(--bs-px) * 3) calc(var(--bs-px) * 4);
+  background: var(--bs-color-surface);
+  color: var(--bs-color-text);
+  transform: translateX(-50%);
+  box-shadow:
+    0 0 0 var(--bs-border-width) var(--bs-color-shadow),
+    var(--bs-shadow-2);
+}
+
+.bs-rd-pagefail-text {
+  margin: 0;
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+/* ---------------------------------------------------------------- state layers (loading, error, no book) */
+.bs-rd-veil {
+  position: absolute;
+  inset: 0;
+  z-index: var(--bs-z-panel);
+  display: grid;
+  place-items: center;
+  padding: var(--bs-space-4);
+  background: var(--bs-reader-bg);
+}
+
+.bs-rd-state {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bs-space-2);
+  max-width: calc(var(--bs-px) * 160);
+}
+
+.bs-rd-state-title {
+  margin: 0;
+  color: var(--bs-reader-text);
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-title) / var(--bs-line-height-tight)
+    var(--bs-font-reading);
+}
+
+.bs-rd-state-body {
+  margin: 0;
+  color: var(--bs-reader-muted);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+.bs-rd-state-code {
+  margin: 0;
+  color: var(--bs-reader-muted);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-mono);
+}
+
+/* Card for a book that cannot be opened. One primary action; the technical code is folded under "Technical details". */
+.bs-rd-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--bs-px) * 3);
+  margin-top: calc(var(--bs-px) * 3);
+}
+
+.bs-rd-error-details {
+  margin-top: calc(var(--bs-px) * 2);
+  color: var(--bs-reader-muted);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+.bs-rd-error-details > summary {
+  width: fit-content;
+  padding: calc(var(--bs-px) * 1) 0;
+  cursor: default;
+}
+
+.bs-rd-error-details > summary:focus-visible {
+  outline: none;
+  box-shadow: var(--bs-focus-ring);
+}
+
+.bs-rd-error-details .bs-rd-state-code {
+  margin-top: calc(var(--bs-px) * 1);
+}
+
+.bs-rd-skeleton {
+  width: min(68%, calc(var(--bs-px) * 150));
+  aspect-ratio: 3 / 4;
+  background: repeating-conic-gradient(
+      var(--bs-color-surface-inset) 0 25%,
+      var(--bs-color-state-hover) 0 50%
+    )
+    0 0 / calc(var(--bs-px) * 4) calc(var(--bs-px) * 4);
+  box-shadow: var(--bs-shadow-cover);
+  animation: bs-rd-skeleton calc(var(--bs-motion-slow) * 5) steps(2, end) infinite;
+}
+
+@keyframes bs-rd-skeleton {
+  to {
+    background-position: calc(var(--bs-px) * 4) 0;
+  }
+}
+
+/*
+ * Mock (design preview) page: placeholder text that shows the reader shell
+ * when there is no real file. Rendered nowhere except with `?mock=1`.
+ */
+.bs-rd-mockpage {
+  position: absolute;
+  inset: calc(var(--bs-px) * 12) calc(var(--bs-px) * var(--bs-rd-padx));
+  /*
+   * At a 200% font scale the sample passage does not fit the fixed page; instead of clipping,
+   * it scrolls inside the page (the real PDF surface is separate, in `bs-rd-page-host`).
+   */
+  overflow-x: hidden;
+  overflow-y: auto;
+  color: var(--bs-reader-text);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-reading) / var(--bs-line-height-reading)
+    var(--bs-font-reading);
+}
+
+.bs-rd-mockpage h2 {
+  margin: 0 0 calc(var(--bs-px) * 6);
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-title) / var(--bs-line-height-tight)
+    var(--bs-font-reading);
+  text-align: center;
+}
+
+.bs-rd-mockpage p {
+  margin: 0 0 calc(var(--bs-px) * 4);
+  text-indent: 1.4em;
+}
+
+.bs-rd-mockpage p + p {
+  margin-top: 0;
+}
+
+.bs-rd-badge {
+  display: inline-flex;
+  margin-inline-start: calc(var(--bs-px) * 2);
+  align-items: center;
+  height: calc(var(--bs-px) * 9);
+  padding: 0 calc(var(--bs-px) * 3);
+  background: var(--bs-color-info-soft);
+  color: var(--bs-color-text);
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- accessibility */
+@media (forced-colors: active) {
+  .bs-rd-tb,
+  .bs-rd-cbtn,
+  .bs-rd-pgin,
+  .bs-rd-search,
+  .bs-rd-search-input,
+  .bs-rd-note-input,
+  .bs-rd-pagenote,
+  .bs-rd-pagenote-text,
+  .bs-rd-pagenote-pick,
+  .bs-rd-pagemark,
+  .bs-rd-hint,
+  .bs-rd-sheet {
+    outline: var(--bs-border-width) solid CanvasText;
+    outline-offset: calc(var(--bs-border-width) * -1);
+  }
+}
+
+/* ---------------------------------------------------------------- ambience and focus timer */
+.bs-amb-pop,
+.bs-focus-pop {
+  width: calc(var(--bs-px) * 150);
+}
+
+/*
+ * Status chips are in a portal with fixed position: they stay visible even when the quiet-reading
+ * bar retracts (smoke steps 64/65 contract). The focus chip sits on top, the ambience chip
+ * at the bottom; they do not collide when both are open.
+ */
+.bs-rd-status {
+  position: fixed;
+  right: calc(var(--bs-px) * 4);
+  z-index: var(--bs-z-popover);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 2);
+  max-width: calc(100% - calc(var(--bs-px) * 8));
+}
+
+.bs-rd-status-focus {
+  top: calc(var(--bs-px) * 30);
+}
+
+.bs-rd-status-amb {
+  top: calc(var(--bs-px) * 52);
+}
+
+.bs-amb-chip,
+.bs-focus-clock,
+.bs-focus-end {
+  display: inline-flex;
+  align-items: center;
+  min-height: calc(var(--bs-px) * 14);
+  padding: 0 calc(var(--bs-px) * 3);
+  background: var(--bs-color-surface-raised);
+  color: var(--bs-color-text);
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+  border-radius: var(--bs-radius-sm);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+}
+
+.bs-amb-chip,
+.bs-focus-end {
+  cursor: default;
+}
+
+.bs-amb-chip:hover,
+.bs-focus-end:hover {
+  background: var(--bs-color-state-hover);
+}
+
+.bs-amb-chip:focus-visible,
+.bs-focus-end:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+
+.bs-focus-clock {
+  font-variant-numeric: tabular-nums;
+}
+
+/* A short confirmation that appears only inside the popover when sound turns on; no persistent box outside. */
+.bs-amb-confirm {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--bs-px) * 2);
+  margin: calc(var(--bs-px) * 2) 0 0;
+  padding: calc(var(--bs-px) * 1) calc(var(--bs-px) * 2);
+  background: var(--bs-color-surface-inset);
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+.bs-amb-confirm-t {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bs-amb-confirm-x {
+  flex: none;
+  width: calc(var(--bs-px) * 12);
+  height: calc(var(--bs-px) * 12);
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+}
+
+/* Calm end summary (no line ruler/curtain; summary only). */
+.bs-rd-summary {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--bs-px) * 20);
+  transform: translateX(-50%);
+  z-index: var(--bs-z-panel);
+  width: calc(var(--bs-px) * 150);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--bs-px) * 4);
+  text-align: center;
+  background: var(--bs-color-surface);
+  color: var(--bs-color-text);
+}
+
+.bs-rd-summary-title {
+  font: var(--bs-font-display-weight) var(--bs-font-size-pixel-1) / 1 var(--bs-font-display);
+  letter-spacing: var(--bs-font-display-tracking);
+}
+
+.bs-rd-summary-line {
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+/* ---------------------------------------------------------------- side panel */
+/*
+ * Right column: tabs are icon-only, the name is in `title` + hidden text. Only
+ * --bs-* tokens; sizes use calc(var(--bs-px) * n).
+ */
+.bs-rd-panelhost {
+  grid-area: panel;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+.bs-rd-panelhost[hidden] {
+  display: none;
+}
+
+/*
+ * Side panel: inner padding between the frame and the content; the minimal style zeroes the `.bs-panel`
+ * padding, so it is given separately.
+ */
+.bs-rd-panel,
+html[data-style='minimal'] .bs-rd-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  gap: calc(var(--bs-px) * 4);
+  padding: calc(var(--bs-px) * 8);
+  background: var(--bs-color-surface);
+  color: var(--bs-color-text);
+}
+
+.bs-rd-phead {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 2);
+  flex: none;
+  padding-bottom: calc(var(--bs-px) * 3);
+  border-bottom: var(--bs-border-width) solid var(--bs-color-border);
+}
+
+.bs-rd-tabs {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: calc(var(--bs-px) * 1);
+}
+
+.bs-rd-tab {
+  --bs-9: none;
+  --s: 3;
+  --e: 6;
+  --f: 6;
+  position: relative;
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(var(--bs-px) * 18);
+  height: calc(var(--bs-px) * 18);
+  padding: 0 calc(var(--bs-px) * 3);
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  outline: none;
+  cursor: default;
+  white-space: nowrap;
+  border-radius: var(--bs-radius-sm);
+}
+
+.bs-rd-tab:hover {
+  background: var(--bs-color-state-hover);
+  color: var(--bs-color-text);
+}
+
+.bs-rd-tab[aria-selected='true'] {
+  background: var(--bs-color-state-selected);
+  color: var(--bs-color-on-selected);
+  font-weight: var(--bs-font-weight-semibold);
+  box-shadow: inset 0 calc(var(--bs-px) * -2) 0 var(--bs-color-marker);
+}
+
+.bs-rd-tab .bs-ic {
+  width: calc(var(--bs-px) * 16);
+  height: calc(var(--bs-px) * 16);
+}
+
+.bs-rd-visually-hidden {
+  position: absolute;
+  width: var(--bs-border-width);
+  height: var(--bs-border-width);
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.bs-rd-pclose {
+  --bs-9: none;
+  --s: 3;
+  --e: 6;
+  --f: 6;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: calc(var(--bs-px) * 16);
+  height: calc(var(--bs-px) * 16);
+  color: var(--bs-color-text-secondary);
+  outline: none;
+  cursor: default;
+  border-radius: var(--bs-radius-sm);
+}
+
+.bs-rd-pclose:hover {
+  background: var(--bs-color-state-hover);
+  color: var(--bs-color-text);
+}
+
+.bs-rd-pclose .bs-ic {
+  width: calc(var(--bs-px) * 16);
+  height: calc(var(--bs-px) * 16);
+}
+
+.bs-rd-pclose:focus-visible,
+.bs-rd-tab:focus-visible,
+.bs-rd-pnl-item:focus-visible,
+.bs-rd-pnl-del:focus-visible,
+.bs-rd-pnl-add:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+  position: relative;
+  z-index: 1;
+}
+
+.bs-rd-pbody {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding-inline-end: calc(var(--bs-px) * 1);
+}
+
+.bs-rd-pframe {
+  /* Minimal: no extra container (children join the panel's flow); the Smithy block is below. */
+  display: contents;
+}
+
+.bs-rd-ph {
+  margin: calc(var(--bs-px) * 4) 0 calc(var(--bs-px) * 2);
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  letter-spacing: var(--bs-tracking-label);
+}
+
+.bs-rd-ph:first-child {
+  margin-top: 0;
+}
+
+/*
+ * Bookmarks: separator between the single action button at the top and the list. It resolves the
+ * double-view confusion: action on top, the full titled list below.
+ */
+.bs-rd-pnl-sep {
+  height: var(--bs-border-width);
+  margin: calc(var(--bs-px) * 4) 0 calc(var(--bs-px) * 2);
+  background: var(--bs-color-border);
+}
+
+.bs-rd-pnl-sep + .bs-rd-ph {
+  margin-top: 0;
+}
+
+.bs-rd-pnl-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bs-rd-pnl-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 2);
+}
+
+.bs-rd-pnl-row .bs-rd-pnl-item {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.bs-rd-pnl-item {
+  --bs-9: none;
+  --s: 3;
+  --e: 6;
+  --f: 6;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 2);
+  width: 100%;
+  min-height: calc(var(--bs-px) * 18);
+  padding: calc(var(--bs-px) * 2) calc(var(--bs-px) * 3);
+  text-align: start;
+  color: var(--bs-color-text);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+  outline: none;
+  cursor: default;
+  border-radius: var(--bs-radius-sm);
+}
+
+.bs-rd-pnl-item:hover {
+  background: var(--bs-color-state-hover);
+}
+
+.bs-rd-pnl-item[aria-current='true'] {
+  background: var(--bs-color-state-selected);
+  color: var(--bs-color-on-selected);
+}
+
+.bs-rd-pnl-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bs-rd-pnl-page {
+  flex: none;
+  color: var(--bs-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.bs-rd-pnl-item[aria-current='true'] .bs-rd-pnl-page {
+  color: var(--bs-color-on-selected);
+}
+
+.bs-rd-pnl-sub {
+  margin-inline-start: calc(var(--bs-px) * 6);
+}
+
+.bs-rd-pnl-del {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: calc(var(--bs-px) * 16);
+  height: calc(var(--bs-px) * 16);
+  color: var(--bs-color-text-secondary);
+  outline: none;
+  cursor: default;
+  border-radius: var(--bs-radius-sm);
+}
+
+.bs-rd-pnl-del:hover {
+  background: var(--bs-color-state-hover);
+  color: var(--bs-color-text);
+}
+
+.bs-rd-pnl-del .bs-ic {
+  width: calc(var(--bs-px) * 16);
+  height: calc(var(--bs-px) * 16);
+}
+
+.bs-rd-pnl-add {
+  --bs-9: none;
+  --s: 3;
+  --e: 6;
+  --f: 6;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 2);
+  width: 100%;
+  min-width: 0;
+  min-height: calc(var(--bs-px) * 18);
+  margin-bottom: calc(var(--bs-px) * 3);
+  padding: 0 calc(var(--bs-px) * 3);
+  color: var(--bs-color-text);
+  background: var(--bs-color-surface-inset);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  outline: none;
+  cursor: default;
+  border-radius: var(--bs-radius-sm);
+}
+
+.bs-rd-pnl-add > span {
+  min-width: 0;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.bs-rd-pnl-add:hover {
+  background: var(--bs-color-state-hover);
+}
+
+.bs-rd-pnl-add[aria-pressed='true'] {
+  background: var(--bs-color-state-selected);
+  color: var(--bs-color-on-selected);
+}
+
+/*
+ * The icon box must not be smaller than the glyph box: `.bs-pix` 12 art + 2+2 art
+ * margin = 16 art. In a 10-art box the glyph overflowed and overlapped the label.
+ */
+.bs-rd-pnl-add .bs-ic {
+  flex: none;
+  width: calc(var(--bs-px) * 16);
+  height: calc(var(--bs-px) * 16);
+}
+
+.bs-rd-pnl-note {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--bs-px) * 1);
+}
+
+.bs-rd-pnl-quote {
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+  overflow-wrap: break-word;
+}
+
+.bs-rd-pnl-note-text {
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+/* Empty states: short, centered, guiding text in the body. */
+.bs-rd-pnl-empty,
+.bs-rd-pnl-hint {
+  max-width: calc(var(--bs-px) * 108);
+  margin: calc(var(--bs-px) * 2) auto calc(var(--bs-px) * 3);
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+  text-align: center;
+}
+
+.bs-rd-pnl-empty:first-child {
+  margin-top: calc(var(--bs-px) * 12);
+}
+
+/*
+ * While the Apprentice tab is visible (five tabs) the Smithy panel is 150 art pixels at every tier: 5 plaques x
+ * 21.6 + separators + close = 134 art pixels of inner width (150 - 2 x 8 padding). With four tabs the existing
+ * tiered 150/130/140 values are kept (the page column does not narrow needlessly). Minimal never changes.
+ */
+html[data-style='smithy'] .bs-rd[data-panel-open='1'][data-panel-wide='1'] {
+  --bs-rd-panel-w: calc(var(--bs-px) * 150);
+}
+
+/*
+ * Smithy panel body. The outer frame (`.bs-panel`) sits on a leather texture;
+ * tabs are `label` plaques (selected = `btn`), the body reads inside parchment (night: leather) + a stitch ring,
+ * the row separator is a stitch strip, the selected row is a `btn` plate, section headings use the pixel-1 token. Minimal
+ * is unchanged: `.bs-rd-pframe` is `display: contents` in Minimal and all plaque layers are hidden.
+ */
+html[data-style='smithy'] .bs-rd-panel {
+  gap: calc(var(--bs-px) * 3);
+  padding: calc(var(--bs-px) * 8) calc(var(--bs-px) * 8) calc(var(--bs-px) * 9);
+  background-color: var(--bs-color-surface);
+  background-image: var(--bs-art-leather);
+  background-size: calc(var(--bs-px) * 32) calc(var(--bs-px) * 32);
+  background-repeat: repeat;
+}
+
+html[data-style='smithy'] .bs-rd-phead {
+  gap: calc(var(--bs-px) * 2);
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+html[data-style='smithy'] .bs-rd-tabs {
+  gap: calc(var(--bs-px) * 1);
+}
+
+html[data-style='smithy'] .bs-rd-tab {
+  height: calc(var(--bs-px) * 22);
+  min-width: calc(var(--bs-px) * 20);
+  padding: 0;
+  border-radius: 0;
+  --bs-9: var(--bs-art-label);
+}
+
+html[data-style='smithy'] .bs-rd-tab:hover,
+html[data-style='smithy'] .bs-rd-tab[aria-selected='false']:hover {
+  background: none;
+  --bs-9: var(--bs-art-label-hover);
+}
+
+html[data-style='smithy'] .bs-rd-tab[aria-selected='true'] {
+  background: none;
+  box-shadow: none;
+  --bs-9: var(--bs-art-btn);
+  --s: 4;
+  --e: 8;
+  --f: 14;
+  color: var(--bs-color-on-accent);
+}
+
+html[data-style='smithy'] .bs-rd-tab[aria-selected='true']:hover {
+  --bs-9: var(--bs-art-btn-hover);
+}
+
+html[data-style='smithy'] .bs-rd-pclose {
+  width: calc(var(--bs-px) * 20);
+  height: calc(var(--bs-px) * 22);
+  border-radius: 0;
+}
+
+html[data-style='smithy'] .bs-rd-pclose:hover {
+  background: none;
+  --bs-9: var(--bs-art-label-hover);
+}
+
+/* Body container: parchment (day) / leather (night) texture + stitch ring + dark outer line. */
+html[data-style='smithy'] .bs-rd-pframe {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--bs-px) * 5) calc(var(--bs-px) * 4) calc(var(--bs-px) * 5)
+    calc(var(--bs-px) * 5);
+  background-color: var(--bs-color-surface);
+  background-image: var(--bs-art-parch);
+  background-size: calc(var(--bs-px) * 36) calc(var(--bs-px) * 36);
+  background-repeat: repeat;
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+}
+
+html[data-theme='smithy-night'] .bs-rd-pframe {
+  background-image: var(--bs-art-leather);
+  background-size: calc(var(--bs-px) * 32) calc(var(--bs-px) * 32);
+}
+
+html[data-style='smithy'] .bs-rd-pbody {
+  padding-inline-end: calc(var(--bs-px) * 1);
+}
+
+html[data-style='smithy'] .bs-rd-ph {
+  margin: calc(var(--bs-px) * 1) 0 calc(var(--bs-px) * 3);
+  color: var(--bs-color-accent-text);
+  font: var(--bs-font-display-weight) var(--bs-font-size-pixel-1) / 1 var(--bs-font-display);
+  letter-spacing: 0;
+}
+
+html[data-style='smithy'] .bs-rd-pnl-sep {
+  height: calc(var(--bs-px) * 2);
+  margin: calc(var(--bs-px) * 3) 0;
+  background: var(--bs-art-stitch-h) repeat-x left center / calc(var(--bs-px) * 8)
+    calc(var(--bs-px) * 2);
+}
+
+html[data-style='smithy'] .bs-rd-pnl-list > li {
+  position: relative;
+  padding-bottom: calc(var(--bs-px) * 3);
+}
+
+html[data-style='smithy'] .bs-rd-pnl-list > li + li {
+  padding-top: calc(var(--bs-px) * 1);
+}
+
+html[data-style='smithy'] .bs-rd-pnl-list > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset: auto calc(var(--bs-px) * 2) 0;
+  height: calc(var(--bs-px) * 2);
+  background: var(--bs-art-stitch-h) repeat-x left center / calc(var(--bs-px) * 8)
+    calc(var(--bs-px) * 2);
+  pointer-events: none;
+}
+
+html[data-style='smithy'] .bs-rd-pnl-sub > .bs-rd-pnl-list > li {
+  padding-bottom: calc(var(--bs-px) * 2);
+}
+
+html[data-style='smithy'] .bs-rd-pnl-item {
+  min-height: calc(var(--bs-px) * 20);
+  padding: calc(var(--bs-px) * 2) calc(var(--bs-px) * 4);
+  border-radius: 0;
+}
+
+html[data-style='smithy'] .bs-rd-pnl-item:hover {
+  background: none;
+  --bs-9: var(--bs-art-label-hover);
+}
+
+html[data-style='smithy'] .bs-rd-pnl-item[aria-current='true'] {
+  background: none;
+  --bs-9: var(--bs-art-btn);
+  --s: 4;
+  --e: 8;
+  --f: 14;
+  color: var(--bs-color-on-accent);
+}
+
+html[data-style='smithy'] .bs-rd-pnl-item[aria-current='true']:hover {
+  --bs-9: var(--bs-art-btn-hover);
+}
+
+html[data-style='smithy'] .bs-rd-pnl-item[aria-current='true'] .bs-rd-pnl-page {
+  color: var(--bs-color-on-accent);
+}
+
+html[data-style='smithy'] .bs-rd-pnl-del {
+  width: calc(var(--bs-px) * 20);
+  height: calc(var(--bs-px) * 20);
+  border-radius: 0;
+}
+
+/* The delete mark is a red X on every row: dim at rest, full on hover. */
+html[data-style='smithy'] .bs-rd-pnl-del .bs-ic {
+  opacity: 0.6;
+}
+
+html[data-style='smithy'] .bs-rd-pnl-del:hover .bs-ic,
+html[data-style='smithy'] .bs-rd-pnl-del:focus-visible .bs-ic {
+  opacity: 1;
+}
+
+html[data-style='smithy'] .bs-rd-pnl-add {
+  --bs-9: var(--bs-art-label);
+  min-height: calc(var(--bs-px) * 22);
+  padding: 0 calc(var(--bs-px) * 4);
+  border-radius: 0;
+  background: none;
+  margin-bottom: 0;
+}
+
+html[data-style='smithy'] .bs-rd-pnl-add:hover {
+  background: none;
+  --bs-9: var(--bs-art-label-hover);
+}
+
+html[data-style='smithy'] .bs-rd-pnl-add[aria-pressed='true'] {
+  background: none;
+  --bs-9: var(--bs-art-btn);
+  --s: 4;
+  --e: 8;
+  --f: 14;
+  color: var(--bs-color-on-accent);
+}
+
+/*
+ * Minimal: the panel look stays as is; only thin 1-pixel dividers are added: the panel's left edge (separates it from the reading surface) and between list rows.
+ */
+html[data-style='minimal'] .bs-rd-panel {
+  border-inline-start: var(--bs-border-width) solid var(--bs-color-border);
+}
+
+html[data-style='minimal'] .bs-rd-pnl-list > li + li {
+  border-top: var(--bs-border-width) solid var(--bs-color-border);
+}
+
+/* Thumbnail row (absolutely positioned, virtualized): same plaque language; the selected row is `btn`. */
+html[data-style='smithy'] .bs-rd-thumb {
+  --bs-9: none;
+  --s: 3;
+  --e: 6;
+  --f: 6;
+  isolation: isolate;
+  border-radius: 0;
+  padding: calc(var(--bs-px) * 2) calc(var(--bs-px) * 4);
+}
+
+html[data-style='smithy'] .bs-rd-thumb:hover {
+  background: none;
+  --bs-9: var(--bs-art-label-hover);
+}
+
+html[data-style='smithy'] .bs-rd-thumb[aria-current='true'] {
+  background: none;
+  --bs-9: var(--bs-art-btn);
+  --s: 4;
+  --e: 8;
+  --f: 14;
+  color: var(--bs-color-on-accent);
+}
+
+/* Empty state: 80×80 sprite + guiding text, both centered (same language as the Notes screen). */
+.bs-rd-pnl-emptyblk {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--bs-px) * 2);
+  margin-top: calc(var(--bs-px) * 4);
+}
+
+.bs-rd-pnl-emptyblk .bs-rd-pnl-empty,
+.bs-rd-pnl-emptyblk .bs-rd-pnl-empty:first-child {
+  margin-top: 0;
+}
+
+html[data-style='minimal'] .bs-rd-pnl-emptyblk .bs-empty-sprite {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- bookmark ribbon */
+.bs-rd-bmtab {
+  position: absolute;
+  top: calc(var(--bs-px) * -1);
+  right: calc(var(--bs-px) * 10);
+  z-index: var(--bs-z-popover);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: calc(var(--bs-px) * 14);
+  height: calc(var(--bs-px) * 24);
+  padding: 0;
+  outline: none;
+  cursor: default;
+  transition: opacity var(--bs-motion-slow) var(--bs-ease-standard);
+}
+
+.bs-rd-ribbon {
+  display: block;
+  width: calc(var(--bs-px) * 7);
+  height: calc(var(--bs-px) * 8);
+  /*
+   * The ribbon sits on top of the reading page: its color comes from the reading theme, not the app theme (on a Minimal light + Dark/Lantern
+   * page the app's secondary text was left at 1.8:1, matrix); faded text / background is >= 4.5 in every reading theme (check-contrast).
+   */
+  background: var(--bs-reader-muted);
+  /* 0.6 opacity pushed the thin Minimal glyph below 3:1: dimness is conveyed by height (8 -> 12 -> 16), not color. */
+  opacity: 0.85;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+  transition:
+    height var(--bs-motion-fast) var(--bs-ease-standard),
+    opacity var(--bs-motion-fast) var(--bs-ease-standard),
+    background var(--bs-motion-fast) var(--bs-ease-standard);
+}
+
+.bs-rd-bmtab:hover .bs-rd-ribbon,
+.bs-rd-bmtab:focus-visible .bs-rd-ribbon {
+  height: calc(var(--bs-px) * 12);
+  opacity: 1;
+  background: var(--bs-reader-link);
+}
+
+.bs-rd-bmtab:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+
+.bs-rd-bmtab[aria-pressed='true'] .bs-rd-ribbon {
+  height: calc(var(--bs-px) * 16);
+  opacity: 1;
+  background: var(--bs-reader-link);
+}
+
+.bs-rd[data-quiet='1'] .bs-rd-bmtab[aria-pressed='false']:not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/*
+ * In Smithy the page-corner ribbon is the same 16×16 sprite as the sidebar bookmark
+ * (`icon-markline`): as the box height grows more of the ribbon shows (8 / 12 / 16 art
+ * pixels: clasp + tip at rest, forked tail when pressed). Minimal keeps its `clip-path` shape.
+ */
+html[data-style='smithy'] .bs-rd-ribbon {
+  width: calc(var(--bs-px) * 16);
+  background: var(--bs-art-icon-markline) no-repeat center calc(var(--bs-px) * -2) /
+    calc(var(--bs-px) * 16) calc(var(--bs-px) * 16);
+  clip-path: none;
+  /* 0.85 dropped the ribbon/background contrast to 2.95:1 on a dark night page (matrix, real exe): full opacity. */
+  opacity: 1;
+}
+
+html[data-style='smithy'] .bs-rd-bmtab {
+  width: calc(var(--bs-px) * 18);
+}
+
+html[data-style='smithy'] .bs-rd-bmtab:hover .bs-rd-ribbon,
+html[data-style='smithy'] .bs-rd-bmtab:focus-visible .bs-rd-ribbon,
+html[data-style='smithy'] .bs-rd-bmtab[aria-pressed='true'] .bs-rd-ribbon {
+  background: var(--bs-art-icon-markline) no-repeat center calc(var(--bs-px) * -2) /
+    calc(var(--bs-px) * 16) calc(var(--bs-px) * 16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bs-rd-bmtab,
+  .bs-rd-ribbon {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------- shortcut help */
+.bs-dialog.bs-rd-helpdlg {
+  max-width: calc(var(--bs-px) * 330);
+  width: min(calc(100vw - var(--bs-space-16)), calc(var(--bs-px) * 330));
+  container-type: inline-size;
+}
+
+/*
+ * Body inner padding: chips stay inside the frame; a stable gutter is reserved so the
+ * scrollbar does not clip the content.
+ */
+.bs-rd-helpdlg .bs-dialog-b {
+  max-height: calc(100vh - calc(var(--bs-px) * 96));
+  overflow: auto;
+  scrollbar-gutter: stable;
+  padding-inline: calc(var(--bs-px) * 1);
+  padding-bottom: calc(var(--bs-px) * 3);
+  color: var(--bs-color-text);
+}
+
+.bs-rd-helpnote {
+  margin: 0 0 calc(var(--bs-px) * 4);
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+/* Single-key shortcuts switch (WCAG 2.1.4): description on the left, switch on the right; stacked in a narrow dialog. */
+.bs-rd-singlekeys {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: calc(var(--bs-px) * 6);
+  margin: 0 0 calc(var(--bs-px) * 4);
+  padding: calc(var(--bs-px) * 3) 0;
+  border-top: var(--bs-border-width) solid var(--bs-color-border);
+  border-bottom: var(--bs-border-width) solid var(--bs-color-border);
+}
+
+.bs-rd-singlekeys-t {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 1);
+  min-width: 0;
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+.bs-rd-singlekeys-t .bs-rd-helpnote {
+  margin: 0;
+}
+
+@container (max-width: 24rem) {
+  .bs-rd-singlekeys {
+    flex-direction: column;
+  }
+}
+
+.bs-rd-keygroups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: calc(var(--bs-px) * 5) calc(var(--bs-px) * 10);
+  margin: calc(var(--bs-px) * 4) 0;
+}
+
+.bs-rd-keycol {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 5);
+  min-width: 0;
+}
+
+/*
+ * Each column can shrink to its own width: the min-content width overflowed the dialog
+ * on the right.
+ */
+.bs-rd-kg {
+  min-width: 0;
+}
+
+.bs-rd-kgh {
+  margin: 0 0 calc(var(--bs-px) * 2);
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  letter-spacing: var(--bs-tracking-label);
+}
+
+.bs-rd-keys {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 3);
+  min-width: 0;
+  margin: 0;
+  color: var(--bs-color-text);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+/* Label and chips are on the same row; when the row narrows the chips wrap instead of overflowing. */
+.bs-rd-keyrow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: calc(var(--bs-px) * 6);
+  min-width: 0;
+}
+
+.bs-rd-keys dt {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bs-rd-keys dd {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: calc(var(--bs-px) * 1);
+  min-width: 0;
+  margin: 0;
+}
+
+/* Chips are not clipped: in a narrow column the text wraps inside the chip and the chip fits the column. */
+.bs-rd-keys kbd {
+  max-width: 100%;
+  padding: calc(var(--bs-px) * 1) calc(var(--bs-px) * 3);
+  background: var(--bs-color-surface-inset);
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-border-strong);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* In a narrow dialog the two columns collapse into one (container = dialog width). */
+@container (max-width: 34rem) {
+  .bs-rd-keygroups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bs-rd-keys dd {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 35rem) {
+  .bs-rd-keygroups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bs-rd-keys dd {
+    justify-content: flex-start;
+  }
+}
+
+/* ---------------------------------------------------------------- View popover */
+/* Below the View button; height is limited to the area under the bar, and the body scrolls. */
+/*
+ * Body inner padding: at least 8 css px between the frame (`.bs-panel`) and the content.
+ * The minimal style zeroes the `.bs-panel`/`.bs-pop` padding; it is given again here.
+ */
+.bs-pop.bs-rd-viewpop,
+html[data-style='minimal'] .bs-pop.bs-rd-viewpop {
+  width: calc(var(--bs-px) * 176);
+  max-width: calc(100vw - var(--bs-space-8));
+  max-height: calc(100vh - calc(var(--bs-px) * 4));
+  overflow: auto;
+  padding: calc(var(--bs-px) * 8);
+}
+
+/*
+ * The body carries its own class so the button's label (`.bs-rd-look` in the toolbar) is not
+ * confused with this body; otherwise the vertical column layout would break the View label.
+ */
+/*
+ * Outer paper: stitch ring and inner padding are fixed; scrolling is in the inner container. That way the last section's
+ * bottom edge does not cross the paper's inner boundary (the stitch) and the stitch does not move with scrolling.
+ */
+.bs-rd-lookbody {
+  display: flex;
+  flex-direction: column;
+}
+
+.bs-rd-lookscroll {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 6);
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-inline-end: calc(var(--bs-px) * 3);
+  padding-bottom: calc(var(--bs-px) * 3);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.bs-rd-look-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--bs-px) * 3);
+}
+
+.bs-rd-look-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--bs-px) * 2);
+  padding: calc(var(--bs-px) * 3) calc(var(--bs-px) * 2);
+  color: var(--bs-color-text);
+  background: var(--bs-color-surface-raised);
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-border-strong);
+  border-radius: var(--bs-radius-sm);
+  outline: none;
+  cursor: default;
+}
+
+/* Spread cannot be drawn in this format (reflowable text): the card is dimmed and the hint says why. */
+.bs-rd-look-card[data-unavailable] {
+  color: var(--bs-color-text-faint);
+  opacity: 0.55;
+}
+
+.bs-rd-look-card[aria-checked='true'] {
+  background: var(--bs-color-state-selected);
+  color: var(--bs-color-on-selected);
+  box-shadow: 0 0 0 calc(var(--bs-px) * 2) var(--bs-color-marker);
+}
+
+.bs-rd-look-card:focus-visible,
+.bs-rd-look-theme:focus-visible,
+.bs-rd-look-fit .bs-chip:focus-visible,
+.bs-rd-look-wheel .bs-chip:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+  position: relative;
+  z-index: 1;
+}
+
+/*
+ * Wheel options are radios (`aria-checked`), so the selected state is not bound to the chip's
+ * `aria-pressed` rule; the same look is given here.
+ */
+.bs-rd-look-wheel .bs-chip[aria-checked='true'] {
+  background: var(--bs-color-state-selected);
+  box-shadow:
+    inset 0 var(--bs-border-width) 0 var(--bs-color-border),
+    inset 0 calc(var(--bs-px) * -2) 0 var(--bs-color-marker);
+  color: var(--bs-color-on-selected);
+  font-weight: var(--bs-font-weight-semibold);
+}
+
+.bs-rd-look-wheel .bs-chip[aria-checked='true']:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+
+/* Minimal selected state: shared wash + mark (shell.css `--bs-sel-*`); the card's 2-pixel marker ring stays. */
+html[data-style='minimal'] .bs-rd-look-card[aria-checked='true'],
+html[data-style='minimal'] .bs-rd-look-wheel .bs-chip[aria-checked='true'] {
+  background: var(--bs-sel-wash);
+}
+
+.bs-rd-look-glyph {
+  width: calc(var(--bs-px) * 12);
+  height: calc(var(--bs-px) * 12);
+  fill: currentColor;
+  stroke: none;
+  shape-rendering: crispEdges;
+}
+
+.bs-rd-look-card-n {
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  text-align: center;
+}
+
+.bs-rd-look-fit,
+.bs-rd-look-wheel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--bs-px) * 1);
+  margin-bottom: calc(var(--bs-px) * 2);
+}
+
+/*
+ * The font size row stays on one line; the slider takes the remaining width.
+ * The percent label sits next to the slider, and the increase/decrease buttons are at the ends.
+ */
+.bs-rd-look-font {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: calc(var(--bs-px) * 2);
+}
+
+.bs-rd-look-font .bs-slider {
+  flex: 1 1 auto;
+}
+
+.bs-rd-look-fontvalue {
+  flex: none;
+  min-width: calc(var(--bs-px) * 20);
+  padding-inline-end: calc(var(--bs-px) * 1);
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Line glyphs (+, −) are drawn with a stroke, not a fill; otherwise zero-area
+ * paths are invisible (handle/control not visible).
+ */
+.bs-rd-look-glyph-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--bs-border-width);
+  stroke-linecap: square;
+}
+
+.bs-rd-look-themes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--bs-px) * 2);
+}
+
+.bs-rd-look-theme {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--bs-px) * 1);
+  padding: calc(var(--bs-px) * 2) calc(var(--bs-px) * 1);
+  background: var(--bs-reader-bg);
+  color: var(--bs-reader-text);
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-border-strong);
+  border-radius: var(--bs-radius-sm);
+  outline: none;
+  cursor: default;
+}
+
+.bs-rd-look-theme[aria-checked='true'] {
+  box-shadow: 0 0 0 calc(var(--bs-px) * 2) var(--bs-color-marker);
+}
+
+.bs-rd-look-theme-a {
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-title) / var(--bs-line-height-tight)
+    var(--bs-font-reading);
+}
+
+.bs-rd-look-theme-n {
+  color: var(--bs-reader-text);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  text-align: center;
+}
+
+.bs-rd-look-switchrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--bs-px) * 3);
+  min-height: calc(var(--bs-px) * 14);
+}
+
+.bs-rd-look-switchlabel {
+  min-width: 0;
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui) / var(--bs-line-height-tight)
+    var(--bs-font-ui);
+}
+
+/* The description sits under the switch, indented from the label. */
+.bs-rd-look-hint {
+  margin: calc(var(--bs-px) * 1) 0 0 calc(var(--bs-px) * 2);
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+/*
+ * View popover, Smithy language. The body is parchment (night: leather) paper + stitch ring
+ * (same paper as the note editor); section headings are pixel-1 + an ember bead; options are `label` plaques, the selected
+ * option is a `btn` plaque. Zoom is a single control: fit modes + (−, value, +) steps. The scrolling area
+ * is the body, not the outer frame (so the frame ::after does not scroll away). Minimal: the current flat look; size/alignment
+ * only.
+ */
+.bs-pop.bs-rd-viewpop,
+html[data-style='minimal'] .bs-pop.bs-rd-viewpop {
+  overflow: visible;
+}
+
+.bs-rd-lookbody {
+  position: relative;
+  isolation: isolate;
+  /*
+   * The popover is rendered OUTSIDE the reader root (portal): `--bs-rd-bar-h` was undefined there, `calc()` was treated as invalid
+   * and max-height became `none`; the body grew to 1,139 css px and on a 900 px screen the settings at the bottom (reading theme, wheel)
+   * became unreachable. The popover is 4 css px from the top with a 28 css px frame allowance: 18 art pixels.
+   */
+  max-height: calc(100vh - calc(var(--bs-px) * 18));
+  overflow: hidden;
+}
+
+.bs-rd-look-sep {
+  height: var(--bs-border-width);
+  background: var(--bs-color-border);
+}
+
+.bs-rd-viewpop .bs-pn {
+  color: var(--bs-color-text-secondary);
+}
+
+.bs-rd-look-fit .bs-rd-look-opt {
+  flex: 1 1 0;
+  justify-content: center;
+  min-width: 0;
+  height: calc(var(--bs-px) * 18);
+}
+
+.bs-rd-look-stepper {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 2);
+}
+
+.bs-rd-look-step {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: calc(var(--bs-px) * 22);
+  height: calc(var(--bs-px) * 20);
+  padding: 0;
+  background: var(--bs-color-surface);
+  box-shadow: inset 0 calc(var(--bs-px) * -1) 0 var(--bs-color-border);
+  color: var(--bs-color-text);
+  outline: none;
+  cursor: default;
+}
+
+.bs-rd-look-step:hover {
+  background: var(--bs-color-state-hover);
+}
+
+.bs-rd-look-step:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+  position: relative;
+  z-index: 1;
+}
+
+.bs-rd-look-zoomvalue {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui) / 1 var(--bs-font-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-style='minimal'] .bs-rd-look-step {
+  border-radius: var(--bs-radius-sm);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border);
+}
+
+html[data-style='minimal'] .bs-rd-look-step .bs-ic .bs-svg {
+  display: block;
+  width: calc(var(--bs-px) * 9);
+  height: calc(var(--bs-px) * 9);
+}
+
+html[data-style='smithy'] .bs-pop.bs-rd-viewpop {
+  padding: calc(var(--bs-px) * 7);
+}
+
+html[data-style='smithy'] .bs-rd-lookbody {
+  padding: calc(var(--bs-px) * 5);
+}
+
+html[data-style='smithy'] .bs-rd-lookscroll {
+  gap: calc(var(--bs-px) * 5);
+}
+
+html[data-style='smithy'] .bs-rd-viewpop .bs-ph {
+  display: flex;
+  align-items: center;
+  color: var(--bs-color-accent-text);
+  font: var(--bs-font-display-weight) var(--bs-font-size-pixel-1) / 1 var(--bs-font-display);
+  letter-spacing: 0;
+}
+
+html[data-style='smithy'] .bs-rd-viewpop .bs-ph::before {
+  content: '';
+  flex: none;
+  width: calc(var(--bs-px) * 4);
+  height: calc(var(--bs-px) * 4);
+  margin-right: calc(var(--bs-px) * 3);
+  background: var(--bs-art-ember-4) calc(var(--bs-px) * -8) 0 / calc(var(--bs-px) * 28)
+    calc(var(--bs-px) * 4) no-repeat;
+  image-rendering: pixelated;
+}
+
+html[data-style='smithy'] .bs-rd-look-sep {
+  height: calc(var(--bs-px) * 2);
+  background: var(--bs-art-stitch-h) repeat-x left center / calc(var(--bs-px) * 8)
+    calc(var(--bs-px) * 2);
+}
+
+html[data-style='smithy'] .bs-rd-look-opt,
+html[data-style='smithy'] .bs-rd-look-step,
+html[data-style='smithy'] .bs-rd-look-card {
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  --bs-9: var(--bs-art-label);
+  --s: 3;
+  --e: 6;
+  --f: 6;
+}
+
+html[data-style='smithy'] .bs-rd-look-opt {
+  height: calc(var(--bs-px) * 20);
+  padding: 0 calc(var(--bs-px) * 4);
+  color: var(--bs-color-text);
+}
+
+html[data-style='smithy'] .bs-rd-look-opt:hover,
+html[data-style='smithy'] .bs-rd-look-step:hover,
+html[data-style='smithy'] .bs-rd-look-card:hover {
+  background: none;
+  --bs-9: var(--bs-art-label-hover);
+}
+
+html[data-style='smithy'] .bs-rd-look-opt[aria-pressed='true'],
+html[data-style='smithy'] .bs-rd-look-opt[aria-checked='true'],
+html[data-style='smithy'] .bs-rd-look-card[aria-checked='true'] {
+  background: none;
+  box-shadow: none;
+  color: var(--bs-color-on-accent);
+  --bs-9: var(--bs-art-btn);
+  --s: 4;
+  --e: 8;
+  --f: 14;
+}
+
+html[data-style='smithy'] .bs-rd-look-opt[aria-pressed='true']:hover,
+html[data-style='smithy'] .bs-rd-look-opt[aria-checked='true']:hover,
+html[data-style='smithy'] .bs-rd-look-card[aria-checked='true']:hover {
+  --bs-9: var(--bs-art-btn-hover);
+}
+
+html[data-style='smithy'] .bs-rd-look-opt:focus-visible,
+html[data-style='smithy'] .bs-rd-look-step:focus-visible,
+html[data-style='smithy'] .bs-rd-look-card:focus-visible,
+html[data-style='smithy'] .bs-rd-look-opt[aria-checked='true']:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+
+html[data-style='smithy'] .bs-rd-look-card {
+  padding: calc(var(--bs-px) * 4) calc(var(--bs-px) * 3);
+}
+
+html[data-style='smithy'] .bs-rd-look-card-n {
+  font-size: var(--bs-font-size-ui-small);
+}
+
+/*
+ * Reading theme cards carry their own page colors; the selected one gets the ember ring (unchanged), plus only a thin dark outer line to
+ * match the body.
+ */
+html[data-style='smithy'] .bs-rd-look-theme {
+  border-radius: 0;
+}
+
+html[data-style='smithy'] .bs-rd-look-switchlabel {
+  color: var(--bs-color-text);
+}
+
+html[data-style='smithy'] .bs-rd-look-hint {
+  color: var(--bs-color-text-secondary);
+}
+
+/* ---------------------------------------------------------------- thumbnails */
+.bs-rd-thumbwrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.bs-rd-thumbscroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  position: relative;
+}
+
+.bs-rd-thumbspace {
+  position: relative;
+  width: 100%;
+}
+
+.bs-rd-thumb {
+  position: absolute;
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 3);
+  width: 100%;
+  padding: calc(var(--bs-px) * 2);
+  text-align: start;
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / var(--bs-line-height-tight)
+    var(--bs-font-ui);
+  border-radius: var(--bs-radius-sm);
+  outline: none;
+  cursor: default;
+}
+
+.bs-rd-thumb:hover {
+  background: var(--bs-color-state-hover);
+  color: var(--bs-color-text);
+}
+
+.bs-rd-thumb:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+  z-index: 1;
+}
+
+.bs-rd-thumb[aria-current='true'] {
+  background: var(--bs-color-state-selected);
+  color: var(--bs-color-on-selected);
+}
+
+.bs-rd-thumb-frame {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(var(--bs-px) * 30);
+  height: calc(var(--bs-px) * 42);
+  overflow: hidden;
+  background: var(--bs-reader-bg);
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-border-strong);
+}
+
+.bs-rd-thumb[aria-current='true'] .bs-rd-thumb-frame {
+  box-shadow: 0 0 0 calc(var(--bs-px) * 2) var(--bs-color-marker);
+}
+
+.bs-rd-thumb-canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.bs-rd-thumb-skel {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--bs-color-state-hover);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border);
+}
+
+.bs-rd-thumb-skel-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.bs-rd-thumb-n {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.bs-rd-thumb[aria-current='true'] .bs-rd-thumb-n {
+  font-weight: var(--bs-font-weight-semibold);
+}
+
+/* ---------------------------------------------------------------- More menu */
+/*
+ * Row boxes take the plaque frame and stitch separator from the shell (`.bs-menu-i`, `.bs-menu-sep`); here
+ * only the reader menu's 16x16 multi-color icons are wired (same sprites as the icons on the bar).
+ * Row >= 28 is in CSS pixels, not art pixels (14 art pixels). Minimal draws no icon.
+ */
+#bs-rd-more-menu .bs-menu {
+  min-width: calc(var(--bs-px) * 104);
+}
+
+#bs-rd-more-menu .bs-menu-i {
+  min-height: calc(var(--bs-px) * 14);
+}
+
+html[data-style='smithy'] #bs-rd-more-menu .bs-menu-ic {
+  display: none;
+}
+
+html[data-style='smithy'] #bs-rd-more-menu .bs-menu-i::before {
+  content: '';
+  flex: none;
+  width: calc(var(--bs-px) * 16);
+  height: calc(var(--bs-px) * 16);
+  background: none center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+
+html[data-style='smithy'] #bs-rd-more-menu .bs-menu-i[data-id='search']::before {
+  background-image: var(--bs-art-icon-search);
+}
+html[data-style='smithy'] #bs-rd-more-menu .bs-menu-i[data-id='highlight']::before {
+  background-image: var(--bs-art-icon-marker);
+}
+html[data-style='smithy'] #bs-rd-more-menu .bs-menu-i[data-id='note']::before {
+  background-image: var(--bs-art-icon-pagenote);
+}
+html[data-style='smithy'] #bs-rd-more-menu .bs-menu-i[data-id='look']::before {
+  background-image: var(--bs-art-icon-aa);
+}
+html[data-style='smithy'] #bs-rd-more-menu .bs-menu-i[data-id='full']::before {
+  background-image: var(--bs-art-icon-fullscreen);
+}
+html[data-style='smithy'] #bs-rd-more-menu .bs-menu-i[data-id='amb']::before {
+  background-image: var(--bs-art-icon-sound);
+}
+html[data-style='smithy'] #bs-rd-more-menu .bs-menu-i[data-id='focus']::before {
+  background-image: var(--bs-art-icon-timer);
+}
+html[data-style='smithy'] #bs-rd-more-menu .bs-menu-i[data-id='help']::before {
+  background-image: var(--bs-art-icon-keys);
+}
+
+/* ---------------------------------------------------------------- region note */
+/*
+ * The layer covers the page box; positions are percentages (no separate calculation for zoom, spread, right-to-left and
+ * continuous mode). When the tool is off the layer does not capture mouse events: only the region buttons are clickable.
+ */
+.bs-rd-region-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.bs-rd-region {
+  --bs-region-c: var(--bs-hl-yellow-solid);
+  --bs-region-fill: var(--bs-hl-yellow);
+  --bs-region-form: solid;
+  position: absolute;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  background: var(--bs-region-fill);
+  border: 0;
+  outline: calc(var(--bs-px) * 1) var(--bs-region-form) var(--bs-region-c);
+  outline-offset: calc(var(--bs-px) * -1);
+  pointer-events: auto;
+  cursor: pointer;
+  forced-color-adjust: none;
+}
+
+/* Color alone carries no meaning: the frame style is also tied to the color (same logic as the highlight underline styles). */
+.bs-rd-region[data-c='green'] {
+  --bs-region-c: var(--bs-hl-green-solid);
+  --bs-region-fill: var(--bs-hl-green);
+  --bs-region-form: dotted;
+}
+
+.bs-rd-region[data-c='blue'] {
+  --bs-region-c: var(--bs-hl-blue-solid);
+  --bs-region-fill: var(--bs-hl-blue);
+  --bs-region-form: dashed;
+}
+
+.bs-rd-region[data-c='pink'] {
+  --bs-region-c: var(--bs-hl-pink-solid);
+  --bs-region-fill: var(--bs-hl-pink);
+  --bs-region-form: double;
+}
+
+.bs-rd-region[data-c='purple'] {
+  --bs-region-c: var(--bs-hl-purple-solid);
+  --bs-region-fill: var(--bs-hl-purple);
+  --bs-region-form: groove;
+}
+
+/* An ember square in the corner of a region that has a note (same language as the highlight's note hint). */
+.bs-rd-region[data-note]::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--bs-px) * -2);
+  right: calc(var(--bs-px) * -2);
+  width: calc(var(--bs-px) * 4);
+  height: calc(var(--bs-px) * 4);
+  background: var(--bs-color-ember);
+}
+
+/* File has changed: the position is untrustworthy; the frame is drawn broken and the name/hint say so. */
+.bs-rd-region[data-stale] {
+  --bs-region-form: dashed;
+  opacity: 0.75;
+}
+
+.bs-rd-region:focus-visible {
+  outline: calc(var(--bs-px) * 2) solid var(--bs-color-focus);
+  outline-offset: calc(var(--bs-px) * 1);
+  box-shadow: var(--bs-focus-ring);
+}
+
+/* Briefly comes to the front when arriving from Notes; with reduced motion a static frame without animation. */
+.bs-rd-region[data-flash] {
+  outline: calc(var(--bs-px) * 2) solid var(--bs-reader-link);
+  outline-offset: calc(var(--bs-px) * 2);
+  animation: bs-rd-region-flash calc(var(--bs-motion-slow) * 6) steps(4, end);
+}
+
+@keyframes bs-rd-region-flash {
+  0%,
+  50% {
+    outline-color: var(--bs-reader-link);
+  }
+  100% {
+    outline-color: var(--bs-color-focus);
+  }
+}
+
+/* Draft (dragging) and keyboard frame: no fill, dashed border; does not capture mouse events. */
+.bs-rd-region-draft {
+  background: none;
+  outline: calc(var(--bs-px) * 1) dashed var(--bs-reader-link);
+  outline-offset: 0;
+  pointer-events: none;
+  cursor: default;
+}
+
+.bs-rd-region-frame {
+  background: var(--bs-hl-yellow);
+  outline-width: calc(var(--bs-px) * 2);
+}
+
+/* Drawing surface: covers the page while the tool is on and takes the drag (on touch, scrolling does not turn into drawing). */
+.bs-rd-region-capture {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* Region note: its own 16x16 icon (parchment + dashed ember frame); it used to share the "Thumbnails" icon. */
+html[data-style='smithy'] #bs-rd-more-menu .bs-menu-i[data-id='region']::before {
+  background-image: var(--bs-art-icon-region);
+}
+
+/* Note-for-later: 16x16 parchment + quill + back arrow, downsampled from the Codex 1x2 sheet. */
+html[data-style='smithy'] #bs-rd-more-menu .bs-menu-i[data-id='leave']::before {
+  background-image: var(--bs-art-icon-leave-note);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bs-rd-region[data-flash] {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------- PDF edge crop */
+/*
+ * Cropping is display-only: the page (`.bs-page`) is drawn at full size and shifted the opposite way inside the window
+ * (the offset is in the inline style); the window cuts off the invisible edge. Positions stay on the full page.
+ */
+.bs-page-crop {
+  position: relative;
+  overflow: hidden;
+  flex: none;
+}
+
+.bs-page-crop > .bs-page {
+  position: absolute;
+}
+
+.bs-rd-zoom-surface > .bs-page-crop {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+
+.bs-rd-continuous-page-host > .bs-page-crop {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.bs-rd-spread-slot > .bs-page-crop {
+  position: relative;
+}
+
+.bs-rd[data-bs-layout='spread'] .bs-rd-spread-slot > .bs-page-crop {
+  box-shadow:
+    0 0 0 var(--bs-border-width) var(--bs-color-shadow),
+    var(--bs-shadow-2);
+}
+
+/* Region layer frame in continuous mode: full page size, shifted by the crop amount; the outer container clips. */
+.bs-rd-crop-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bs-rd-crop-frame {
+  position: absolute;
+  pointer-events: none;
+}
+
+/*
+ * View popover: edge crop section. The three options have equal width; in manual mode the four edge sliders are
+ * label + slider rows.
+ */
+.bs-rd-look-crop .bs-rd-look-opt {
+  flex: 1 1 0;
+  justify-content: center;
+  min-width: 0;
+}
+
+.bs-rd-crop-edges {
+  display: grid;
+  gap: calc(var(--bs-px) * 2);
+  margin-bottom: calc(var(--bs-px) * 2);
+}
+
+.bs-rd-crop-edge {
+  display: grid;
+  grid-template-columns: calc(var(--bs-px) * 26) minmax(0, 1fr);
+  align-items: center;
+  gap: calc(var(--bs-px) * 3);
+}
+
+.bs-rd-crop-edge .bs-slider {
+  min-width: 0;
+}

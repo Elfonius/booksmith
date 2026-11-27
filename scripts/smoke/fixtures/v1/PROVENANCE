@@ -1,0 +1,5 @@
+Synthetic data only. Schema v1 (PRAGMA user_version = 1) database written by the Phase A exe
+(16218624 bytes, sha256 fa6ce63dbba301e7e8e62e08b89a103c6604c1a6dd372ce60a51a5a3182b3d7a) driven by scripts/smoke/make-v1-fixture.mjs over the
+synthetic corpus of scripts/corpus/generate-smoke-set.mjs (6 PDFs + 1 opened file); 42 notes written, 2
+soft-deleted (40 live); 4 progress rows. Absolute paths rewritten to C:\bs-fixture by
+scripts/smoke/scrub-v1-fixture.mjs (path_key recomputed with booksmith_import::path_key).

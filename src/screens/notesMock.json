@@ -1,0 +1,121 @@
+{
+  "annotations": [
+    {
+      "id": "n01",
+      "book": "b02",
+      "kind": "highlight",
+      "page": 1,
+      "day": 2,
+      "quote": "Call me Ishmael.",
+      "note": "Use as the epigraph for the travel notes."
+    },
+    {
+      "id": "n02",
+      "book": "b02",
+      "kind": "highlight",
+      "page": 61,
+      "day": 3,
+      "quote": "It is not down on any map; true places never are.",
+      "note": null
+    },
+    {
+      "id": "n03",
+      "book": "b02",
+      "kind": "bookmark",
+      "page": 61,
+      "day": 3,
+      "quote": null,
+      "note": null
+    },
+    {
+      "id": "n04",
+      "book": "b15",
+      "kind": "highlight",
+      "page": 12,
+      "day": 4,
+      "quote": "Curiouser and curiouser!",
+      "note": null
+    },
+    {
+      "id": "n05",
+      "book": "b15",
+      "kind": "page_note",
+      "page": 30,
+      "day": 5,
+      "quote": null,
+      "note": "Compare the Caterpillar scene with the Hatter; both are about names."
+    },
+    {
+      "id": "n06",
+      "book": "b15",
+      "kind": "bookmark",
+      "page": 12,
+      "day": 4,
+      "quote": null,
+      "note": "Down the rabbit hole"
+    },
+    {
+      "id": "n07",
+      "book": "b23",
+      "kind": "highlight",
+      "page": 8,
+      "day": 6,
+      "quote": "The mass of men lead lives of quiet desperation.",
+      "note": "Still the sharpest sentence in the book."
+    },
+    {
+      "id": "n08",
+      "book": "b23",
+      "kind": "highlight",
+      "page": 72,
+      "day": 7,
+      "quote": "I went to the woods because I wished to live deliberately.",
+      "note": null
+    },
+    {
+      "id": "n09",
+      "book": "b23",
+      "kind": "bookmark",
+      "page": 72,
+      "day": 7,
+      "quote": null,
+      "note": null
+    },
+    {
+      "id": "n10",
+      "book": "b12",
+      "kind": "highlight",
+      "page": 112,
+      "day": 8,
+      "quote": "Nothing is so painful to the human mind as a great and sudden change.",
+      "note": "Is this about Victor or about the creature?"
+    },
+    {
+      "id": "n11",
+      "book": "b01",
+      "kind": "highlight",
+      "page": 340,
+      "day": 9,
+      "quote": "Işık, en sessiz tanıktır.",
+      "note": "Bu cümleyi aramada “isik” ile bul."
+    },
+    {
+      "id": "n12",
+      "book": "b01",
+      "kind": "bookmark",
+      "page": 340,
+      "day": 9,
+      "quote": null,
+      "note": null
+    },
+    {
+      "id": "n13",
+      "book": "b01",
+      "kind": "page_note",
+      "page": 5,
+      "day": 10,
+      "quote": null,
+      "note": "Javert’s doubt starts here."
+    }
+  ]
+}

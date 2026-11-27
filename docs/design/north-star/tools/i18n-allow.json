@@ -1,0 +1,41 @@
+{
+  "_aciklama": "check-i18n.mjs izin verisi. items: {file, rule, match? | line?, reason}. reason zorunlu.",
+  "items": [
+    {
+      "file": "views/portable.js",
+      "rule": "embedded",
+      "match": "Kitaplarim",
+      "reason": "Klasör ekle penceresi örnek verisi: klasör adı kullanıcının kendi dosya sistemi adıdır (arayüz sözlüğü değil; ürün karşılığı Rust'tan gelir, ADR-059)"
+    },
+    {
+      "file": "views/library.js",
+      "rule": "embedded",
+      "match": "Javert",
+      "reason": "Dönüş kartı örnek verisi: kaldığın cümle kitabın kendi dilindeki içeriktir (arayüz sözlüğü değil; ürün karşılığı kullanıcının kitabından gelir, ADR-056)"
+    },
+    {
+      "file": "views/library.js",
+      "rule": "embedded",
+      "match": "Mektubun sonunu yarın",
+      "reason": "Dönüş kartı örnek verisi: kullanıcının kendi yazdığı \"sonraya not\" içeriktir (arayüz sözlüğü değil, ADR-056)"
+    },
+    {
+      "file": "index.html",
+      "rule": "embedded",
+      "match": "BookSmith",
+      "reason": "product name; not translated, it is a brand"
+    },
+    {
+      "file": "views/i18n.library.js",
+      "rule": "tr-word",
+      "match": "isik",
+      "reason": "kullanıcıya gösterilen ASCII arama örneği (katlamalı arama anlatımı); Türkçe harf kaybı değil"
+    },
+    {
+      "file": "views/i18n.reader.js",
+      "rule": "tr-word",
+      "match": "isik",
+      "reason": "okuyucu arama ipucunda kasıtlı ASCII örnek: 'isik' yazınca 'ışık' bulunduğunu gösterir (BS.fold katlaması); Türkçe harf kaybı değil"
+    }
+  ]
+}

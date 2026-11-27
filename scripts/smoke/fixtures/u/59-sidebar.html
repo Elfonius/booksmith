@@ -1,0 +1,401 @@
+<!doctype html>
+<!--
+  Positive-control fixture for step 59 (sidebar).
+  Implements the EXPECTED behaviour: the REAL menu has eight items
+  (library, workshop, reading, collections, notes, notebook, bookmarks, stats) and each item opens its own
+  screen; the old `?view=highlights` address redirects to Notes. There is no development language; the list
+  fits with `flex:0 0 auto` and the lamp (`data-decor`) is hidden according to the measured height (it never
+  covers the items).
+  Mutation hooks (test only): `?noredirect=1` (the alias address does not redirect, a placeholder is
+  shown), `?decor=overlap`, `?placeholder=1`, `?wording=1`. No external resources (0 network requests).
+-->
+<html lang="en" data-theme="smithy-night" data-style="smithy">
+  <head>
+    <meta charset="utf-8" />
+    <title>U0.4c fixture 59 — sidebar</title>
+    <style>
+      :root {
+        --bs-px: 2px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #16100a;
+        color: #e6b86f;
+        font-family: system-ui, sans-serif;
+      }
+      .bs-app {
+        display: flex;
+        height: 100vh;
+      }
+      .bs-side {
+        position: relative;
+        display: flex;
+        flex: none;
+        flex-direction: column;
+        gap: 8px;
+        width: 220px;
+        height: 100vh;
+        padding: 12px;
+        background: #211a12;
+        border-right: 2px solid #3a2a18;
+        overflow: hidden;
+      }
+      .bs-sign {
+        display: flex;
+        align-items: center;
+        height: 40px;
+        padding: 0 8px;
+        font:
+          700 16px/1.2 Georgia,
+          'Times New Roman',
+          serif;
+        color: #f4ecd8;
+      }
+      /* The list comes FIRST, decoration AFTER: the list is as tall as its own content (does not shrink). */
+      .bs-navlist {
+        display: flex;
+        flex: 0 0 auto;
+        flex-direction: column;
+        gap: 6px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        overflow: visible;
+      }
+      .bs-navlist > li {
+        margin: 0;
+      }
+      .bs-nav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 34px;
+        padding: 0 10px;
+        border-radius: 4px;
+        color: inherit;
+        text-decoration: none;
+        font:
+          600 13px/1.2 system-ui,
+          sans-serif;
+      }
+      .bs-nav:hover,
+      .bs-nav[aria-current='page'] {
+        background: #3a2a18;
+      }
+      .bs-nav:focus-visible {
+        outline: 2px solid #e6b86f;
+        outline-offset: 1px;
+      }
+      .bs-nav .bs-ic {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        background: currentColor;
+        opacity: 0.7;
+      }
+      .bs-decor {
+        flex: none;
+        height: 380px;
+        margin-top: auto;
+        background: repeating-linear-gradient(
+          45deg,
+          #3a2a18 0 8px,
+          #6b4a2a 8px 16px,
+          #e6b86f 16px 20px
+        );
+        opacity: 0.5;
+      }
+      .bs-side[data-decor='off'] .bs-decor {
+        display: none;
+      }
+      /* Mutation: the list overflows with 8 items (scrollHeight > clientHeight; test only). */
+      html[data-overflow='1'] .bs-navlist {
+        max-height: 200px;
+        overflow-y: hidden;
+      }
+      /* Mutation: the lamp is overlaid ON TOP of the items (test only). */
+      .bs-side[data-decor='overlap'] .bs-decor {
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 2;
+        width: 100%;
+        height: 200px;
+        margin: 0;
+        pointer-events: none;
+      }
+      .bs-main {
+        flex: 1;
+        min-width: 0;
+        padding: 24px;
+      }
+      .bs-main h1 {
+        margin: 0 0 12px;
+        font:
+          700 24px/1.2 Georgia,
+          'Times New Roman',
+          serif;
+        color: #f4ecd8;
+      }
+      .bs-main p {
+        margin: 0 0 8px;
+        color: #d8d4cc;
+      }
+      .bs-todo {
+        margin-top: 16px;
+        padding: 16px;
+        border: 1px solid #3a2a18;
+        border-radius: 6px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bs-app">
+      <nav class="bs-side" data-bs-sidebar aria-label="Main">
+        <div class="bs-sign">BookSmith</div>
+        <ul class="bs-navlist" data-bs-navlist>
+          <li>
+            <a
+              class="bs-nav"
+              data-nav="library"
+              data-view="library"
+              href="?view=library"
+              aria-label="Library"
+            >
+              <span class="bs-ic" aria-hidden="true"></span>
+              <span class="bs-lb">Library</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="bs-nav"
+              data-nav="workshop"
+              data-view="workshop"
+              href="?view=workshop"
+              aria-label="Workshop"
+            >
+              <span class="bs-ic" aria-hidden="true"></span>
+              <span class="bs-lb">Workshop</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="bs-nav"
+              data-nav="reading"
+              data-view="reader"
+              href="?view=reader"
+              aria-label="Reading"
+            >
+              <span class="bs-ic" aria-hidden="true"></span>
+              <span class="bs-lb">Reading</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="bs-nav"
+              data-nav="collections"
+              data-view="collections"
+              href="?view=collections"
+              aria-label="Collections"
+            >
+              <span class="bs-ic" aria-hidden="true"></span>
+              <span class="bs-lb">Collections</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="bs-nav"
+              data-nav="notes"
+              data-view="notes"
+              href="?view=notes"
+              aria-label="Notes"
+            >
+              <span class="bs-ic" aria-hidden="true"></span>
+              <span class="bs-lb">Notes</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="bs-nav"
+              data-nav="notebook"
+              data-view="notebook"
+              href="?view=notebook"
+              aria-label="Notebook"
+            >
+              <span class="bs-ic" aria-hidden="true"></span>
+              <span class="bs-lb">Notebook</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="bs-nav"
+              data-nav="bookmarks"
+              data-view="bookmarks"
+              href="?view=bookmarks"
+              aria-label="Bookmarks"
+            >
+              <span class="bs-ic" aria-hidden="true"></span>
+              <span class="bs-lb">Bookmarks</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="bs-nav"
+              data-nav="stats"
+              data-view="stats"
+              href="?view=stats"
+              aria-label="Statistics"
+            >
+              <span class="bs-ic" aria-hidden="true"></span>
+              <span class="bs-lb">Statistics</span>
+            </a>
+          </li>
+        </ul>
+        <div class="bs-decor" data-bs-nav-decor data-height="380" aria-hidden="true"></div>
+      </nav>
+      <main class="bs-main" id="bs-main">
+        <div class="bs-body">
+          <section data-screen="library">
+            <h1>Library</h1>
+            <p>Your books live here.</p>
+            <p data-u59-wording hidden>This screen arrives in the next stage.</p>
+          </section>
+          <section data-screen="workshop" hidden>
+            <h1>Workshop</h1>
+            <p>Your smithy is warm.</p>
+          </section>
+          <section data-screen="reader" hidden>
+            <h1>Reading</h1>
+            <p>No book is open.</p>
+          </section>
+          <section data-screen="collections" hidden>
+            <h1>Collections</h1>
+            <p>Your shelves live here.</p>
+          </section>
+          <section data-screen="notes" hidden>
+            <h1>Notes and highlights</h1>
+            <p>Your notes live here.</p>
+          </section>
+          <section data-screen="notebook" hidden>
+            <h1>Notebook</h1>
+            <p>Your notebook lives here.</p>
+          </section>
+          <section data-screen="bookmarks" hidden>
+            <h1>Bookmarks</h1>
+            <p>Your bookmarks live here.</p>
+          </section>
+          <section data-screen="stats" hidden>
+            <h1>Statistics</h1>
+            <p>Your reading days live here.</p>
+          </section>
+          <section class="bs-todo" data-u59-placeholder hidden>
+            <h2>Placeholder screen</h2>
+            <p>Later slice.</p>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script>
+      (function () {
+        'use strict';
+        // Product: highlights are not a separate screen; the old address redirects to Notes.
+        var HIDDEN = ['highlights'];
+        var root = document.documentElement;
+        var side = document.querySelector('.bs-side');
+        var nav = document.querySelector('.bs-navlist');
+        var decor = document.querySelector('.bs-decor');
+        var params = function () {
+          return new URLSearchParams(window.location.search);
+        };
+        function clamp(value, min, max) {
+          return Math.min(max, Math.max(min, value));
+        }
+        function applyTiers() {
+          var dpr = window.devicePixelRatio || 1;
+          var px = clamp(Math.max(1, Math.round(2 * dpr)) / dpr, 1, 4);
+          root.style.setProperty('--bs-px', px + 'px');
+          var artWidth = window.innerWidth / px;
+          var artHeight = window.innerHeight / px;
+          root.dataset.layout = artWidth >= 700 ? 'full' : artWidth >= 580 ? 'mid' : 'compact';
+          root.dataset.height = artHeight >= 400 ? 'tall' : artHeight >= 330 ? 'mid' : 'short';
+          fitDecor();
+        }
+        function fitDecor() {
+          if (params().get('decor') === 'overlap') {
+            side.dataset.decor = 'overlap';
+            return;
+          }
+          var decorHeight = Number(decor.getAttribute('data-height')) || 380;
+          var sign = document.querySelector('.bs-sign');
+          var needed = nav.scrollHeight + decorHeight + sign.offsetHeight + 24 + 8 * 3;
+          // The decision depends on the MEASURED height (not on the item count).
+          side.dataset.decor = needed <= side.clientHeight ? 'on' : 'off';
+        }
+        function normalize() {
+          var query = params();
+          var view = query.get('view') || 'library';
+          if (HIDDEN.indexOf(view) >= 0 && !query.has('noredirect')) {
+            // Product `readRoute`: `?view=highlights` -> `?view=notes&type=hl`.
+            query.set('view', 'notes');
+            if (!query.has('type')) query.set('type', 'hl');
+            window.history.replaceState(null, '', '?' + query.toString());
+            view = 'notes';
+          }
+          return view;
+        }
+        function render() {
+          var view = normalize();
+          // A view that has its own screen opens it; an unknown view falls back to the library.
+          var screen =
+            document.querySelector('[data-screen="' + view + '"]') !== null ? view : 'library';
+          for (var section of document.querySelectorAll('[data-screen]')) {
+            section.hidden = section.getAttribute('data-screen') !== screen;
+          }
+          var wording = params().get('wording') === '1';
+          document.querySelector('[data-u59-wording]').hidden = !wording;
+          // `?noredirect=1` leaves the alias address without redirecting: something the product does not do.
+          // A placeholder is shown instead of making up a screen; step 59 must count this as FAIL.
+          var placeholder =
+            (params().get('placeholder') === '1' && view === 'reader') ||
+            (HIDDEN.indexOf(view) >= 0 && params().get('noredirect') === '1');
+          document.querySelector('[data-u59-placeholder]').hidden = !placeholder;
+          for (var anchor of document.querySelectorAll('.bs-nav')) {
+            if (anchor.getAttribute('data-view') === view)
+              anchor.setAttribute('aria-current', 'page');
+            else anchor.removeAttribute('aria-current');
+          }
+        }
+        for (var anchor of document.querySelectorAll('.bs-nav')) {
+          anchor.addEventListener('click', function (event) {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            var query = params();
+            query.set('view', this.getAttribute('data-view'));
+            window.history.pushState(null, '', '?' + query.toString());
+            render();
+          });
+        }
+        window.addEventListener('popstate', render);
+        window.addEventListener('resize', applyTiers);
+        if (typeof ResizeObserver === 'function') {
+          var observer = new ResizeObserver(function () {
+            applyTiers();
+          });
+          observer.observe(side);
+          observer.observe(nav);
+        }
+        if (params().get('overflow') === '1') root.dataset.overflow = '1';
+        applyTiers();
+        render();
+      })();
+    </script>
+  </body>
+</html>

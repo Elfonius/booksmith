@@ -1,0 +1,169 @@
+/*
+ * progress-track.css — draggable progress bar.
+ *
+ * The visual line stays thin (`--bs-progress-line`, default 4 art pixels; 2 while resting
+ * under the reader, 4 on hover/focus/drag); the hit area is at least 24×24 CSS px
+ * (WCAG 2.5.8). Since `--bs-px` is at least 2 CSS px at every supported scale
+ * 12 art pixels guarantees a 24 px floor.
+ * All sizes, colors and durations come from `--bs-*` tokens; the position percentage
+ * derives from the `--bs-progress-p` value the component writes.
+ */
+
+.bs-progress {
+  --bs-progress-line: calc(var(--bs-px) * 4);
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: calc(var(--bs-px) * 12);
+  min-height: calc(var(--bs-px) * 12);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  outline: none;
+  transition: opacity var(--bs-motion-fast) var(--bs-ease-standard);
+}
+
+.bs-progress:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+
+.bs-progress[data-dragging='true'] {
+  cursor: grabbing;
+}
+
+.bs-progress[aria-disabled='true'] {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.bs-progress-trough {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--bs-progress-line);
+  transform: translateY(-50%);
+  background: var(--bs-color-progress-track);
+  transition: height var(--bs-motion-fast) var(--bs-ease-standard);
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+}
+
+.bs-progress-fill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: var(--bs-progress-line);
+  width: calc(var(--bs-progress-p, 0) * 1%);
+  transform: translateY(-50%);
+  background-image: linear-gradient(
+    90deg,
+    var(--bs-color-progress-start) 0%,
+    var(--bs-color-progress-mid) 67%,
+    var(--bs-color-progress-end) 100%
+  );
+  background-size: calc(10000% / max(var(--bs-progress-p, 1), 1)) 100%;
+  background-repeat: no-repeat;
+  transition: height var(--bs-motion-fast) var(--bs-ease-standard);
+}
+
+.bs-progress-knob {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--bs-progress-p, 0) * 1%);
+  width: calc(var(--bs-px) * 3);
+  height: calc(var(--bs-px) * 8);
+  transform: translate(-50%, -50%);
+  background: var(--bs-color-progress-done);
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+  pointer-events: none;
+  transition: opacity var(--bs-motion-fast) var(--bs-ease-standard);
+}
+
+/*
+ * Reader bottom strip: at rest only a 2 art-pixel line, no thumb; on hover, focus or
+ * drag a 4 art-pixel line + thumb. The hit area (12 art pixels) does not change.
+ */
+.bs-rd-track .bs-progress {
+  --bs-progress-line: calc(var(--bs-px) * 2);
+}
+
+.bs-rd-track .bs-progress-knob {
+  opacity: 0;
+}
+
+/* No edge line at rest either: the line stays at 2 art pixels (an edge line would double the visible thickness). */
+html:not([data-style='minimal']) .bs-rd-track .bs-progress-trough {
+  box-shadow: none;
+}
+
+html:not([data-style='minimal']) .bs-rd-foot:hover .bs-progress-trough,
+html:not([data-style='minimal']) .bs-rd-foot:focus-within .bs-progress-trough,
+html:not([data-style='minimal'])
+  .bs-rd-track
+  .bs-progress[data-dragging='true']
+  .bs-progress-trough {
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+}
+
+.bs-rd-foot:hover .bs-progress,
+.bs-rd-foot:focus-within .bs-progress,
+.bs-rd-track .bs-progress[data-dragging='true'] {
+  --bs-progress-line: calc(var(--bs-px) * 4);
+}
+
+.bs-rd-foot:hover .bs-progress-knob,
+.bs-rd-foot:focus-within .bs-progress-knob,
+.bs-rd-track .bs-progress[data-dragging='true'] .bs-progress-knob {
+  opacity: 1;
+}
+
+/* While dragging the bar's own preview label speaks; the bottom strip's detail plaque retracts. */
+.bs-rd-foot:has(.bs-progress[data-dragging='true']) .bs-rd-info {
+  opacity: 0;
+}
+
+.bs-progress-preview {
+  position: absolute;
+  bottom: 100%;
+  left: calc(var(--bs-progress-p, 0) * 1%);
+  transform: translateX(-50%);
+  padding: calc(var(--bs-px) * 1) calc(var(--bs-px) * 2);
+  background: var(--bs-color-surface-raised);
+  color: var(--bs-color-text);
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+  border-radius: var(--bs-radius-sm);
+  font-family: var(--bs-font-display);
+  font-size: var(--bs-font-size-pixel-1);
+  line-height: var(--bs-line-height-tight);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+html[data-style='minimal'] .bs-progress-trough {
+  box-shadow: none;
+  border-radius: var(--bs-radius-sm);
+}
+
+html[data-style='minimal'] .bs-progress-fill {
+  background-image: none;
+  background-color: var(--bs-color-progress-mid);
+  border-radius: var(--bs-radius-sm);
+}
+
+html[data-style='minimal'] .bs-progress-knob {
+  width: calc(var(--bs-px) * 4);
+  height: calc(var(--bs-px) * 4);
+  border-radius: 50%;
+  background: var(--bs-color-accent);
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-surface);
+}
+
+/* Reduced motion: no transition. */
+@media (prefers-reduced-motion: reduce) {
+  .bs-progress,
+  .bs-progress-trough,
+  .bs-progress-fill,
+  .bs-progress-knob {
+    transition: none;
+  }
+}

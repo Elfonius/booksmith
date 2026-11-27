@@ -1,0 +1,1912 @@
+/*
+ * shell.css — app shell and shared components.
+ *
+ * Class prefix `bs-`: the product lives in a single React root, so names must not collide.
+ *
+ * Rule: no fixed colors, sizes, fonts or durations. Sizes are always
+ * calc(var(--bs-px) * n); colors come only from --bs-* tokens. Sprite URLs
+ * are the var(--bs-art-*) variables in art.css.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  image-rendering: pixelated;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--bs-color-bg);
+  background-image: var(--bs-art-chrome);
+  background-size: calc(var(--bs-px) * 64) calc(var(--bs-px) * 60);
+  background-repeat: repeat;
+  color: var(--bs-color-text);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui) / var(--bs-line-height-tight)
+    var(--bs-font-ui);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: default;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure,
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: none;
+}
+
+/* ---------------------------------------------------------------- accessibility helpers */
+.bs-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.bs-sr {
+  position: absolute;
+  width: var(--bs-border-width);
+  height: var(--bs-border-width);
+  margin: calc(var(--bs-border-width) * -1);
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+  padding: 0;
+}
+
+.bs-live {
+  position: absolute;
+  width: var(--bs-border-width);
+  height: var(--bs-border-width);
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.bs-skip {
+  position: absolute;
+  left: var(--bs-space-4);
+  top: var(--bs-space-4);
+  z-index: var(--bs-z-toast);
+  padding: var(--bs-space-3) var(--bs-space-6);
+  background: var(--bs-color-surface-raised);
+  color: var(--bs-color-text);
+  box-shadow: var(--bs-focus-ring);
+  transform: translateY(-300%);
+}
+
+.bs-skip:focus {
+  transform: none;
+}
+
+/* ---------------------------------------------------------------- 9-slice frame (pre-cut pieces) */
+/*
+ * Reader bar buttons/panel tabs/rows (`.bs-rd-tb`, `.bs-rd-tab`, `.bs-rd-pclose`,
+ * `.bs-rd-pnl-item`, `.bs-rd-pnl-add`, `.bs-rd-thumb`) and the panel body (`.bs-rd-pframe`) share the same mechanism;
+ * which piece set is drawn is given in `reader.css` via `--bs-9`/`--s`/`--e`/`--f`.
+ */
+.bs-frame,
+.bs-panel,
+.bs-btn-primary,
+.bs-btn-plate,
+.bs-plate,
+.bs-stitcher,
+.bs-rd-tb,
+.bs-rd-tab,
+.bs-rd-pclose,
+.bs-rd-pnl-item,
+.bs-rd-pnl-add,
+.bs-rd-pframe,
+.bs-se-tab,
+.bs-hub-tab,
+.bs-nb-kinds .bs-chip,
+.bs-menu-i,
+.bs-select-o,
+.bs-pers-panel .bs-opt,
+.bs-rd-keys kbd {
+  position: relative;
+  isolation: isolate;
+}
+
+.bs-frame::after,
+.bs-panel::after,
+.bs-btn-primary::after,
+.bs-btn-plate::after,
+.bs-plate::after,
+.bs-rd-tb::after,
+.bs-rd-tab::after,
+.bs-rd-pclose::after,
+.bs-rd-pnl-item::after,
+.bs-rd-pnl-add::after,
+.bs-rd-thumb::after,
+.bs-se-tab::after,
+.bs-hub-tab::after,
+.bs-nb-kinds .bs-chip::after,
+.bs-menu-i::after,
+.bs-select-o::after,
+.bs-pers-panel .bs-opt::after,
+.bs-rd-keys kbd::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--bs-9);
+  background-position:
+    left top,
+    right top,
+    left bottom,
+    right bottom,
+    calc(var(--bs-px) * var(--s)) top,
+    calc(var(--bs-px) * var(--s)) bottom,
+    left calc(var(--bs-px) * var(--s)),
+    right calc(var(--bs-px) * var(--s)),
+    calc(var(--bs-px) * var(--s)) calc(var(--bs-px) * var(--s));
+  background-size:
+    calc(var(--bs-px) * var(--s)) calc(var(--bs-px) * var(--s)),
+    calc(var(--bs-px) * var(--s)) calc(var(--bs-px) * var(--s)),
+    calc(var(--bs-px) * var(--s)) calc(var(--bs-px) * var(--s)),
+    calc(var(--bs-px) * var(--s)) calc(var(--bs-px) * var(--s)),
+    calc(var(--bs-px) * var(--e)) calc(var(--bs-px) * var(--s)),
+    calc(var(--bs-px) * var(--e)) calc(var(--bs-px) * var(--s)),
+    calc(var(--bs-px) * var(--s)) calc(var(--bs-px) * var(--f)),
+    calc(var(--bs-px) * var(--s)) calc(var(--bs-px) * var(--f)),
+    calc(var(--bs-px) * var(--e)) calc(var(--bs-px) * var(--f));
+  background-repeat:
+    no-repeat, no-repeat, no-repeat, no-repeat, repeat-x, repeat-x, repeat-y, repeat-y, repeat;
+}
+
+.bs-frame,
+.bs-panel {
+  --bs-9: var(--bs-art-frame);
+  --s: 7;
+  --e: 16;
+  --f: 16;
+  padding: calc(var(--bs-px) * 7);
+  min-width: 0;
+  min-height: 0;
+}
+
+.bs-stitcher::before,
+.bs-rd-pframe::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--bs-art-stitch);
+  background-position:
+    left top,
+    right top,
+    left bottom,
+    right bottom,
+    calc(var(--bs-px) * 2) top,
+    calc(var(--bs-px) * 2) bottom,
+    left calc(var(--bs-px) * 2),
+    right calc(var(--bs-px) * 2);
+  background-size:
+    calc(var(--bs-px) * 2) calc(var(--bs-px) * 2),
+    calc(var(--bs-px) * 2) calc(var(--bs-px) * 2),
+    calc(var(--bs-px) * 2) calc(var(--bs-px) * 2),
+    calc(var(--bs-px) * 2) calc(var(--bs-px) * 2),
+    calc(var(--bs-px) * 8) calc(var(--bs-px) * 2),
+    calc(var(--bs-px) * 8) calc(var(--bs-px) * 2),
+    calc(var(--bs-px) * 2) calc(var(--bs-px) * 8),
+    calc(var(--bs-px) * 2) calc(var(--bs-px) * 8);
+  background-repeat:
+    no-repeat, no-repeat, no-repeat, no-repeat, repeat-x, repeat-x, repeat-y, repeat-y;
+}
+
+.bs-btn-primary {
+  --bs-9: var(--bs-art-btn);
+  --s: 4;
+  --e: 8;
+  --f: 14;
+}
+
+.bs-btn-primary:hover,
+.bs-btn-primary:focus-visible {
+  --bs-9: var(--bs-art-btn-hover);
+}
+
+.bs-btn-plate,
+.bs-plate {
+  --bs-9: var(--bs-art-label);
+  --s: 3;
+  --e: 6;
+  --f: 6;
+}
+
+.bs-btn-plate:hover {
+  --bs-9: var(--bs-art-label-hover);
+}
+
+html[data-style='minimal'] .bs-frame::after,
+html[data-style='minimal'] .bs-panel::after,
+html[data-style='minimal'] .bs-btn-primary::after,
+html[data-style='minimal'] .bs-btn-plate::after,
+html[data-style='minimal'] .bs-stitcher::before,
+html[data-style='minimal'] .bs-plate::after,
+html[data-style='minimal'] .bs-rd-tb::after,
+html[data-style='minimal'] .bs-rd-tab::after,
+html[data-style='minimal'] .bs-rd-pclose::after,
+html[data-style='minimal'] .bs-rd-pnl-item::after,
+html[data-style='minimal'] .bs-rd-pnl-add::after,
+html[data-style='minimal'] .bs-rd-thumb::after,
+html[data-style='minimal'] .bs-rd-pframe::before,
+html[data-style='minimal'] .bs-se-tab::after,
+html[data-style='minimal'] .bs-nb-kinds .bs-chip::after,
+html[data-style='minimal'] .bs-hub-tab::after,
+html[data-style='minimal'] .bs-menu-i::after,
+html[data-style='minimal'] .bs-select-o::after,
+html[data-style='minimal'] .bs-pers-panel .bs-opt::after,
+html[data-style='minimal'] .bs-rd-keys kbd::after,
+html[data-style='minimal'] .bs-stitcher::before {
+  display: none;
+}
+
+/* Shared section label (Settings, Notebook): pixel-1 heading + 4x4 ember bead; same language as the Stats card heading (`stats.css`). */
+html[data-style='smithy'] .bs-se-h::before,
+html[data-style='smithy'] .bs-se-data .bs-ptitle::before,
+html[data-style='smithy'] .bs-nb-section-h::before {
+  content: '';
+  display: inline-block;
+  width: calc(var(--bs-px) * 4);
+  height: calc(var(--bs-px) * 4);
+  margin-right: calc(var(--bs-px) * 3);
+  background: var(--bs-art-ember-4) calc(var(--bs-px) * -8) 0 / calc(var(--bs-px) * 28)
+    calc(var(--bs-px) * 4) no-repeat;
+  image-rendering: pixelated;
+}
+
+/* ---------------------------------------------------------------- shell layout */
+.bs-app {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--bs-app-w, auto);
+  height: var(--bs-app-h, auto);
+  display: grid;
+  grid-template-columns: var(--bs-side-w) minmax(0, 1fr);
+  gap: calc(var(--bs-px) * 4);
+  padding: calc(var(--bs-px) * 4);
+  --bs-side-w: calc(var(--bs-px) * 104);
+}
+
+html[data-layout='compact'] .bs-app {
+  --bs-side-w: calc(var(--bs-px) * 52);
+}
+
+/*
+ * Page heading scale: ONE rule, not chosen per screen. pixel-1 in a narrow (compact) or short
+ * window, pixel-2 otherwise. `PageHead` (pagehead.css) reads this variable; all screens (including Settings and
+ * Workshop) use the same component. In Minimal the heading stays `--bs-font-size-headline` (no sign plate).
+ */
+html {
+  --bs-font-size-pagehead: var(--bs-font-size-pixel-2);
+}
+
+html[data-layout='compact'],
+html[data-height='short'] {
+  --bs-font-size-pagehead: var(--bs-font-size-pixel-1);
+}
+
+html[data-aside='on'][data-layout='full'] .bs-app {
+  grid-template-columns: var(--bs-side-w) minmax(0, 1fr) calc(var(--bs-px) * 196);
+}
+
+/* Reader: `chrome:'bare'` — no sidebar, single column. */
+html[data-chrome='bare'] .bs-app {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+html[data-chrome='bare'] .bs-side {
+  display: none;
+}
+
+.bs-main {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 4);
+  min-width: 0;
+  min-height: 0;
+  outline: none;
+}
+
+.bs-topbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 6);
+  min-height: calc(var(--bs-px) * 24);
+  min-width: 0;
+}
+
+.bs-topbar:empty {
+  display: none;
+}
+
+.bs-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 4);
+  position: relative;
+}
+
+.bs-aside {
+  display: none;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 4);
+}
+
+html[data-aside='on'][data-layout='full'] .bs-aside {
+  display: flex;
+}
+
+.bs-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--bs-z-popover);
+}
+
+.bs-layer > * {
+  pointer-events: auto;
+}
+
+/* ---------------------------------------------------------------- sidebar: hanging sign, plate menu */
+.bs-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 5;
+  min-height: 0;
+  background-image: var(--bs-art-leather);
+  background-size: calc(var(--bs-px) * 32) calc(var(--bs-px) * 32);
+  background-repeat: repeat;
+  background-color: var(--bs-color-surface);
+}
+
+.bs-side.bs-stitcher::before {
+  inset: calc(var(--bs-px) * 7);
+}
+
+.bs-sign {
+  position: relative;
+  flex: none;
+  width: calc(var(--bs-px) * 90);
+  height: calc(var(--bs-px) * 68);
+  background-image: var(--bs-art-sign-w);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.bs-word {
+  position: absolute;
+  left: calc(var(--bs-px) * 12);
+  right: calc(var(--bs-px) * 12);
+  top: calc(var(--bs-px) * 48);
+  height: calc(var(--bs-px) * 10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui-large) / 1 var(--bs-font-reading);
+  color: var(--bs-color-badge-text);
+  white-space: nowrap;
+}
+
+.bs-sign .bs-spark {
+  display: none;
+}
+
+/*
+ * If list + sign + chrome do not fit the sign is hidden (decided by measurement: `useDecorFit` `sidebar[data-sign]`; first
+ * the decor, then the sign, then spacing, finally a thin scrollbar). In Minimal the sign is inline text and is never hidden.
+ */
+html[data-style='smithy'] .bs-side[data-sign='off'] .bs-sign {
+  display: none;
+}
+
+html[data-layout='compact'] .bs-sign,
+html[data-height='short']:not([data-layout='compact']) .bs-sign {
+  width: calc(var(--bs-px) * 38);
+  height: calc(var(--bs-px) * 46);
+  background-image: var(--bs-art-sign-n);
+}
+
+html[data-layout='compact'] .bs-word,
+html[data-height='short']:not([data-layout='compact']) .bs-word {
+  display: none;
+}
+
+/*
+ * "List first, decor after". The list ASKS for as much room as its own
+ * content (`flex-basis: auto`) but at very short heights scrolls INSIDE ITSELF
+ * (`flex-shrink: 1`, `min-height: 0`, `overflow-y: auto`): html does not overflow,
+ * and the items below stay keyboard reachable. Decor that does not fit (lamp rail)
+ * is hidden first — the decision is in `Sidebar.tsx` `useDecorFit`, from the
+ * measured height (not the item count); `scrollHeight` gives the full content,
+ * so the measurement does not change.
+ */
+.bs-navlist {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 3);
+  margin: calc(var(--bs-px) * 6) 0 0;
+  min-height: 0;
+  flex: 0 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+
+.bs-navlist::-webkit-scrollbar {
+  display: none;
+}
+
+/*
+ * When the list OVERFLOWS a thin scrollbar becomes VISIBLE (no arrow buttons, transparent
+ * track: thumb only; the matrix reads `scrollbar-width` + `::-webkit-scrollbar` visibility, and it stays
+ * hidden on the non-overflowing everyday menu) and the list softly fades at the edge in the scrollable direction (`nav[data-fade]`, `Sidebar.tsx`
+ * `fadeEdges`: the direction that has hidden items). The gutter is reserved only in the `on` state: content width does not change. Colors are theme
+ * tokens (the Smithy/Minimal difference comes from tokens; in Minimal corners soften).
+ */
+.bs-side[data-nav-overflow='on'] .bs-navlist {
+  scrollbar-width: auto;
+  /*
+   * The root pattern sets `scrollbar-color` and Chromium uses the custom `::-webkit-scrollbar` styling only when it is `auto`:
+   * for a thin bar without arrow buttons both must be `auto` in this list (the generic thin standard bar draws arrow buttons).
+   */
+  scrollbar-color: auto;
+  scrollbar-gutter: stable;
+}
+
+.bs-side[data-nav-overflow='on'] .bs-navlist::-webkit-scrollbar {
+  display: block;
+  width: calc(var(--bs-px) * 3);
+}
+
+.bs-side[data-nav-overflow='on'] .bs-navlist::-webkit-scrollbar-track {
+  background: transparent;
+  box-shadow: none;
+}
+
+/*
+ * An item left outside the scroll area (its center not visible) is not
+ * drawn as a half plate and the matrix reads effective opacity 0 (ancestor product); so
+ * flow siblings like `.bs-sep` are never counted as "over" any visible menu item. Opacity is on `li`:
+ * it preserves the anchor's own opacity (1) and its center hit.
+ */
+.bs-side[data-nav-overflow='on'] .bs-navlist > li[data-clipped='true'] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bs-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: none;
+  width: calc(var(--bs-px) * 86);
+  height: calc(var(--bs-px) * 22);
+  padding: 0 calc(var(--bs-px) * 12) 0 calc(var(--bs-px) * 9);
+  gap: calc(var(--bs-px) * 3);
+  background-repeat: no-repeat;
+  background-size: calc(var(--bs-px) * 86) calc(var(--bs-px) * 22);
+  color: var(--bs-color-text);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui) / 1 var(--bs-font-ui);
+  outline: none;
+  cursor: default;
+  text-align: left;
+}
+
+.bs-nav:hover {
+  background-image: var(--bs-art-plaque-w-hover);
+}
+
+.bs-nav[aria-current='page'] {
+  background-image: var(--bs-art-plaque-w-active);
+  font-weight: var(--bs-font-weight-semibold);
+  color: var(--bs-color-on-selected);
+}
+
+.bs-nav:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+
+.bs-nav .bs-lb {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  /* The label font never shrinks on any plate; in a very narrow container it is clipped and the full name is in the tooltip. */
+  text-overflow: ellipsis;
+}
+
+.bs-ic {
+  flex: none;
+  display: block;
+  width: calc(var(--bs-px) * 16);
+  height: calc(var(--bs-px) * 16);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.bs-ic .bs-svg {
+  display: none;
+}
+
+.bs-ic[data-ic='library'] {
+  background-image: var(--bs-art-icon-library);
+}
+.bs-ic[data-ic='reading'] {
+  background-image: var(--bs-art-icon-reading);
+}
+.bs-ic[data-ic='workshop'] {
+  background-image: var(--bs-art-icon-workshop);
+}
+.bs-ic[data-ic='collections'] {
+  background-image: var(--bs-art-icon-collections);
+}
+.bs-ic[data-ic='notes'] {
+  background-image: var(--bs-art-icon-notes);
+}
+.bs-ic[data-ic='bookmarks'] {
+  background-image: var(--bs-art-icon-bookmarks);
+}
+.bs-ic[data-ic='highlights'] {
+  background-image: var(--bs-art-icon-highlights);
+}
+.bs-ic[data-ic='stats'] {
+  background-image: var(--bs-art-icon-stats);
+}
+.bs-ic[data-ic='settings'] {
+  background-image: var(--bs-art-icon-settings);
+}
+.bs-ic[data-ic='moon'] {
+  background-image: var(--bs-art-icon-moon);
+}
+.bs-ic[data-ic='search'] {
+  background-image: var(--bs-art-icon-search);
+}
+.bs-ic[data-ic='back'] {
+  background-image: var(--bs-art-icon-back);
+}
+.bs-ic[data-ic='fullscreen'] {
+  background-image: var(--bs-art-icon-fullscreen);
+}
+.bs-ic[data-ic='plus'] {
+  background-image: var(--bs-art-plus);
+  background-size: calc(var(--bs-px) * 7) calc(var(--bs-px) * 7);
+  background-position: center;
+}
+
+/*
+ * Reader icons: 16×16 multi-color sprites, same language as the sidebar family (3-4 tones, a single 1 pixel outline,
+ * top-left light). Tokens are in `reader-art.css` (generated); the day/night difference is only the outline color.
+ * Size is 16 art pixels = exact integer scale (no downscaling); in Minimal the sprite is not applied and a line SVG with the same names shows.
+ */
+.bs-ic[data-ic='arrowl'] {
+  background-image: var(--bs-art-icon-arrowl);
+}
+.bs-ic[data-ic='arrowr'] {
+  background-image: var(--bs-art-icon-arrowr);
+}
+.bs-ic[data-ic='x'] {
+  background-image: var(--bs-art-icon-x);
+}
+.bs-ic[data-ic='chevd'] {
+  background-image: var(--bs-art-icon-chevd);
+}
+.bs-ic[data-ic='panel'] {
+  background-image: var(--bs-art-icon-panel);
+}
+.bs-ic[data-ic='aa'] {
+  background-image: var(--bs-art-icon-aa);
+}
+.bs-ic[data-ic='markline'] {
+  background-image: var(--bs-art-icon-markline);
+}
+.bs-ic[data-ic='thumbs'] {
+  background-image: var(--bs-art-icon-thumbs);
+}
+.bs-ic[data-ic='toc'] {
+  background-image: var(--bs-art-icon-toc);
+}
+.bs-ic[data-ic='pagenote'] {
+  background-image: var(--bs-art-icon-pagenote);
+}
+.bs-ic[data-ic='quill'] {
+  background-image: var(--bs-art-icon-quill);
+}
+.bs-ic[data-ic='marker'] {
+  background-image: var(--bs-art-icon-marker);
+}
+.bs-ic[data-ic='spark'] {
+  background-image: var(--bs-art-icon-spark);
+}
+.bs-ic[data-ic='more'] {
+  background-image: var(--bs-art-icon-more);
+}
+.bs-ic[data-ic='sound'] {
+  background-image: var(--bs-art-icon-sound);
+}
+.bs-ic[data-ic='timer'] {
+  background-image: var(--bs-art-icon-timer);
+}
+.bs-ic[data-ic='notebook'] {
+  background-image: var(--bs-art-icon-notebook);
+}
+.bs-ic[data-ic='zoomin'] {
+  background-image: var(--bs-art-icon-zoomin);
+}
+.bs-ic[data-ic='zoomout'] {
+  background-image: var(--bs-art-icon-zoomout);
+}
+.bs-ic[data-ic='keys'] {
+  background-image: var(--bs-art-icon-keys);
+}
+.bs-ic[data-ic='language'] {
+  background-image: var(--bs-art-icon-language);
+}
+.bs-ic[data-ic='data'] {
+  background-image: var(--bs-art-icon-data);
+}
+
+.bs-tip {
+  display: none;
+  position: absolute;
+  left: calc(100% + calc(var(--bs-px) * 6));
+  top: calc(var(--bs-px) * 2);
+  height: calc(var(--bs-px) * 18);
+  padding: 0 calc(var(--bs-px) * 5);
+  align-items: center;
+  background: var(--bs-color-surface);
+  color: var(--bs-color-text);
+  box-shadow:
+    0 0 0 var(--bs-border-width) var(--bs-color-shadow),
+    0 0 0 calc(var(--bs-px) * 2) var(--bs-color-border-strong);
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  white-space: nowrap;
+  z-index: 9;
+  pointer-events: none;
+}
+
+html[data-layout='compact'] .bs-nav {
+  width: calc(var(--bs-px) * 30);
+  height: calc(var(--bs-px) * 26);
+  padding: 0 0 0 calc(var(--bs-px) * 7);
+  background-size: calc(var(--bs-px) * 30) calc(var(--bs-px) * 26);
+}
+
+html[data-layout='compact'] .bs-nav:hover {
+  background-image: var(--bs-art-plaque-n-hover);
+}
+
+html[data-layout='compact'] .bs-nav[aria-current='page'] {
+  background-image: var(--bs-art-plaque-n-active);
+}
+
+html[data-layout='compact'] .bs-nav .bs-lb {
+  display: none;
+}
+
+html[data-layout='compact'] .bs-nav:hover .bs-tip,
+html[data-layout='compact'] .bs-nav:focus-visible .bs-tip {
+  display: flex;
+}
+
+.bs-sideslot {
+  flex: none;
+  width: 100%;
+}
+
+.bs-sideslot:empty {
+  display: none;
+}
+
+/*
+ * On short heights the sidebar makes room IN ORDER: 1) decor (rail/lantern) fades by measurement (`useDecorFit`),
+ * 2) the sign shrinks, 3) item spacing tightens (rules below), 4) if it still does not fit the list scrolls inside itself with a thin
+ * bar and fades at the edge. With the Workshop entry the menu has 8 items; in a narrow window (compact) the mid
+ * height (1200x800 at 125% = 333 art pixels) is also compressed like a short height. Plate height
+ * does not change: the sprite is not squeezed (art-squash), only spacing and top margin are trimmed.
+ */
+html[data-height='short'] .bs-navlist,
+html[data-height='mid'][data-layout='compact'] .bs-navlist {
+  gap: 0;
+  margin-top: calc(var(--bs-px) * 3);
+}
+
+.bs-decor {
+  display: none;
+  margin: auto 0 calc(var(--bs-px) * 6);
+  flex: none;
+  width: calc(var(--bs-px) * 86);
+  height: calc(var(--bs-px) * 64);
+  background-image: var(--bs-art-rail);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+html[data-layout='compact'] .bs-decor,
+html[data-height='short'] .bs-decor {
+  display: none !important;
+}
+
+/*
+ * Lamp visibility is a MEASUREMENT decision. `useDecorFit` in `Sidebar.tsx`
+ * watches the real content of the sidebar and list and writes
+ * `sidebar[data-decor="on|off"]`; the lamp is drawn only if it fits and, since it stays in the same flow as the menu
+ * list, it can never overlap any item.
+ */
+html[data-height='tall'] .bs-side[data-decor='on'] .bs-decor,
+html[data-height='mid'] .bs-side[data-decor='on'] .bs-decor {
+  display: block;
+}
+
+html[data-height='mid'] .bs-side[data-decor='on'] .bs-decor {
+  height: calc(var(--bs-px) * 50);
+  background-image: var(--bs-art-rail-s);
+}
+
+/*
+ * When the lamp is hidden it is invisible and zero height: `margin-top: auto` keeps
+ * absorbing the empty space (Personalize stays pinned to the bottom) and the measurement also stays
+ * independent of the state (bottom margin is preserved).
+ */
+html[data-height='tall'] .bs-side[data-decor='off'] .bs-decor,
+html[data-height='mid'] .bs-side[data-decor='off'] .bs-decor {
+  display: block;
+  visibility: hidden;
+  height: 0;
+}
+
+/*
+ * Lamp set: when the rail does not fit (the menu has 8 items with the Workshop entry; at mid height the rail stayed `off`)
+ * a SINGLE LANTERN is drawn under the sidebar: a 14x30 lantern + 30x30 round stepped light (`glow-s`, a warm dither-free ramp
+ * at night, a cream ramp by day). The decision is still MEASUREMENT (`decorStateFor`): list first, rail next, lantern last;
+ * it is also drawn in compact if it fits (the `!important` compact/short hiding below is overridden only in the `lamp` state).
+ */
+html .bs-side[data-decor='lamp'] .bs-decor {
+  display: block !important;
+  visibility: visible;
+  height: calc(var(--bs-px) * 32);
+  background:
+    var(--bs-art-lantern) center calc(var(--bs-px) * 1) / calc(var(--bs-px) * 14)
+      calc(var(--bs-px) * 30) no-repeat,
+    var(--bs-art-glow-s) center 0 / calc(var(--bs-px) * 30) calc(var(--bs-px) * 30) no-repeat;
+}
+
+html[data-theme='day'] .bs-side[data-decor='lamp'] .bs-decor {
+  background:
+    var(--bs-art-lantern) center calc(var(--bs-px) * 1) / calc(var(--bs-px) * 14)
+      calc(var(--bs-px) * 30) no-repeat,
+    radial-gradient(
+        circle at center calc(var(--bs-px) * 15),
+        color-mix(in srgb, var(--bs-color-surface) 45%, transparent) 0%,
+        color-mix(in srgb, var(--bs-color-surface) 18%, transparent) 45%,
+        transparent 72%
+      )
+      center 0 / calc(var(--bs-px) * 30) calc(var(--bs-px) * 30) no-repeat;
+}
+
+html[data-style='minimal'] .bs-side[data-decor='lamp'] .bs-decor {
+  display: none !important;
+}
+
+/*
+ * The separator is decorative and TAKES NO HITS. The line is drawn in `::before`; the item itself is
+ * unpainted + `pointer-events: none`, so the overlap rule does not count it as a "covering element"
+ * (the visual identity stays exactly the same).
+ */
+.bs-sep {
+  flex: none;
+  width: calc(var(--bs-px) * 76);
+  height: calc(var(--bs-px) * 2);
+  margin: calc(var(--bs-px) * 6) 0 calc(var(--bs-px) * 5);
+  pointer-events: none;
+}
+
+.bs-sep::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(var(--bs-color-shade-1) 0 50%, var(--bs-color-border) 50% 100%);
+}
+
+html[data-layout='compact'] .bs-sep {
+  width: calc(var(--bs-px) * 24);
+}
+
+html[data-height='short'] .bs-sep,
+html[data-layout='compact'] .bs-sep {
+  margin-top: auto;
+}
+
+.bs-pers {
+  margin-bottom: calc(var(--bs-px) * 2);
+}
+
+html[data-style='smithy'] .bs-decor ~ .bs-sep {
+  margin-top: calc(var(--bs-px) * 6);
+}
+
+/* ---------------------------------------------------------------- buttons, chips, search */
+.bs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--bs-px) * 3);
+  height: calc(var(--bs-px) * 22);
+  padding: 0 calc(var(--bs-px) * 8);
+  color: var(--bs-color-text);
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui) / 1 var(--bs-font-ui);
+  white-space: nowrap;
+  outline: none;
+  cursor: default;
+}
+
+.bs-btn:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+
+.bs-btn-primary {
+  color: var(--bs-color-on-accent);
+  padding: 0 calc(var(--bs-px) * 9) 0 calc(var(--bs-px) * 8);
+}
+
+.bs-btn-primary .bs-ic {
+  width: calc(var(--bs-px) * 8);
+  height: calc(var(--bs-px) * 8);
+}
+
+.bs-btn-plate {
+  padding: 0 calc(var(--bs-px) * 8);
+  box-shadow: none;
+}
+
+.bs-btn-quiet {
+  height: calc(var(--bs-px) * 16);
+  padding: 0 calc(var(--bs-px) * 4);
+  color: var(--bs-color-text-secondary);
+  font-weight: var(--bs-font-weight-medium);
+}
+
+.bs-btn-quiet:hover {
+  background: var(--bs-color-state-hover);
+  color: var(--bs-color-text);
+}
+
+.bs-btn .bs-svg,
+.bs-chip .bs-svg {
+  width: calc(var(--bs-px) * 8);
+  height: calc(var(--bs-px) * 8);
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bs-svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bs-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 2);
+  flex: none;
+  height: calc(var(--bs-px) * 16);
+  padding: 0 calc(var(--bs-px) * 6);
+  background: var(--bs-color-surface);
+  box-shadow: inset 0 calc(var(--bs-px) * -1) 0 var(--bs-color-border);
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  white-space: nowrap;
+  outline: none;
+  cursor: default;
+}
+
+.bs-chip:hover {
+  background: var(--bs-color-state-hover);
+  color: var(--bs-color-text);
+}
+
+.bs-chip[aria-pressed='true'] {
+  background: var(--bs-color-state-selected);
+  box-shadow:
+    inset 0 var(--bs-border-width) 0 var(--bs-color-border),
+    inset 0 calc(var(--bs-px) * -2) 0 var(--bs-color-marker);
+  color: var(--bs-color-on-selected);
+  font-weight: var(--bs-font-weight-semibold);
+}
+
+.bs-chip:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+  position: relative;
+  z-index: 1;
+}
+
+/* Pressed (active) state: no animation, instant; pixel buttons shift by 1 art pixel. */
+.bs-btn-quiet:active,
+.bs-chip:active,
+.bs-nav:active {
+  background: var(--bs-color-state-active);
+  color: var(--bs-color-text);
+}
+
+.bs-btn-primary:active {
+  transform: translateY(calc(var(--bs-px) * 1));
+  --bs-9: var(--bs-art-btn-hover);
+}
+
+.bs-seg {
+  display: inline-flex;
+  gap: var(--bs-border-width);
+  flex: none;
+}
+
+.bs-search {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  height: calc(var(--bs-px) * 20);
+  background: var(--bs-color-surface-inset);
+  box-shadow:
+    inset 0 var(--bs-border-width) 0 var(--bs-color-shade-1),
+    inset 0 calc(var(--bs-border-width) * -1) 0 var(--bs-color-border);
+}
+
+.bs-search:focus-within {
+  box-shadow: var(--bs-focus-ring);
+}
+
+.bs-search .bs-ic {
+  position: absolute;
+  left: calc(var(--bs-px) * 3);
+  top: calc(var(--bs-px) * 2);
+  pointer-events: none;
+}
+
+.bs-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 calc(var(--bs-px) * 22) 0 calc(var(--bs-px) * 22);
+  background: none;
+  border: 0;
+  outline: none;
+  color: var(--bs-color-text);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui) / 1 var(--bs-font-ui);
+}
+
+.bs-search input::placeholder {
+  color: var(--bs-color-text-secondary);
+  opacity: 1;
+}
+
+.bs-search input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.bs-kbd {
+  position: absolute;
+  right: calc(var(--bs-px) * 4);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0 calc(var(--bs-px) * 3);
+  min-width: calc(var(--bs-px) * 8);
+  text-align: center;
+  background: var(--bs-color-surface);
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-border);
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / calc(var(--bs-px) * 8)
+    var(--bs-font-ui);
+  pointer-events: none;
+}
+
+.bs-search .bs-clear {
+  position: absolute;
+  right: calc(var(--bs-px) * 2);
+  top: calc(var(--bs-px) * 2);
+  width: calc(var(--bs-px) * 16);
+  height: calc(var(--bs-px) * 16);
+  display: grid;
+  place-items: center;
+  color: var(--bs-color-text-secondary);
+  outline: none;
+}
+
+.bs-search .bs-clear:hover {
+  color: var(--bs-color-text);
+  background: var(--bs-color-state-hover);
+}
+
+.bs-search .bs-clear:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+
+.bs-search .bs-clear .bs-svg {
+  width: calc(var(--bs-px) * 8);
+  height: calc(var(--bs-px) * 8);
+}
+
+.bs-search:has(.bs-clear) .bs-kbd {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- popup surfaces: popover, menu, option, dialog, tooltip, toast */
+.bs-pop {
+  position: fixed;
+  z-index: var(--bs-z-popover);
+  min-width: calc(var(--bs-px) * 96);
+  max-width: calc(var(--bs-px) * 190);
+  max-height: calc(100vh - var(--bs-space-8));
+  overflow: auto;
+  background: var(--bs-color-surface);
+  color: var(--bs-color-text);
+}
+
+.bs-menu {
+  display: flex;
+  flex-direction: column;
+  min-width: calc(var(--bs-px) * 84);
+}
+
+.bs-menu-h {
+  padding: calc(var(--bs-px) * 3) calc(var(--bs-px) * 4) calc(var(--bs-px) * 1);
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  letter-spacing: var(--bs-tracking-label);
+}
+
+.bs-menu-i,
+.bs-opt {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 4);
+  min-height: calc(var(--bs-px) * 14);
+  padding: calc(var(--bs-px) * 2) calc(var(--bs-px) * 4);
+  text-align: left;
+  color: var(--bs-color-text);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui) / var(--bs-line-height-tight)
+    var(--bs-font-ui);
+  outline: none;
+  cursor: default;
+  width: 100%;
+}
+
+.bs-menu-i:hover,
+.bs-opt:hover {
+  background: var(--bs-color-state-hover);
+}
+
+.bs-menu-i:focus-visible,
+.bs-opt:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+  position: relative;
+}
+
+.bs-menu-l {
+  flex: 1;
+  min-width: 0;
+}
+
+.bs-menu-hint {
+  color: var(--bs-color-text-faint);
+  font-size: var(--bs-font-size-ui-small);
+}
+
+.bs-menu-mark,
+.bs-opt-mark {
+  flex: none;
+  width: calc(var(--bs-px) * 6);
+  height: calc(var(--bs-px) * 6);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border-strong);
+  border-radius: var(--bs-radius-sm);
+}
+
+[aria-checked='true'] > .bs-menu-mark,
+[aria-checked='true'] > .bs-opt-mark {
+  background: var(--bs-color-accent-text);
+  box-shadow:
+    inset 0 0 0 var(--bs-border-width) var(--bs-color-border-strong),
+    inset 0 0 0 calc(var(--bs-px) * 1.5) var(--bs-color-surface);
+}
+
+/* ---------------------------------------------------------------- select (listbox) */
+/*
+ * ThemedSelect: trigger + portaled list. The selected row is distinct from
+ * hover: state-selected background + check icon; hover is state-hover. The focus ring
+ * is drawn over the neighboring row (position + z-index), not covered by it.
+ */
+.bs-select-t {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--bs-px) * 4);
+  min-width: calc(var(--bs-px) * 44);
+  min-height: calc(var(--bs-px) * 18);
+  padding: calc(var(--bs-px) * 2) calc(var(--bs-px) * 4);
+  background: var(--bs-color-surface-inset);
+  color: var(--bs-color-text);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui) / var(--bs-line-height-tight)
+    var(--bs-font-ui);
+  text-align: left;
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border-strong);
+  outline: none;
+  cursor: default;
+}
+
+.bs-select-t:hover:not(:disabled) {
+  background: var(--bs-color-state-hover);
+}
+
+.bs-select-t[aria-expanded='true'] {
+  background: var(--bs-color-state-active);
+  box-shadow:
+    inset 0 calc(var(--bs-px) * -2) 0 var(--bs-color-marker),
+    inset 0 0 0 var(--bs-border-width) var(--bs-color-border-strong);
+}
+
+.bs-select-t:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+  position: relative;
+  z-index: 1;
+}
+
+.bs-select-t:disabled {
+  background: var(--bs-color-surface);
+  color: var(--bs-color-text-faint);
+}
+
+.bs-select-v {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bs-select-c {
+  flex: none;
+  width: calc(var(--bs-px) * 8);
+  height: calc(var(--bs-px) * 8);
+  color: var(--bs-color-text-secondary);
+}
+
+.bs-select-list {
+  display: flex;
+  flex-direction: column;
+  min-width: calc(var(--bs-px) * 60);
+}
+
+.bs-select-o {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--bs-px) * 4);
+  width: 100%;
+  min-height: calc(var(--bs-px) * 16);
+  padding: calc(var(--bs-px) * 2) calc(var(--bs-px) * 4);
+  text-align: left;
+  color: var(--bs-color-text);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui) / var(--bs-line-height-tight)
+    var(--bs-font-ui);
+  outline: none;
+  cursor: default;
+}
+
+/*
+ * Row hover `row-hover`: in Minimal Dark the shared `state-hover` is 1/255 away from the popup surface (surface-raised), so the hovered row
+ * was indistinguishable (matrix `selected-distinct`, `reader-zoom-list-open`); `row-hover` darkens in that theme and is the same as `state-hover` in the other three.
+ */
+.bs-select-o:hover {
+  background: var(--bs-color-row-hover);
+}
+
+.bs-select-o[aria-selected='true'] {
+  background: var(--bs-color-state-selected);
+  color: var(--bs-color-on-selected);
+}
+
+.bs-select-o:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+  position: relative;
+  z-index: 1;
+}
+
+.bs-select-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(var(--bs-px) * 8);
+  height: calc(var(--bs-px) * 8);
+  visibility: hidden;
+}
+
+.bs-select-o[aria-selected='true'] .bs-select-check {
+  visibility: visible;
+}
+
+.bs-select-check .bs-svg {
+  width: calc(var(--bs-px) * 8);
+  height: calc(var(--bs-px) * 8);
+}
+
+.bs-select-b {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 1);
+  min-width: 0;
+}
+
+.bs-select-l {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bs-select-d {
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+.bs-select-o[aria-selected='true'] .bs-select-d {
+  color: inherit;
+}
+
+.bs-pers-panel {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 6);
+  width: calc(var(--bs-px) * 150);
+}
+
+.bs-ph-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bs-ptitle {
+  font: var(--bs-font-display-weight) var(--bs-font-size-pixel-1) / 1 var(--bs-font-display);
+  letter-spacing: var(--bs-font-display-tracking);
+  color: var(--bs-color-text);
+}
+
+html[data-style='minimal'] .bs-ptitle {
+  font-size: var(--bs-font-size-title);
+  line-height: var(--bs-line-height-tight);
+}
+
+.bs-pgroup {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 2);
+}
+
+.bs-ph {
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  letter-spacing: var(--bs-tracking-label);
+}
+
+.bs-pn {
+  color: var(--bs-color-text-faint);
+  font-size: var(--bs-font-size-ui-small);
+  line-height: var(--bs-line-height-ui);
+}
+
+.bs-popts {
+  display: flex;
+  flex-direction: column;
+}
+
+.bs-pfoot {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.bs-dialog {
+  position: fixed;
+  margin: auto;
+  max-width: calc(var(--bs-px) * 236);
+  width: calc(100vw - var(--bs-space-16));
+  color: var(--bs-color-text);
+  background: var(--bs-color-surface);
+  border: 0;
+  z-index: var(--bs-z-dialog);
+}
+
+.bs-dialog::backdrop {
+  background: var(--bs-color-shadow);
+  opacity: 0.6;
+}
+
+.bs-dialog-h {
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-title) / var(--bs-line-height-tight)
+    var(--bs-font-reading);
+  margin-bottom: calc(var(--bs-px) * 4);
+}
+
+.bs-dialog-b {
+  color: var(--bs-color-text-secondary);
+  font-size: var(--bs-font-size-ui);
+  line-height: var(--bs-line-height-ui);
+  margin-bottom: calc(var(--bs-px) * 8);
+}
+
+.bs-dialog-b > p + p {
+  margin-top: calc(var(--bs-px) * 3);
+}
+
+.bs-warnrow {
+  display: flex;
+  gap: calc(var(--bs-px) * 4);
+  align-items: flex-start;
+  color: var(--bs-color-text);
+}
+
+.bs-warnrow .bs-svg {
+  flex: none;
+  width: calc(var(--bs-px) * 12);
+  height: calc(var(--bs-px) * 12);
+  color: var(--bs-color-danger);
+  stroke-width: 1.8;
+}
+
+.bs-dialog-a {
+  display: flex;
+  gap: calc(var(--bs-px) * 4);
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.bs-tooltip {
+  position: fixed;
+  z-index: var(--bs-z-toast);
+  max-width: calc(var(--bs-px) * 120);
+  padding: calc(var(--bs-px) * 3) calc(var(--bs-px) * 5);
+  background: var(--bs-color-surface-raised);
+  color: var(--bs-color-text);
+  border: var(--bs-border-width) solid var(--bs-color-border-strong);
+  box-shadow: var(--bs-shadow-2);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+  pointer-events: none;
+}
+
+.bs-tooltip b {
+  display: block;
+  font-weight: var(--bs-font-weight-semibold);
+}
+
+.bs-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--bs-px) * 12);
+  transform: translateX(-50%);
+  z-index: var(--bs-z-toast);
+  max-width: calc(var(--bs-px) * 200);
+  color: var(--bs-color-text);
+  background: var(--bs-color-surface);
+  font-size: var(--bs-font-size-ui);
+}
+
+body:has(.bs-side) .bs-toast {
+  left: calc(50% + var(--bs-side-w, calc(var(--bs-px) * 0)) / 2);
+}
+
+body:has(.bs-rd) .bs-toast {
+  bottom: calc(var(--bs-px) * 20);
+}
+
+/* ---------------------------------------------------------------- loading skeleton: checkerboard, no spinner */
+.bs-skel {
+  background: repeating-conic-gradient(
+      var(--bs-color-surface-inset) 0 25%,
+      var(--bs-color-state-hover) 0 50%
+    )
+    0 0 / calc(var(--bs-px) * 4) calc(var(--bs-px) * 4);
+  animation: bs-skel calc(var(--bs-motion-slow) * 5) steps(2, end) infinite;
+}
+
+@keyframes bs-skel {
+  to {
+    background-position: calc(var(--bs-px) * 4) 0;
+  }
+}
+
+/* ---------------------------------------------------------------- scrollbar (one shared pattern) */
+/*
+ * Every scrollable container (reader single-page/continuous surface, the side panel's
+ * four tabs, Stats, Notes, Bookmarks, Collections, Settings, the
+ * library list, dropdowns and dialogs) uses the same tokenized bar. The pattern
+ * is at the ROOT level: new containers are covered without adding a class, and the
+ * gray/white Windows default remains nowhere. Width is a whole multiple of the art pixel
+ * (`--bs-scrollbar-w`, layout.ts). The `.bs-scroll` class is a semantic marker of
+ * scrollable containers; it does not repeat the rule. `scrollbar-width`/`scrollbar-color`
+ * are the standard properties; the WebKit pseudo-elements use the same tokens for older WebView2 versions.
+ */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--bs-color-scrollbar-thumb) var(--bs-color-scrollbar-track);
+}
+
+*::-webkit-scrollbar {
+  width: var(--bs-scrollbar-w);
+  height: var(--bs-scrollbar-w);
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--bs-color-scrollbar-track);
+  box-shadow: inset var(--bs-border-width) 0 0 var(--bs-color-shade-1);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--bs-color-scrollbar-thumb);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+  border-radius: var(--bs-radius-sm);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--bs-color-scrollbar-thumb-hover);
+}
+
+*::-webkit-scrollbar-corner {
+  background: var(--bs-color-scrollbar-track);
+}
+
+/* ---------------------------------------------------------------- Minimal: flat surface, thin line, small corner, single accent */
+html[data-style='minimal'] .bs-app {
+  padding: 0;
+  gap: 0;
+}
+
+html[data-style='minimal'] body {
+  background-image: none;
+}
+
+html[data-style='minimal'] .bs-main {
+  gap: 0;
+  background: var(--bs-color-surface);
+}
+
+html[data-style='minimal'] .bs-topbar {
+  padding: calc(var(--bs-px) * 8) calc(var(--bs-px) * 12) 0;
+}
+
+html[data-style='minimal'] .bs-body {
+  gap: 0;
+}
+
+html[data-style='minimal'] .bs-frame,
+html[data-style='minimal'] .bs-panel {
+  padding: 0;
+}
+
+html[data-style='minimal'] .bs-pop,
+html[data-style='minimal'] .bs-dialog,
+html[data-style='minimal'] .bs-toast {
+  padding: calc(var(--bs-px) * 6);
+  background: var(--bs-color-surface-raised);
+  border: var(--bs-border-width) solid var(--bs-color-border-strong);
+  border-radius: var(--bs-radius-lg);
+  box-shadow: var(--bs-shadow-2);
+}
+
+html[data-style='minimal'] .bs-side {
+  align-items: stretch;
+  padding: calc(var(--bs-px) * 6) calc(var(--bs-px) * 4) calc(var(--bs-px) * 4);
+  background: var(--bs-color-surface-inset);
+  background-image: none;
+  border-right: var(--bs-border-width) solid var(--bs-color-border);
+}
+
+html[data-style='minimal'] .bs-sign {
+  width: auto;
+  height: auto;
+  background: none;
+  display: flex;
+  align-items: center;
+  gap: var(--bs-space-2);
+  padding: var(--bs-space-1) var(--bs-space-3) var(--bs-space-8);
+}
+
+html[data-style='minimal'] .bs-word {
+  position: static;
+  display: block;
+  height: auto;
+  font: var(--bs-font-display-weight) var(--bs-font-size-ui-large) / 1 var(--bs-font-display);
+  letter-spacing: var(--bs-font-display-tracking);
+  color: var(--bs-color-text);
+}
+
+html[data-style='minimal'] .bs-sign .bs-spark {
+  display: block;
+  width: calc(var(--bs-px) * 8);
+  height: calc(var(--bs-px) * 8);
+  color: var(--bs-color-accent-text);
+  fill: currentColor;
+  stroke: none;
+}
+
+html[data-style='minimal'][data-layout='compact'] .bs-sign .bs-word {
+  display: none;
+}
+
+html[data-style='minimal'][data-layout='compact'] .bs-sign {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+html[data-style='minimal'] .bs-navlist {
+  margin: 0;
+  gap: var(--bs-border-width);
+}
+
+html[data-style='minimal'] .bs-nav,
+html[data-style='minimal'][data-layout='compact'] .bs-nav {
+  width: auto;
+  height: calc(var(--bs-px) * 18);
+  padding: 0 var(--bs-space-3);
+  gap: var(--bs-space-3);
+  background: none;
+  border-radius: var(--bs-radius-md);
+  color: var(--bs-color-text-secondary);
+  font-weight: var(--bs-font-weight-medium);
+}
+
+html[data-style='minimal'][data-layout='compact'] .bs-nav {
+  justify-content: center;
+  padding: 0;
+}
+
+html[data-style='minimal'] .bs-nav:hover {
+  background: var(--bs-color-state-hover);
+  color: var(--bs-color-text);
+}
+
+html[data-style='minimal'] .bs-nav[aria-current='page'] {
+  background: var(--bs-sel-wash);
+  box-shadow: var(--bs-sel-bar-l);
+  color: var(--bs-color-on-selected);
+}
+
+html[data-style='minimal'] .bs-nav[aria-current='page'] .bs-ic {
+  color: var(--bs-color-accent-text);
+}
+
+html[data-style='minimal'] .bs-ic {
+  display: grid;
+  place-items: center;
+  width: calc(var(--bs-px) * 9);
+  height: calc(var(--bs-px) * 9);
+  background: none !important;
+}
+
+html[data-style='minimal'] .bs-ic .bs-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+html[data-style='minimal'] .bs-ic[data-ic='plus'] {
+  width: calc(var(--bs-px) * 8);
+  height: calc(var(--bs-px) * 8);
+}
+
+html[data-style='minimal'] .bs-decor {
+  display: none !important;
+}
+
+html[data-style='minimal'] .bs-sep {
+  width: auto;
+  height: var(--bs-border-width);
+  margin: auto 0 calc(var(--bs-px) * 3);
+}
+
+html[data-style='minimal'] .bs-sep::before {
+  background: var(--bs-color-border);
+}
+
+html[data-style='minimal'] .bs-tip {
+  background: var(--bs-color-surface-inverse);
+  color: var(--bs-color-text-inverse);
+  box-shadow: var(--bs-shadow-2);
+  border-radius: var(--bs-radius-sm);
+}
+
+html[data-style='minimal'] .bs-btn {
+  height: var(--bs-size-control);
+  border-radius: var(--bs-radius-md);
+  padding: 0 var(--bs-space-4);
+  background: var(--bs-color-surface-raised);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border-strong);
+}
+
+html[data-style='minimal'] .bs-btn:hover {
+  background: var(--bs-color-state-hover);
+}
+
+html[data-style='minimal'] .bs-btn-primary {
+  background: var(--bs-color-accent);
+  color: var(--bs-color-on-accent);
+  box-shadow: none;
+}
+
+html[data-style='minimal'] .bs-btn-primary:hover {
+  background: var(--bs-color-accent-hover);
+}
+
+html[data-style='minimal'] .bs-btn-quiet {
+  background: none;
+  box-shadow: none;
+  height: var(--bs-size-control);
+}
+
+html[data-style='minimal'] .bs-btn:focus-visible,
+html[data-style='minimal'] .bs-nav:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+
+html[data-style='minimal'] .bs-chip {
+  height: calc(var(--bs-px) * 15);
+  padding: 0 var(--bs-space-4);
+  border-radius: var(--bs-radius-md);
+  background: none;
+  box-shadow: none;
+  font-size: var(--bs-font-size-ui);
+  font-weight: var(--bs-font-weight-medium);
+}
+
+html[data-style='minimal'] .bs-chip:hover {
+  background: var(--bs-color-state-hover);
+}
+
+/*
+ * Minimal selected state (WCAG 1.4.11): a light soft tint alone is not distinguishable (in Minimal Dark the mean color distance is 7/255).
+ * A 26% wash with the marker color (same ratio on every surface, text >= 7.9:1; selected/ordinary distance >= 27/255) + a 1 pixel marker stripe (>= 3:1) are used together;
+ * the stripe form is fixed per component: chip/tab = underline, navigation/side tab/list = left bar.
+ */
+html[data-style='minimal'] {
+  --bs-sel-wash: color-mix(in srgb, var(--bs-color-marker) 26%, transparent);
+  --bs-sel-bar-b: inset 0 calc(var(--bs-px) * -1) 0 var(--bs-color-marker);
+  --bs-sel-bar-l: inset calc(var(--bs-px) * 1) 0 0 var(--bs-color-marker);
+}
+
+html[data-style='minimal'] .bs-chip[aria-pressed='true'] {
+  background: var(--bs-sel-wash);
+  box-shadow: var(--bs-sel-bar-b);
+  color: var(--bs-color-on-selected);
+}
+
+html[data-style='minimal'] .bs-chip:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+
+html[data-style='minimal'] .bs-btn:active,
+html[data-style='minimal'] .bs-chip:active {
+  background: var(--bs-color-state-active);
+  color: var(--bs-color-text);
+}
+
+html[data-style='minimal'] .bs-btn-primary:active {
+  background: var(--bs-color-accent-active);
+  color: var(--bs-color-on-accent);
+}
+
+html[data-style='minimal'] .bs-search {
+  height: var(--bs-size-control);
+  background: var(--bs-color-surface-inset);
+  border: var(--bs-border-width) solid var(--bs-color-border-strong);
+  border-radius: var(--bs-radius-md);
+  box-shadow: none;
+}
+
+html[data-style='minimal'] .bs-search:focus-within {
+  box-shadow: var(--bs-focus-ring);
+}
+
+html[data-style='minimal'] .bs-search .bs-ic {
+  top: 50%;
+  left: var(--bs-space-3);
+  transform: translateY(-50%);
+}
+
+html[data-style='minimal'] .bs-search input {
+  padding-left: calc(var(--bs-px) * 18);
+}
+
+html[data-style='minimal'] .bs-kbd {
+  border-radius: var(--bs-radius-sm);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border);
+}
+
+html[data-style='minimal'] .bs-menu-i:hover,
+html[data-style='minimal'] .bs-opt:hover {
+  border-radius: var(--bs-radius-sm);
+}
+
+html[data-style='minimal'] .bs-menu-mark,
+html[data-style='minimal'] .bs-opt-mark {
+  border-radius: 50%;
+}
+
+/* Minimal: flat surface + thin border; Smithy keeps the plate frame (.bs-panel). */
+html[data-style='minimal'] .bs-select-t {
+  border-radius: var(--bs-radius-sm);
+  background: var(--bs-color-surface);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border);
+}
+
+html[data-style='minimal'] .bs-select-t:hover:not(:disabled) {
+  background: var(--bs-color-state-hover);
+}
+
+html[data-style='minimal'] .bs-select-t[aria-expanded='true'] {
+  background: var(--bs-color-state-active);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border-strong);
+}
+
+html[data-style='minimal'] .bs-select-o {
+  border-radius: var(--bs-radius-sm);
+}
+
+html[data-style='minimal'] .bs-select-o[aria-selected='true'] {
+  background: var(--bs-sel-wash);
+  box-shadow: var(--bs-sel-bar-l);
+}
+
+/* Minimal menu row (Shelves, Filters, Sort, View): the selected row was distinguished only by the radio dot (matrix selected-distinct, 120 cells); shared wash + left bar. */
+html[data-style='minimal'] .bs-menu-i[aria-checked='true'] {
+  background: var(--bs-sel-wash);
+  box-shadow: var(--bs-sel-bar-l);
+}
+
+html[data-style='minimal'] .bs-menu-i[aria-checked='true']:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+
+html[data-style='minimal'] .bs-skel {
+  border-radius: var(--bs-radius-sm);
+}
+
+html[data-style='minimal'] .bs-tooltip {
+  border-radius: var(--bs-radius-sm);
+}
+
+/* ---------------------------------------------------------------- accessibility: motion, high contrast */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .bs-btn,
+  .bs-chip,
+  .bs-search,
+  .bs-pop,
+  .bs-dialog,
+  .bs-toast,
+  .bs-nav,
+  .bs-opt,
+  .bs-menu-i,
+  .bs-select-t,
+  .bs-select-o {
+    outline: var(--bs-border-width) solid CanvasText;
+    outline-offset: calc(var(--bs-border-width) * -1);
+  }
+
+  .bs-nav[aria-current='page'],
+  .bs-chip[aria-pressed='true'],
+  .bs-select-o[aria-selected='true'],
+  [aria-checked='true'] > .bs-menu-mark,
+  [aria-checked='true'] > .bs-opt-mark {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  :focus-visible {
+    outline: calc(var(--bs-border-width) * 2) solid Highlight;
+    outline-offset: var(--bs-border-width);
+  }
+}
+
+/*
+ * ---------------------------------------------------------------- 16x16 label icons
+ * A container carrying `data-px="import|check|you|apprentice"` shows a multi-color 16 art pixel exact-scale sprite in Smithy
+ * (token `--bs-art-icon-<name>`, separate day/night sets; `reader-art.css`) and hides the line SVG inside it. In Minimal the container
+ * does not change: the line SVG (`currentColor`) remains.
+ */
+html[data-style='smithy'] [data-px] {
+  flex: none;
+  display: block;
+  width: calc(var(--bs-px) * 16);
+  height: calc(var(--bs-px) * 16);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
+html[data-style='smithy'] [data-px] .bs-svg {
+  display: none;
+}
+
+html[data-style='smithy'] [data-px='import'] {
+  background-image: var(--bs-art-icon-import);
+}
+html[data-style='smithy'] [data-px='check'] {
+  background-image: var(--bs-art-icon-check);
+}
+html[data-style='smithy'] [data-px='you'] {
+  background-image: var(--bs-art-icon-you);
+}
+html[data-style='smithy'] [data-px='apprentice'] {
+  background-image: var(--bs-art-icon-apprentice);
+}

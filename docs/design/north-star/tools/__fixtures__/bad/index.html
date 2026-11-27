@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Bad</title>
+<link rel="stylesheet" href="https://cdn.example.com/x.css">
+<link rel="stylesheet" href="app.css">
+<style>.z { color: blue; }</style>
+</head>
+<body>
+<p style="color: #00ff00; margin: 0">Kitap ekle</p>
+<img src="https://example.com/a.png" alt="">
+<button type="button" title="Kapat"></button>
+<span data-i18n="bad.label">Yazı</span>
+<span data-i18n="bad.nokey"></span>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+<script>var q = BS.t('bad.inline.missing');</script>
+</body>
+</html>

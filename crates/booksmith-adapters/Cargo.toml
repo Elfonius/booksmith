@@ -1,0 +1,27 @@
+[package]
+name = "booksmith-adapters"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+publish = false
+description = "BookSmith PDF/EPUB/comic adapters: open, metadata, text, page/flow access."
+
+[dependencies]
+booksmith-core = { path = "../booksmith-core" }
+# Raw DEFLATE decoder only (CBZ entries). Already in `Cargo.lock` (png/tauri chain);
+# no new package added. License: MIT OR Apache-2.0.
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+# Entry integrity (CRC-32). Already locked via the `flate2` chain. License: MIT OR Apache-2.0 (+ Zlib part).
+crc32fast = "1"
+thiserror = { workspace = true }
+unrar = "0.5.8"
+
+[features]
+# Exposes the test helpers (`testutil`); only for other crates' tests.
+test-support = []
+
+[dev-dependencies]
+tempfile = "3"

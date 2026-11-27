@@ -1,0 +1,520 @@
+{
+  "schema": 1,
+  "books": [
+    {
+      "id": "01a1a861-6eb6-7280-a668-1a834e191ab1",
+      "title": "smoke-01",
+      "annotations": [
+        {
+          "id": "01a1a861-6f6a-7576-86e6-3df4e7251539",
+          "book_id": "01a1a861-6eb6-7280-a668-1a834e191ab1",
+          "kind": "highlight",
+          "color": "yellow",
+          "quote": "Işık yayıldı ve gölgeler geri çekildi 1.1",
+          "note": "Kâğıt notu 1.1",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":1,\"page_label\":\"1\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":1,\"rects\":[{\"x\":0.1,\"y\":0.1,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"Işık yayıldı ve gölgeler geri çekildi 1.1\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:2d1e1b5c53350a5128bdae0d6a0beb0348daafbe9aff926a5374ff106704c748",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-6f79-74d7-8b62-0c3e518340c8",
+          "book_id": "01a1a861-6eb6-7280-a668-1a834e191ab1",
+          "kind": "highlight",
+          "color": "green",
+          "quote": "İstanbul’da kâğıt ve mürekkep 1.2",
+          "note": "Sonra tekrar oku 1.2",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":2,\"page_label\":\"2\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":2,\"rects\":[{\"x\":0.1,\"y\":0.19,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"İstanbul’da kâğıt ve mürekkep 1.2\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:2d1e1b5c53350a5128bdae0d6a0beb0348daafbe9aff926a5374ff106704c748",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-6f91-7655-989c-cca9b7410ef6",
+          "book_id": "01a1a861-6eb6-7280-a668-1a834e191ab1",
+          "kind": "highlight",
+          "color": "pink",
+          "quote": "Şiirin ritmi nefesle başlar 1.4",
+          "note": null,
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":4,\"page_label\":\"4\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":4,\"rects\":[{\"x\":0.1,\"y\":0.37,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"Şiirin ritmi nefesle başlar 1.4\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:2d1e1b5c53350a5128bdae0d6a0beb0348daafbe9aff926a5374ff106704c748",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-6f9d-764f-b0d5-4d0ef84611ac",
+          "book_id": "01a1a861-6eb6-7280-a668-1a834e191ab1",
+          "kind": "highlight",
+          "color": "yellow",
+          "quote": "ğüşiöç denemesi: ılık süt 1.5",
+          "note": "Çok önemli 1.5",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":5,\"page_label\":\"5\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":5,\"rects\":[{\"x\":0.1,\"y\":0.46,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"ğüşiöç denemesi: ılık süt 1.5\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:2d1e1b5c53350a5128bdae0d6a0beb0348daafbe9aff926a5374ff106704c748",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-6fa7-7226-8ea5-51874c3358a7",
+          "book_id": "01a1a861-6eb6-7280-a668-1a834e191ab1",
+          "kind": "bookmark",
+          "color": null,
+          "quote": null,
+          "note": "Kâğıt notu 1.6",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":6,\"page_label\":\"6\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":6,\"rects\":[{\"x\":0.1,\"y\":0.55,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"Işık yayıldı ve gölgeler geri çekildi 1.6\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:2d1e1b5c53350a5128bdae0d6a0beb0348daafbe9aff926a5374ff106704c748",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-6fb4-7141-951d-51dce8d02212",
+          "book_id": "01a1a861-6eb6-7280-a668-1a834e191ab1",
+          "kind": "highlight",
+          "color": "blue",
+          "quote": "İstanbul’da kâğıt ve mürekkep 1.7",
+          "note": "Sonra tekrar oku 1.7",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":7,\"page_label\":\"7\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":7,\"rects\":[{\"x\":0.1,\"y\":0.64,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"İstanbul’da kâğıt ve mürekkep 1.7\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:2d1e1b5c53350a5128bdae0d6a0beb0348daafbe9aff926a5374ff106704c748",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-6fc0-7579-a75e-90c5312b3fe6",
+          "book_id": "01a1a861-6eb6-7280-a668-1a834e191ab1",
+          "kind": "highlight",
+          "color": "pink",
+          "quote": "ÖĞRENCİ okul yolunda yürüdü 1.8",
+          "note": "İlginç bir fikir 1.8",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":8,\"page_label\":\"8\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":8,\"rects\":[{\"x\":0.1,\"y\":0.73,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"ÖĞRENCİ okul yolunda yürüdü 1.8\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:2d1e1b5c53350a5128bdae0d6a0beb0348daafbe9aff926a5374ff106704c748",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-6fcd-708a-9682-1fe2cfbf6576",
+          "book_id": "01a1a861-6eb6-7280-a668-1a834e191ab1",
+          "kind": "page_note",
+          "color": "yellow",
+          "quote": "Şiirin ritmi nefesle başlar 1.9",
+          "note": null,
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":9,\"page_label\":\"9\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":9,\"rects\":[{\"x\":0.1,\"y\":0.1,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"Şiirin ritmi nefesle başlar 1.9\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:2d1e1b5c53350a5128bdae0d6a0beb0348daafbe9aff926a5374ff106704c748",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-6fdb-76fb-837e-8dc3104d2e4d",
+          "book_id": "01a1a861-6eb6-7280-a668-1a834e191ab1",
+          "kind": "highlight",
+          "color": "green",
+          "quote": "ğüşiöç denemesi: ılık süt 1.10",
+          "note": "Çok önemli 1.10",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":1,\"page_label\":\"1\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":1,\"rects\":[{\"x\":0.1,\"y\":0.19,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"ğüşiöç denemesi: ılık süt 1.10\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:2d1e1b5c53350a5128bdae0d6a0beb0348daafbe9aff926a5374ff106704c748",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-6fe6-75d4-aaa7-61e927389bc7",
+          "book_id": "01a1a861-6eb6-7280-a668-1a834e191ab1",
+          "kind": "highlight",
+          "color": "blue",
+          "quote": "Işık yayıldı ve gölgeler geri çekildi 1.11",
+          "note": "Kâğıt notu 1.11",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":2,\"page_label\":\"2\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":2,\"rects\":[{\"x\":0.1,\"y\":0.28,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"Işık yayıldı ve gölgeler geri çekildi 1.11\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:2d1e1b5c53350a5128bdae0d6a0beb0348daafbe9aff926a5374ff106704c748",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-6ff2-7798-a3ae-0b01f2fb8477",
+          "book_id": "01a1a861-6eb6-7280-a668-1a834e191ab1",
+          "kind": "bookmark",
+          "color": null,
+          "quote": null,
+          "note": "Sonra tekrar oku 1.12",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":3,\"page_label\":\"3\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":3,\"rects\":[{\"x\":0.1,\"y\":0.37,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"İstanbul’da kâğıt ve mürekkep 1.12\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:2d1e1b5c53350a5128bdae0d6a0beb0348daafbe9aff926a5374ff106704c748",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-6ffd-77f1-88d7-7d259271b175",
+          "book_id": "01a1a861-6eb6-7280-a668-1a834e191ab1",
+          "kind": "highlight",
+          "color": "yellow",
+          "quote": "ÖĞRENCİ okul yolunda yürüdü 1.13",
+          "note": "İlginç bir fikir 1.13",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":4,\"page_label\":\"4\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":4,\"rects\":[{\"x\":0.1,\"y\":0.46,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"ÖĞRENCİ okul yolunda yürüdü 1.13\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:2d1e1b5c53350a5128bdae0d6a0beb0348daafbe9aff926a5374ff106704c748",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-700a-7739-84a8-fdf06fb2652e",
+          "book_id": "01a1a861-6eb6-7280-a668-1a834e191ab1",
+          "kind": "highlight",
+          "color": "green",
+          "quote": "Şiirin ritmi nefesle başlar 1.14",
+          "note": null,
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":5,\"page_label\":\"5\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":5,\"rects\":[{\"x\":0.1,\"y\":0.55,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"Şiirin ritmi nefesle başlar 1.14\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:2d1e1b5c53350a5128bdae0d6a0beb0348daafbe9aff926a5374ff106704c748",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-7016-7469-8cf3-6964afe7a838",
+          "book_id": "01a1a861-6eb6-7280-a668-1a834e191ab1",
+          "kind": "page_note",
+          "color": "blue",
+          "quote": "ğüşiöç denemesi: ılık süt 1.15",
+          "note": "Çok önemli 1.15",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":6,\"page_label\":\"6\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":6,\"rects\":[{\"x\":0.1,\"y\":0.64,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"ğüşiöç denemesi: ılık süt 1.15\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:2d1e1b5c53350a5128bdae0d6a0beb0348daafbe9aff926a5374ff106704c748",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-7021-77de-8641-6b10731a4a29",
+          "book_id": "01a1a861-6eb6-7280-a668-1a834e191ab1",
+          "kind": "highlight",
+          "color": "pink",
+          "quote": "Işık yayıldı ve gölgeler geri çekildi 1.16",
+          "note": "Kâğıt notu 1.16",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":7,\"page_label\":\"7\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":7,\"rects\":[{\"x\":0.1,\"y\":0.73,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"Işık yayıldı ve gölgeler geri çekildi 1.16\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:2d1e1b5c53350a5128bdae0d6a0beb0348daafbe9aff926a5374ff106704c748",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-702e-7698-8d50-098674edc4a3",
+          "book_id": "01a1a861-6eb6-7280-a668-1a834e191ab1",
+          "kind": "highlight",
+          "color": "yellow",
+          "quote": "İstanbul’da kâğıt ve mürekkep 1.17",
+          "note": "Sonra tekrar oku 1.17",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":8,\"page_label\":\"8\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":8,\"rects\":[{\"x\":0.1,\"y\":0.1,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"İstanbul’da kâğıt ve mürekkep 1.17\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:2d1e1b5c53350a5128bdae0d6a0beb0348daafbe9aff926a5374ff106704c748",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-703d-75a1-9dd2-2efaee9853b9",
+          "book_id": "01a1a861-6eb6-7280-a668-1a834e191ab1",
+          "kind": "bookmark",
+          "color": null,
+          "quote": null,
+          "note": "İlginç bir fikir 1.18",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":9,\"page_label\":\"9\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":9,\"rects\":[{\"x\":0.1,\"y\":0.19,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"ÖĞRENCİ okul yolunda yürüdü 1.18\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:2d1e1b5c53350a5128bdae0d6a0beb0348daafbe9aff926a5374ff106704c748",
+          "created_at": "2026-11-04T21:05:20Z"
+        }
+      ],
+      "progress": {
+        "book_id": "01a1a861-6eb6-7280-a668-1a834e191ab1",
+        "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":7}",
+        "anchored_hash": "q:2d1e1b5c53350a5128bdae0d6a0beb0348daafbe9aff926a5374ff106704c748",
+        "percent": 0.7,
+        "page_label": "7",
+        "updated_at": "2026-11-04T21:05:20Z"
+      }
+    },
+    {
+      "id": "01a1a861-6ecf-708e-bacb-9f1701770087",
+      "title": "smoke-02",
+      "annotations": [
+        {
+          "id": "01a1a861-7049-76f0-93e2-4f319a0a1d1e",
+          "book_id": "01a1a861-6ecf-708e-bacb-9f1701770087",
+          "kind": "highlight",
+          "color": "yellow",
+          "quote": "İstanbul’da kâğıt ve mürekkep 2.1",
+          "note": "İlginç bir fikir 2.1",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":1,\"page_label\":\"1\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":1,\"rects\":[{\"x\":0.1,\"y\":0.1,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"İstanbul’da kâğıt ve mürekkep 2.1\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:23a4661881511c2de94d6fe17e2de169c10d59a1d8568b8c67a914873d0fa329",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-7056-74d2-9199-b6e26f3636fd",
+          "book_id": "01a1a861-6ecf-708e-bacb-9f1701770087",
+          "kind": "page_note",
+          "color": "green",
+          "quote": "ÖĞRENCİ okul yolunda yürüdü 2.2",
+          "note": null,
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":2,\"page_label\":\"2\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":2,\"rects\":[{\"x\":0.1,\"y\":0.19,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"ÖĞRENCİ okul yolunda yürüdü 2.2\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:23a4661881511c2de94d6fe17e2de169c10d59a1d8568b8c67a914873d0fa329",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-7062-7375-8625-5f7471f1b0b3",
+          "book_id": "01a1a861-6ecf-708e-bacb-9f1701770087",
+          "kind": "highlight",
+          "color": "blue",
+          "quote": "Şiirin ritmi nefesle başlar 2.3",
+          "note": "Çok önemli 2.3",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":3,\"page_label\":\"3\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":3,\"rects\":[{\"x\":0.1,\"y\":0.28,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"Şiirin ritmi nefesle başlar 2.3\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:23a4661881511c2de94d6fe17e2de169c10d59a1d8568b8c67a914873d0fa329",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-706f-7037-a947-69ad31711a63",
+          "book_id": "01a1a861-6ecf-708e-bacb-9f1701770087",
+          "kind": "highlight",
+          "color": "pink",
+          "quote": "ğüşiöç denemesi: ılık süt 2.4",
+          "note": "Kâğıt notu 2.4",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":4,\"page_label\":\"4\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":4,\"rects\":[{\"x\":0.1,\"y\":0.37,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"ğüşiöç denemesi: ılık süt 2.4\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:23a4661881511c2de94d6fe17e2de169c10d59a1d8568b8c67a914873d0fa329",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-708c-728b-9e89-ac22d30b1d7c",
+          "book_id": "01a1a861-6ecf-708e-bacb-9f1701770087",
+          "kind": "highlight",
+          "color": "green",
+          "quote": "İstanbul’da kâğıt ve mürekkep 2.6",
+          "note": "İlginç bir fikir 2.6",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":6,\"page_label\":\"6\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":6,\"rects\":[{\"x\":0.1,\"y\":0.55,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"İstanbul’da kâğıt ve mürekkep 2.6\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:23a4661881511c2de94d6fe17e2de169c10d59a1d8568b8c67a914873d0fa329",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-7098-70ac-aad6-c36b5ae99f89",
+          "book_id": "01a1a861-6ecf-708e-bacb-9f1701770087",
+          "kind": "highlight",
+          "color": "blue",
+          "quote": "ÖĞRENCİ okul yolunda yürüdü 2.7",
+          "note": null,
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":7,\"page_label\":\"7\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":7,\"rects\":[{\"x\":0.1,\"y\":0.64,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"ÖĞRENCİ okul yolunda yürüdü 2.7\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:23a4661881511c2de94d6fe17e2de169c10d59a1d8568b8c67a914873d0fa329",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-70a6-72e7-b1dd-af85d0b63ccf",
+          "book_id": "01a1a861-6ecf-708e-bacb-9f1701770087",
+          "kind": "page_note",
+          "color": "pink",
+          "quote": "Şiirin ritmi nefesle başlar 2.8",
+          "note": "Çok önemli 2.8",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":8,\"page_label\":\"8\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":8,\"rects\":[{\"x\":0.1,\"y\":0.73,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"Şiirin ritmi nefesle başlar 2.8\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:23a4661881511c2de94d6fe17e2de169c10d59a1d8568b8c67a914873d0fa329",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-70b5-701d-9320-b96070bfee64",
+          "book_id": "01a1a861-6ecf-708e-bacb-9f1701770087",
+          "kind": "highlight",
+          "color": "yellow",
+          "quote": "ğüşiöç denemesi: ılık süt 2.9",
+          "note": "Kâğıt notu 2.9",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":9,\"page_label\":\"9\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":9,\"rects\":[{\"x\":0.1,\"y\":0.1,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"ğüşiöç denemesi: ılık süt 2.9\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:23a4661881511c2de94d6fe17e2de169c10d59a1d8568b8c67a914873d0fa329",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-70c3-7543-bc36-2e6a5aed9438",
+          "book_id": "01a1a861-6ecf-708e-bacb-9f1701770087",
+          "kind": "highlight",
+          "color": "green",
+          "quote": "Işık yayıldı ve gölgeler geri çekildi 2.10",
+          "note": "Sonra tekrar oku 2.10",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":1,\"page_label\":\"1\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":1,\"rects\":[{\"x\":0.1,\"y\":0.19,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"Işık yayıldı ve gölgeler geri çekildi 2.10\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:23a4661881511c2de94d6fe17e2de169c10d59a1d8568b8c67a914873d0fa329",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-70d0-7195-8fff-9e6f0adccee6",
+          "book_id": "01a1a861-6ecf-708e-bacb-9f1701770087",
+          "kind": "bookmark",
+          "color": null,
+          "quote": null,
+          "note": "İlginç bir fikir 2.11",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":2,\"page_label\":\"2\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":2,\"rects\":[{\"x\":0.1,\"y\":0.28,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"İstanbul’da kâğıt ve mürekkep 2.11\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:23a4661881511c2de94d6fe17e2de169c10d59a1d8568b8c67a914873d0fa329",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-70dc-7136-ba7f-29e68701b3f2",
+          "book_id": "01a1a861-6ecf-708e-bacb-9f1701770087",
+          "kind": "highlight",
+          "color": "pink",
+          "quote": "ÖĞRENCİ okul yolunda yürüdü 2.12",
+          "note": null,
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":3,\"page_label\":\"3\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":3,\"rects\":[{\"x\":0.1,\"y\":0.37,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"ÖĞRENCİ okul yolunda yürüdü 2.12\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:23a4661881511c2de94d6fe17e2de169c10d59a1d8568b8c67a914873d0fa329",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-70ea-738c-ab72-f2ab7adf0e8a",
+          "book_id": "01a1a861-6ecf-708e-bacb-9f1701770087",
+          "kind": "highlight",
+          "color": "yellow",
+          "quote": "Şiirin ritmi nefesle başlar 2.13",
+          "note": "Çok önemli 2.13",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":4,\"page_label\":\"4\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":4,\"rects\":[{\"x\":0.1,\"y\":0.46,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"Şiirin ritmi nefesle başlar 2.13\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:23a4661881511c2de94d6fe17e2de169c10d59a1d8568b8c67a914873d0fa329",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-70f8-74a5-9a61-6c7068c779b2",
+          "book_id": "01a1a861-6ecf-708e-bacb-9f1701770087",
+          "kind": "page_note",
+          "color": "green",
+          "quote": "ğüşiöç denemesi: ılık süt 2.14",
+          "note": "Kâğıt notu 2.14",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":5,\"page_label\":\"5\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":5,\"rects\":[{\"x\":0.1,\"y\":0.55,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"ğüşiöç denemesi: ılık süt 2.14\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:23a4661881511c2de94d6fe17e2de169c10d59a1d8568b8c67a914873d0fa329",
+          "created_at": "2026-11-04T21:05:20Z"
+        }
+      ],
+      "progress": {
+        "book_id": "01a1a861-6ecf-708e-bacb-9f1701770087",
+        "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":4}",
+        "anchored_hash": "q:23a4661881511c2de94d6fe17e2de169c10d59a1d8568b8c67a914873d0fa329",
+        "percent": 0.4,
+        "page_label": "4",
+        "updated_at": "2026-11-04T21:05:20Z"
+      }
+    },
+    {
+      "id": "01a1a861-6eeb-73e7-b3dd-808041232092",
+      "title": "smoke-03",
+      "annotations": [
+        {
+          "id": "01a1a861-7106-7179-9dee-49ff9918784c",
+          "book_id": "01a1a861-6eeb-73e7-b3dd-808041232092",
+          "kind": "page_note",
+          "color": "yellow",
+          "quote": "ÖĞRENCİ okul yolunda yürüdü 3.1",
+          "note": "Çok önemli 3.1",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":1,\"page_label\":\"1\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":1,\"rects\":[{\"x\":0.1,\"y\":0.1,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"ÖĞRENCİ okul yolunda yürüdü 3.1\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:52615c1c678089640594ea45f5a8fc47b3f124b709a991eac67d817deac9f6a2",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-7112-74a1-ba10-1750add8b7d9",
+          "book_id": "01a1a861-6eeb-73e7-b3dd-808041232092",
+          "kind": "highlight",
+          "color": "green",
+          "quote": "Şiirin ritmi nefesle başlar 3.2",
+          "note": "Kâğıt notu 3.2",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":2,\"page_label\":\"2\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":2,\"rects\":[{\"x\":0.1,\"y\":0.19,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"Şiirin ritmi nefesle başlar 3.2\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:52615c1c678089640594ea45f5a8fc47b3f124b709a991eac67d817deac9f6a2",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-711e-77a5-ba26-f95baa5a32c2",
+          "book_id": "01a1a861-6eeb-73e7-b3dd-808041232092",
+          "kind": "highlight",
+          "color": "blue",
+          "quote": "ğüşiöç denemesi: ılık süt 3.3",
+          "note": "Sonra tekrar oku 3.3",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":3,\"page_label\":\"3\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":3,\"rects\":[{\"x\":0.1,\"y\":0.28,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"ğüşiöç denemesi: ılık süt 3.3\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:52615c1c678089640594ea45f5a8fc47b3f124b709a991eac67d817deac9f6a2",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-7130-71cc-8015-70c6ca9e1b00",
+          "book_id": "01a1a861-6eeb-73e7-b3dd-808041232092",
+          "kind": "bookmark",
+          "color": null,
+          "quote": null,
+          "note": "İlginç bir fikir 3.4",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":4,\"page_label\":\"4\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":4,\"rects\":[{\"x\":0.1,\"y\":0.37,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"Işık yayıldı ve gölgeler geri çekildi 3.4\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:52615c1c678089640594ea45f5a8fc47b3f124b709a991eac67d817deac9f6a2",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-713d-77ee-acdb-508e27fc9744",
+          "book_id": "01a1a861-6eeb-73e7-b3dd-808041232092",
+          "kind": "highlight",
+          "color": "yellow",
+          "quote": "İstanbul’da kâğıt ve mürekkep 3.5",
+          "note": null,
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":5,\"page_label\":\"5\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":5,\"rects\":[{\"x\":0.1,\"y\":0.46,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"İstanbul’da kâğıt ve mürekkep 3.5\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:52615c1c678089640594ea45f5a8fc47b3f124b709a991eac67d817deac9f6a2",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-714a-7008-8e75-2b3762e9d9b6",
+          "book_id": "01a1a861-6eeb-73e7-b3dd-808041232092",
+          "kind": "highlight",
+          "color": "green",
+          "quote": "ÖĞRENCİ okul yolunda yürüdü 3.6",
+          "note": "Çok önemli 3.6",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":6,\"page_label\":\"6\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":6,\"rects\":[{\"x\":0.1,\"y\":0.55,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"ÖĞRENCİ okul yolunda yürüdü 3.6\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:52615c1c678089640594ea45f5a8fc47b3f124b709a991eac67d817deac9f6a2",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-7155-70f2-affb-a6b991bd203d",
+          "book_id": "01a1a861-6eeb-73e7-b3dd-808041232092",
+          "kind": "page_note",
+          "color": "blue",
+          "quote": "Şiirin ritmi nefesle başlar 3.7",
+          "note": "Kâğıt notu 3.7",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":7,\"page_label\":\"7\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":7,\"rects\":[{\"x\":0.1,\"y\":0.64,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"Şiirin ritmi nefesle başlar 3.7\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:52615c1c678089640594ea45f5a8fc47b3f124b709a991eac67d817deac9f6a2",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-7164-755d-b0a3-9530950ce917",
+          "book_id": "01a1a861-6eeb-73e7-b3dd-808041232092",
+          "kind": "highlight",
+          "color": "pink",
+          "quote": "ğüşiöç denemesi: ılık süt 3.8",
+          "note": "Sonra tekrar oku 3.8",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":8,\"page_label\":\"8\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":8,\"rects\":[{\"x\":0.1,\"y\":0.73,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"ğüşiöç denemesi: ılık süt 3.8\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:52615c1c678089640594ea45f5a8fc47b3f124b709a991eac67d817deac9f6a2",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-7170-719d-8f0c-cce272861661",
+          "book_id": "01a1a861-6eeb-73e7-b3dd-808041232092",
+          "kind": "highlight",
+          "color": "yellow",
+          "quote": "Işık yayıldı ve gölgeler geri çekildi 3.9",
+          "note": "İlginç bir fikir 3.9",
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":9,\"page_label\":\"9\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":9,\"rects\":[{\"x\":0.1,\"y\":0.1,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"Işık yayıldı ve gölgeler geri çekildi 3.9\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:52615c1c678089640594ea45f5a8fc47b3f124b709a991eac67d817deac9f6a2",
+          "created_at": "2026-11-04T21:05:20Z"
+        },
+        {
+          "id": "01a1a861-717d-76fe-b587-c0d856c16cc9",
+          "book_id": "01a1a861-6eeb-73e7-b3dd-808041232092",
+          "kind": "bookmark",
+          "color": null,
+          "quote": null,
+          "note": null,
+          "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":1,\"page_label\":\"1\",\"page_size\":{\"w\":612,\"h\":792},\"rotation\":0,\"segments\":[{\"page\":1,\"rects\":[{\"x\":0.1,\"y\":0.19,\"w\":0.3,\"h\":0.02}]}],\"quote\":\"İstanbul’da kâğıt ve mürekkep 3.10\",\"prefix\":\"\",\"suffix\":\"\"}",
+          "anchored_hash": "q:52615c1c678089640594ea45f5a8fc47b3f124b709a991eac67d817deac9f6a2",
+          "created_at": "2026-11-04T21:05:20Z"
+        }
+      ],
+      "progress": {
+        "book_id": "01a1a861-6eeb-73e7-b3dd-808041232092",
+        "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":2}",
+        "anchored_hash": "q:52615c1c678089640594ea45f5a8fc47b3f124b709a991eac67d817deac9f6a2",
+        "percent": 0.2,
+        "page_label": "2",
+        "updated_at": "2026-11-04T21:05:20Z"
+      }
+    },
+    {
+      "id": "01a1a861-6f06-7012-8b96-ceafeca665e9",
+      "title": "smoke-04",
+      "annotations": [],
+      "progress": {
+        "book_id": "01a1a861-6f06-7012-8b96-ceafeca665e9",
+        "locator_json": "{\"v\":1,\"type\":\"pdf\",\"page\":9}",
+        "anchored_hash": "q:d783917e1ae4ef72a504e2714ef071971962f1adb1f28f45f0a736e07b9b380e",
+        "percent": 0.9,
+        "page_label": "9",
+        "updated_at": "2026-11-04T21:05:20Z"
+      }
+    },
+    {
+      "id": "01a1a861-6f23-74ce-9caa-bac5d0f2f7e0",
+      "title": "smoke-05",
+      "annotations": [],
+      "progress": null
+    },
+    {
+      "id": "01a1a861-6f3d-7732-9f39-d40dd7d8347a",
+      "title": "smoke-06",
+      "annotations": [],
+      "progress": null
+    },
+    {
+      "id": "01a1a861-6f5b-7258-bd1c-fb199cfe536f",
+      "title": "smoke-rotate90",
+      "annotations": [],
+      "progress": null
+    }
+  ],
+  "annotationCount": 40,
+  "deletedCount": 2
+}

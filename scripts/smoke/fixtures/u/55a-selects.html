@@ -1,0 +1,258 @@
+<!doctype html>
+<!--
+  Positive-control fixture for step 55a (Personalize panel).
+  Implements the EXPECTED behaviour: there is no NATIVE `<select>` in the toolbar; the look button opens the panel;
+  the reading theme radio rows are navigated with arrow keys and selected; selecting "Lantern" sets
+  `data-reading-theme="lantern"` on the root; the label of the `auto` row includes the resolved theme
+  (smithy-night -> "Auto · Lantern"). No external resources (0 network requests).
+-->
+<html lang="en" data-theme="smithy-night" data-reading-theme="dark" data-reading-preference="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>U0.4b fixture 55a — personalise radios</title>
+    <style>
+      :root {
+        --bs-px: 2px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #16100a;
+        color: #e6b86f;
+        font-family: system-ui, sans-serif;
+      }
+      .bs-rd-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 48px;
+        padding: 0 12px;
+        background: #211a12;
+        border-bottom: 1px solid #3a2a18;
+      }
+      .bs-rd-tb {
+        width: 40px;
+        height: 32px;
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+      }
+      .bs-rd-view {
+        height: calc(100vh - 48px);
+        display: grid;
+        place-items: center;
+      }
+      .bs-pers-panel {
+        position: fixed;
+        left: 64px;
+        top: 64px;
+        width: 300px;
+        padding: 12px;
+        background: #211a12;
+        color: #f4ecd8;
+        border: 1px solid #3a2a18;
+        border-radius: 6px;
+        box-shadow: 0 8px 28px rgb(0 0 0 / 55%);
+      }
+      .bs-pers-panel[hidden] {
+        display: none;
+      }
+      .bs-pgroup {
+        margin: 0 0 12px;
+      }
+      .bs-ph {
+        margin: 0 0 6px;
+        font:
+          600 13px/1.2 system-ui,
+          sans-serif;
+      }
+      .bs-popts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .bs-opt {
+        min-height: 30px;
+        padding: 4px 8px;
+        border: 1px solid #3a2a18;
+        border-radius: 4px;
+        background: transparent;
+        color: inherit;
+        font:
+          13px/1.2 system-ui,
+          sans-serif;
+        cursor: pointer;
+      }
+      .bs-opt[aria-checked='true'] {
+        border-color: #e6b86f;
+        background: #3a2a18;
+      }
+      .bs-opt:focus-visible {
+        outline: 2px solid #e6b86f;
+        outline-offset: 1px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bs-rd-bar" role="toolbar" aria-label="Reader toolbar">
+      <button
+        type="button"
+        class="bs-rd-tb"
+        data-act="look"
+        aria-label="Personalise"
+        aria-haspopup="dialog"
+        aria-expanded="false"
+      >
+        Look
+      </button>
+    </div>
+    <div class="bs-rd-view" role="document" aria-label="Fixture page">
+      <p>Fixture page.</p>
+    </div>
+
+    <div class="bs-pers-panel" role="dialog" aria-label="Personalise" hidden>
+      <div class="bs-pgroup" role="radiogroup" aria-label="Application theme">
+        <h3 class="bs-ph">Application theme</h3>
+        <div class="bs-popts">
+          <button
+            type="button"
+            role="radio"
+            class="bs-opt"
+            data-value="smithy-night"
+            aria-checked="true"
+          >
+            Smithy night
+          </button>
+          <button
+            type="button"
+            role="radio"
+            class="bs-opt"
+            data-value="smithy-day"
+            aria-checked="false"
+          >
+            Smithy day
+          </button>
+        </div>
+      </div>
+      <div class="bs-pgroup" role="radiogroup" aria-label="Language">
+        <h3 class="bs-ph">Language</h3>
+        <div class="bs-popts">
+          <button type="button" role="radio" class="bs-opt" data-value="en" aria-checked="true">
+            English
+          </button>
+          <button type="button" role="radio" class="bs-opt" data-value="tr" aria-checked="false">
+            Türkçe
+          </button>
+        </div>
+      </div>
+      <div class="bs-pgroup" role="radiogroup" aria-label="Reading theme">
+        <h3 class="bs-ph">Reading theme</h3>
+        <div class="bs-popts">
+          <button type="button" role="radio" class="bs-opt" data-value="auto" aria-checked="false">
+            Auto · Lantern
+          </button>
+          <button type="button" role="radio" class="bs-opt" data-value="paper" aria-checked="false">
+            Paper
+          </button>
+          <button type="button" role="radio" class="bs-opt" data-value="sepia" aria-checked="false">
+            Sepia
+          </button>
+          <button type="button" role="radio" class="bs-opt" data-value="dark" aria-checked="true">
+            Dark
+          </button>
+          <button type="button" role="radio" class="bs-opt" data-value="eink" aria-checked="false">
+            E-ink
+          </button>
+          <button
+            type="button"
+            role="radio"
+            class="bs-opt"
+            data-value="lantern"
+            aria-checked="false"
+          >
+            Lantern
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        'use strict';
+        var panel = document.querySelector('.bs-pers-panel');
+        var look = document.querySelector('[data-act="look"]');
+        var AUTO_RESOLVES = {
+          'smithy-night': 'lantern',
+          'smithy-day': 'sepia',
+          'minimal-dark': 'dark',
+          'minimal-light': 'paper',
+        };
+
+        function resolved(value) {
+          if (value !== 'auto') return value;
+          return AUTO_RESOLVES[document.documentElement.dataset.theme] || 'paper';
+        }
+
+        function select(option) {
+          var group = option.closest('[role="radiogroup"]');
+          for (var node of group.querySelectorAll('[role="radio"]')) {
+            node.setAttribute('aria-checked', node === option ? 'true' : 'false');
+          }
+          var label = group.getAttribute('aria-label');
+          if (label === 'Reading theme') {
+            document.documentElement.dataset.readingTheme = resolved(option.dataset.value);
+            document.documentElement.dataset.readingPreference = option.dataset.value;
+          }
+        }
+
+        for (var option of panel.querySelectorAll('[role="radio"]')) {
+          option.addEventListener('click', function (event) {
+            select(event.currentTarget);
+          });
+          option.addEventListener('keydown', function (event) {
+            var all = Array.from(
+              event.currentTarget.closest('[role="radiogroup"]').querySelectorAll('[role="radio"]'),
+            );
+            var index = all.indexOf(event.currentTarget);
+            var step =
+              event.key === 'ArrowRight' || event.key === 'ArrowDown'
+                ? 1
+                : event.key === 'ArrowLeft' || event.key === 'ArrowUp'
+                  ? -1
+                  : 0;
+            if (step === 0) return;
+            event.preventDefault();
+            var next = all[(index + step + all.length) % all.length];
+            next.focus();
+            select(next);
+          });
+        }
+
+        function close() {
+          panel.hidden = true;
+          look.setAttribute('aria-expanded', 'false');
+        }
+
+        look.addEventListener('click', function () {
+          if (!panel.hidden) {
+            close();
+            return;
+          }
+          panel.hidden = false;
+          look.setAttribute('aria-expanded', 'true');
+          panel.querySelector('[role="radio"]').focus();
+        });
+
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && !panel.hidden) close();
+        });
+      })();
+    </script>
+  </body>
+</html>

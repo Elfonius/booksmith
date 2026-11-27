@@ -1,0 +1,46 @@
+/*
+ * Comic page (CBZ): structural rules only. No color, size or duration
+ * (token rule); the page box size is written inline by the engine.
+ * The reading-theme filter (`#bs-page-map`) is deliberately not applied to this canvas:
+ * the artwork's colors are not altered (`capabilities.pageTheme`).
+ *
+ * In comics the page frame is the image ITSELF: the reader's paper surface,
+ * paper fill and padding are not drawn in this format. The image sits directly on the
+ * reading area's background; "fit page" fits the visible area, "fit width" fits the
+ * column width (aspect ratio is preserved in the engine).
+ */
+
+.bs-page-comic {
+  position: relative;
+}
+
+.bs-comic-canvas {
+  display: block;
+}
+
+/* No paper surface/frame: the background is the reading area's existing ground. */
+.bs-rd[data-bs-kind='comic'] .bs-rd-sheet {
+  max-width: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Single page: no padding is left around the image. */
+.bs-rd[data-bs-kind='comic'] .bs-rd-page-host {
+  inset: 0;
+}
+
+/*
+ * Continuous mode: only the image, instead of the paper background and the page-box shadow.
+ * If the fitted page strip is small it is centered horizontally (centering is in the component: the content box fills the container,
+ * `pageLeftOffset` centers the page; with `margin-inline: auto` it would be centered twice and push the page right);
+ * the gap between pages stays in the component as `CONTINUOUS_PAGE_GAP_ART` (small).
+ */
+.bs-rd[data-bs-kind='comic'] .bs-rd-continuous {
+  background: transparent;
+}
+
+.bs-rd[data-bs-kind='comic'] .bs-rd-continuous-page {
+  background: transparent;
+  box-shadow: none;
+}

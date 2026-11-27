@@ -1,0 +1,645 @@
+/*
+ * cirak.css — the "Apprentice" chat in the reader side panel.
+ *
+ * The language is from ReaderPanel and the Notebook screen: the same frame/token, the message body is the reading
+ * serif, only the small heading is the pixel/display font. Only --bs-* tokens;
+ * sizes calc(var(--bs-px) * n). No fixed color, px, font or duration.
+ */
+
+/* The chat scrolls within itself; the outer panel body does not scroll. */
+.bs-rd-pbody[data-tab='apprentice'] {
+  display: flex;
+  overflow: hidden;
+  padding-inline-end: 0;
+}
+
+.bs-rd-pbody[data-tab='apprentice']:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+
+.bs-rd-cirak {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  gap: calc(var(--bs-px) * 3);
+  color: var(--bs-color-text);
+}
+
+.bs-rd-cirak-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: calc(var(--bs-px) * 2);
+  flex: none;
+}
+
+.bs-rd-cirak-who {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: calc(var(--bs-px) * 2);
+}
+
+.bs-rd-cirak-title {
+  margin: 0;
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-display-weight) var(--bs-font-size-pixel-1) / 1 var(--bs-font-display);
+  letter-spacing: var(--bs-font-display-tracking);
+  white-space: nowrap;
+}
+
+.bs-rd-cirak-new.bs-btn {
+  flex: none;
+  padding-inline: calc(var(--bs-px) * 4);
+  white-space: nowrap;
+}
+
+.bs-rd-cirak-log {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding-inline-end: calc(var(--bs-px) * 1);
+}
+
+.bs-rd-cirak-empty {
+  margin: 0;
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+.bs-rd-cirak-list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bs-rd-cirak-msg {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 1);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.bs-rd-cirak-msg[data-role='user'] {
+  align-items: flex-end;
+}
+
+.bs-rd-cirak-msg[data-role='apprentice'] {
+  align-items: flex-start;
+}
+
+.bs-rd-cirak-author {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 2);
+  min-width: 0;
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+}
+
+.bs-rd-cirak-author-tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: calc(var(--bs-px) * 9);
+  height: calc(var(--bs-px) * 9);
+  background: var(--bs-color-surface-inset);
+  color: var(--bs-color-text-secondary);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border);
+  border-radius: var(--bs-radius-sm);
+}
+
+.bs-rd-cirak-author[data-role='user'] .bs-rd-cirak-author-tile {
+  background: var(--bs-color-accent-soft);
+  color: var(--bs-color-accent-text);
+}
+
+.bs-rd-cirak-author[data-role='apprentice'] .bs-rd-cirak-author-tile {
+  background: var(--bs-color-info-soft);
+  color: var(--bs-color-info);
+}
+
+/*
+ * Smithy: the label is a 16x16 pixel sprite (`icon-you` / `icon-apprentice`, shell.css `[data-px]`); the box ground and
+ * frame must not stay behind the sprite.
+ */
+html[data-style='smithy'] .bs-rd-cirak-author .bs-rd-cirak-author-tile {
+  background: transparent center / 100% 100% no-repeat;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+html[data-style='smithy'] .bs-rd-cirak-author[data-role='user'] .bs-rd-cirak-author-tile {
+  background-image: var(--bs-art-icon-you);
+}
+
+html[data-style='smithy'] .bs-rd-cirak-author[data-role='apprentice'] .bs-rd-cirak-author-tile {
+  background-image: var(--bs-art-icon-apprentice);
+}
+
+.bs-rd-cirak-author-tile .bs-svg {
+  width: calc(var(--bs-px) * 6);
+  height: calc(var(--bs-px) * 6);
+  stroke-width: 2;
+}
+
+.bs-rd-cirak-author-label {
+  color: var(--bs-color-text);
+}
+
+.bs-rd-cirak-bubble {
+  max-width: 85%;
+  min-width: 0;
+  padding: calc(var(--bs-px) * 2) calc(var(--bs-px) * 3);
+  background: var(--bs-color-surface-inset);
+  color: var(--bs-color-text);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border);
+  border-radius: var(--bs-radius-sm);
+}
+
+.bs-rd-cirak-msg[data-role='user'] .bs-rd-cirak-bubble {
+  background: var(--bs-color-accent-soft);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-accent-text);
+}
+
+.bs-rd-cirak-text {
+  margin: 0;
+  color: var(--bs-color-text);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-large) / var(--bs-line-height-reading)
+    var(--bs-font-reading);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/*
+ * The [n] source marker in the answer: a small superscript. Click/focus runs the action of going
+ * to the page in the same source's chip.
+ */
+.bs-rd-cirak-cite-wrap {
+  white-space: nowrap;
+}
+
+.bs-rd-cirak-sup {
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui-small) / 0 var(--bs-font-ui);
+  vertical-align: super;
+}
+
+.bs-rd-cirak-mark {
+  display: inline;
+  margin: 0;
+  padding: 0 calc(var(--bs-px) * 1);
+  border: 0;
+  border-radius: var(--bs-radius-sm);
+  background: transparent;
+  color: var(--bs-color-accent-text);
+  font: inherit;
+  /*
+   * `.bs-rd-cirak-sup` sets line height to 0 and the button inherited it and
+   * collapsed to 0 height as inline-block (box 9.9×0 px: not clickable with a real mouse). The button carries its own height; the vertical negative margin
+   * only prevents the line box from growing, the click area stays.
+   */
+  line-height: 1;
+  margin-block: calc(var(--bs-px) * -4);
+  text-decoration: underline;
+  text-underline-offset: calc(var(--bs-px) * 1);
+  outline: none;
+  cursor: default;
+}
+
+.bs-rd-cirak-mark:hover {
+  background: var(--bs-color-state-hover);
+}
+
+.bs-rd-cirak-mark:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+  position: relative;
+  z-index: 1;
+}
+
+/*
+ * The bubble narrows to its content (flex-start); the percent width of the skeleton bars would collapse to 0 because of this.
+ * The group carries its own fixed width, bars take percent relative to it.
+ */
+.bs-rd-cirak-skelgroup {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 2);
+  width: calc(var(--bs-px) * 96);
+  max-width: 100%;
+}
+
+.bs-rd-cirak-skel {
+  display: block;
+  height: calc(var(--bs-px) * 4);
+}
+
+.bs-rd-cirak-skel-wide {
+  width: 85%;
+}
+
+.bs-rd-cirak-skel-short {
+  width: 55%;
+}
+
+.bs-rd-cirak-ctx-skel {
+  display: inline-block;
+  width: 55%;
+  height: calc(var(--bs-px) * 4);
+  vertical-align: middle;
+}
+
+.bs-rd-cirak-note {
+  margin: 0;
+  padding-inline-start: calc(var(--bs-px) * 2);
+  border-inline-start: calc(var(--bs-px) * 1) solid var(--bs-color-warning);
+  color: var(--bs-color-text);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+.bs-rd-cirak-note-text {
+  margin: 0;
+}
+
+.bs-rd-cirak-note-meta {
+  margin: calc(var(--bs-px) * 1) 0 0;
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+.bs-rd-cirak-note-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--bs-px) * 2);
+  margin-top: calc(var(--bs-px) * 2);
+}
+
+.bs-rd-cirak-cites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--bs-px) * 1);
+  margin-top: calc(var(--bs-px) * 2);
+}
+
+.bs-rd-cirak-cite {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 1);
+  max-width: 100%;
+  min-height: calc(var(--bs-px) * 14);
+  padding: 0 calc(var(--bs-px) * 2);
+  background: var(--bs-color-accent-soft);
+  color: var(--bs-color-text);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-accent-text);
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  text-decoration: underline;
+  text-underline-offset: calc(var(--bs-px) * 1);
+  outline: none;
+  cursor: default;
+}
+
+.bs-rd-cirak-cite:hover {
+  background: var(--bs-color-state-hover);
+}
+
+.bs-rd-cirak-cite:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+  position: relative;
+  z-index: 1;
+}
+
+.bs-rd-cirak-cite-loc {
+  flex: none;
+}
+
+.bs-rd-cirak-cite-quote {
+  min-width: 0;
+  max-width: calc(var(--bs-px) * 80);
+  overflow: hidden;
+  color: var(--bs-color-text-secondary);
+  font-weight: var(--bs-font-weight-regular);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bs-rd-cirak-compose {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 2);
+  padding-top: calc(var(--bs-px) * 3);
+  border-top: var(--bs-border-width) solid var(--bs-color-border);
+}
+
+.bs-rd-cirak-input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(var(--bs-px) * 18);
+  padding: calc(var(--bs-px) * 2) calc(var(--bs-px) * 3);
+  border: var(--bs-border-width) solid var(--bs-color-border);
+  border-radius: var(--bs-radius-sm);
+  background: var(--bs-color-surface-inset);
+  color: var(--bs-color-text);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+  outline: none;
+  resize: vertical;
+}
+
+.bs-rd-cirak-input:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+
+.bs-rd-cirak-ctx {
+  margin: 0;
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+  overflow-wrap: anywhere;
+}
+
+.bs-rd-cirak-warn {
+  margin: 0;
+  color: var(--bs-color-danger);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+.bs-rd-cirak-details {
+  min-width: 0;
+}
+
+.bs-rd-cirak-details > summary {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: calc(var(--bs-px) * 2);
+  min-width: 0;
+  cursor: default;
+}
+
+/* The summary row wraps (not clipped), "Details" always stays visible. */
+.bs-rd-cirak-ctx-line {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+
+.bs-rd-cirak-more {
+  flex: none;
+  white-space: nowrap;
+  color: var(--bs-color-accent-text);
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  text-decoration: underline;
+  text-underline-offset: calc(var(--bs-px) * 1);
+}
+
+.bs-rd-cirak-details > summary:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+
+.bs-rd-cirak-editors {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 3);
+  margin-top: calc(var(--bs-px) * 2);
+}
+
+.bs-rd-cirak-editor {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 1);
+  min-width: 0;
+}
+
+.bs-rd-cirak-editor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--bs-px) * 2);
+}
+
+.bs-rd-cirak-editor-label {
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+}
+
+.bs-rd-cirak-editor-input {
+  font-family: var(--bs-font-reading);
+}
+
+.bs-rd-cirak-link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bs-color-accent-text);
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  text-decoration: underline;
+  text-underline-offset: calc(var(--bs-px) * 1);
+  outline: none;
+  cursor: default;
+}
+
+.bs-rd-cirak-link:hover {
+  background: var(--bs-color-state-hover);
+}
+
+.bs-rd-cirak-link:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+
+.bs-rd-cirak-scope {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--bs-px) * 1);
+}
+
+.bs-rd-cirak-scope-btn {
+  min-height: calc(var(--bs-px) * 14);
+  padding: 0 calc(var(--bs-px) * 3);
+  border: 0;
+  border-radius: var(--bs-radius-sm);
+  background: var(--bs-color-surface-inset);
+  color: var(--bs-color-text-secondary);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border);
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  outline: none;
+  cursor: default;
+}
+
+.bs-rd-cirak-scope-btn:hover {
+  background: var(--bs-color-state-hover);
+  color: var(--bs-color-text);
+}
+
+.bs-rd-cirak-scope-btn[aria-pressed='true'] {
+  background: var(--bs-color-accent-soft);
+  color: var(--bs-color-text);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-accent-text);
+}
+
+.bs-rd-cirak-scope-btn:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+  position: relative;
+  z-index: 1;
+}
+
+.bs-rd-cirak-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/*
+ * Chat mode: answer sections are distinguished by label. Meaning is carried in text, not color
+ * (label + line style); color is only an aid.
+ */
+.bs-rd-cirak-answer {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 3);
+  min-width: 0;
+}
+
+.bs-rd-cirak-seg {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 1);
+  min-width: 0;
+  padding-inline-start: calc(var(--bs-px) * 3);
+  border-inline-start: calc(var(--bs-px) * 1) solid var(--bs-color-accent-text);
+}
+
+.bs-rd-cirak-seg[data-kind='memory'] {
+  border-inline-start-color: var(--bs-color-info);
+}
+
+.bs-rd-cirak-seg[data-kind='comment'] {
+  border-inline-start-style: dashed;
+  border-inline-start-color: var(--bs-color-text-secondary);
+}
+
+.bs-rd-cirak-seg[data-kind='background'] {
+  border-inline-start-style: dotted;
+  border-inline-start-color: var(--bs-color-text-secondary);
+}
+
+.bs-rd-cirak-seg[data-kind='question'] {
+  border-inline-start-color: var(--bs-color-warning);
+}
+
+.bs-rd-cirak-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 2);
+  align-self: flex-start;
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+}
+
+.bs-rd-cirak-tag::before {
+  content: '';
+  flex: none;
+  width: calc(var(--bs-px) * 3);
+  height: calc(var(--bs-px) * 3);
+  background: var(--bs-color-accent-text);
+}
+
+.bs-rd-cirak-tag[data-kind='memory']::before {
+  background: var(--bs-color-info);
+}
+
+.bs-rd-cirak-tag[data-kind='comment']::before,
+.bs-rd-cirak-tag[data-kind='background']::before {
+  background: var(--bs-color-text-secondary);
+}
+
+.bs-rd-cirak-tag[data-kind='question']::before {
+  background: var(--bs-color-warning);
+}
+
+.bs-rd-cirak-text[data-verified='false'] {
+  color: var(--bs-color-text-secondary);
+}
+
+.bs-rd-cirak-unv {
+  display: inline-block;
+  margin-inline-start: calc(var(--bs-px) * 2);
+  padding: calc(var(--bs-px) * 1) calc(var(--bs-px) * 2);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-warning);
+  border-radius: var(--bs-radius-sm);
+  color: var(--bs-color-text);
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  white-space: nowrap;
+}
+
+.bs-rd-cirak-note-inline {
+  margin-bottom: calc(var(--bs-px) * 2);
+}
+
+/* Memory source chips: distinguished from the book-text chip by the info color. */
+.bs-rd-cirak-cite[data-source='notebook'],
+.bs-rd-cirak-cite[data-source='highlight'],
+.bs-rd-cirak-cite[data-source='other_book'] {
+  background: var(--bs-color-info-soft);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-info);
+}
+
+.bs-rd-cirak-cite[data-source='notebook']:hover,
+.bs-rd-cirak-cite[data-source='highlight']:hover,
+.bs-rd-cirak-cite[data-source='other_book']:hover {
+  background: var(--bs-color-state-hover);
+}
+
+.bs-rd-cirak-cite[data-source]:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+
+.bs-rd-cirak-memory {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(var(--bs-px) * 2);
+}
+
+.bs-rd-cirak-memory .bs-rd-cirak-ctx-line {
+  flex: 1 1 calc(var(--bs-px) * 40);
+}
+
+.bs-rd-cirak-memory-text {
+  margin: 0;
+  padding: calc(var(--bs-px) * 2) calc(var(--bs-px) * 3);
+  background: var(--bs-color-surface-inset);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border);
+  border-radius: var(--bs-radius-sm);
+  color: var(--bs-color-text);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-reading);
+  overflow-wrap: anywhere;
+}
+
+/* Separator between memory counters: ornament, not text (a screen reader reads two separate items). */
+.bs-rd-cirak-memory-part + .bs-rd-cirak-memory-part::before {
+  content: '\2022';
+  margin-inline: calc(var(--bs-px) * 2);
+}
+
+/* When the memory preview grows long it must not crush the answer area: it scrolls within itself. */
+.bs-rd-cirak-details .bs-rd-cirak-editors:has(.bs-rd-cirak-memory-text) {
+  max-height: calc(var(--bs-px) * 70);
+  overflow: auto;
+}

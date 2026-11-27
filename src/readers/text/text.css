@@ -1,0 +1,238 @@
+/*
+ * Text (TXT/MD) reading surface — the format-addition pattern.
+ *
+ * Only `--bs-*` tokens: color, size and typography come from the reading theme.
+ * The point-size multiplier is the `--bs-text-font-scale` variable the engine writes on the page
+ * (not a page scale); body and heading hierarchy scale together.
+ * This file has no fixed color/px/duration.
+ *
+ * Text layout: the engine writes `data-bs-lines|measure|font|margin` on the page; this file
+ * turns them into tokens (line spacing, measure, typeface, margin). EPUB content has no
+ * CSS of its own (sanitize); the layout changes only through these attribute values.
+ */
+
+.bs-page-text {
+  position: relative;
+  background: var(--bs-reader-bg);
+  color: var(--bs-reader-text);
+  container-type: inline-size;
+}
+
+.bs-text-article {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--bs-text-measure);
+  margin-inline: auto;
+  padding: calc(var(--bs-px) * 10) var(--bs-text-pad-x);
+  /* Font-size multiplier the engine writes; default 1 (not a page scale). */
+  --bs-text-font-scale: 1;
+  /* Text-layout variables: default Balanced; the attribute rules below change them. */
+  --bs-text-lh: var(--bs-line-height-reading);
+  --bs-text-measure: var(--bs-size-reading-measure);
+  --bs-text-pad-x: var(--bs-size-reading-pad);
+  /* Body and the whole heading hierarchy scale by the same font-size multiplier. */
+  font: var(--bs-font-weight-regular)
+    calc(var(--bs-font-size-reading) * var(--bs-text-font-scale, 1)) / var(--bs-text-lh)
+    var(--bs-font-reading);
+  overflow-wrap: anywhere;
+}
+
+.bs-text-article[data-bs-lines='tight'] {
+  --bs-text-lh: var(--bs-line-height-reading-tight);
+}
+
+.bs-text-article[data-bs-lines='relaxed'] {
+  --bs-text-lh: var(--bs-line-height-reading-loose);
+}
+
+.bs-text-article[data-bs-measure='narrow'] {
+  --bs-text-measure: var(--bs-size-reading-measure-narrow);
+}
+
+.bs-text-article[data-bs-measure='wide'] {
+  --bs-text-measure: var(--bs-size-reading-measure-wide);
+}
+
+.bs-text-article[data-bs-margin='narrow'] {
+  --bs-text-pad-x: var(--bs-size-reading-pad-narrow);
+}
+
+.bs-text-article[data-bs-margin='wide'] {
+  --bs-text-pad-x: var(--bs-size-reading-pad-wide);
+}
+
+/*
+ * Typeface: `serif` = Source Serif 4 (reading family), `sans` = bundled Inter, `book` = the book's
+ * own typeface. Body and headings use `var(--bs-font-reading)`, so they turn together. It is not a pixel
+ * typeface. With `book`: the DOCX document typeface name (`--bs-text-book-font`, written by the engine) first, the reading
+ * typeface as a fallback (the fallback is the copy `--bs-text-app-family` taken on the parent `.bs-page-text`: rebinding
+ * `--bs-font-reading` on the same element by referencing itself would be a cycle). EPUB typeface families
+ * are in the publisher CSS (`epub/publisherCss.ts`); in a book with no name (TXT/MD, EPUB without fonts) `book` is the same as the reading
+ * family.
+ */
+.bs-page-text {
+  --bs-text-app-family: var(--bs-font-reading);
+}
+
+.bs-text-article[data-bs-font='sans'] {
+  --bs-font-reading: var(--bs-font-ui);
+}
+
+.bs-text-article[data-bs-font='book'][data-bs-book-font] {
+  --bs-font-reading: var(--bs-text-book-font), var(--bs-text-app-family);
+}
+
+.bs-text-article :is(p, li, blockquote) {
+  margin-block: 0 0.85em;
+}
+
+.bs-text-article :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--bs-font-reading);
+  font-weight: var(--bs-font-weight-semibold);
+  line-height: var(--bs-line-height-tight);
+  letter-spacing: var(--bs-tracking-tight);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* H1 > H2 > H3: existing token sizes, with the shared font-size multiplier. */
+.bs-text-article h1 {
+  font: var(--bs-font-weight-semibold)
+    calc(var(--bs-font-size-headline) * var(--bs-text-font-scale, 1)) / var(--bs-line-height-tight)
+    var(--bs-font-reading);
+  margin-block: 1.1em 0.45em;
+}
+
+.bs-text-article h2 {
+  font: var(--bs-font-weight-semibold)
+    calc(var(--bs-font-size-title) * var(--bs-text-font-scale, 1)) / var(--bs-line-height-tight)
+    var(--bs-font-reading);
+  margin-block: 1.5em 0.5em;
+}
+
+.bs-text-article h3 {
+  font: var(--bs-font-weight-semibold)
+    calc(var(--bs-font-size-reading) * var(--bs-text-font-scale, 1)) / var(--bs-line-height-tight)
+    var(--bs-font-reading);
+  margin-block: 1.35em 0.45em;
+}
+
+.bs-text-article h4 {
+  font: var(--bs-font-weight-semibold)
+    calc(var(--bs-font-size-ui-large) * var(--bs-text-font-scale, 1)) / var(--bs-line-height-tight)
+    var(--bs-font-reading);
+  margin-block: 1.25em 0.4em;
+}
+
+.bs-text-article h5 {
+  font: var(--bs-font-weight-semibold) calc(var(--bs-font-size-ui) * var(--bs-text-font-scale, 1)) /
+    var(--bs-line-height-tight) var(--bs-font-reading);
+  margin-block: 1.15em 0.35em;
+}
+
+.bs-text-article h6 {
+  font: var(--bs-font-weight-semibold)
+    calc(var(--bs-font-size-ui-small) * var(--bs-text-font-scale, 1)) / var(--bs-line-height-tight)
+    var(--bs-font-reading);
+  margin-block: 1.1em 0.35em;
+  color: var(--bs-reader-muted);
+}
+
+/*
+ * The first heading does not add the top margin twice: TXT/MD (`.bs-text-heading`) and
+ * EPUB (`.bs-epub-chapter`) share the same reading rhythm.
+ */
+.bs-text-heading:first-child,
+.bs-epub-chapter > :first-child {
+  margin-block-start: 0;
+}
+
+.bs-text-paragraph {
+  white-space: pre-wrap;
+}
+
+.bs-text-pre {
+  font-family: var(--bs-font-mono);
+  background: var(--bs-color-row-hover);
+  border-radius: var(--bs-radius-sm);
+  padding: calc(var(--bs-px) * 4);
+  margin-block: 0 1em;
+  max-width: 100%;
+  /* A long code line does not overflow the page: the block scrolls horizontally inside itself. */
+  overflow-x: auto;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.bs-text-codeblock,
+.bs-text-inline-code {
+  font-family: var(--bs-font-mono);
+}
+
+.bs-text-codeblock {
+  white-space: inherit;
+}
+
+.bs-text-inline-code {
+  background: var(--bs-color-row-hover);
+  border-radius: var(--bs-radius-sm);
+  padding: calc(var(--bs-px) * 1) 0.2em;
+}
+
+.bs-text-list {
+  padding-inline-start: 1.5em;
+  margin-block: 0 1em;
+}
+
+.bs-text-list > li::marker {
+  color: var(--bs-reader-muted);
+}
+
+.bs-text-quote {
+  border-inline-start: var(--bs-border-width) solid var(--bs-reader-rule);
+  color: var(--bs-reader-muted);
+  padding-inline-start: 1em;
+  margin-block: 0 1em;
+  font-style: italic;
+}
+
+.bs-text-image {
+  color: var(--bs-reader-muted);
+}
+
+.bs-text-link {
+  color: var(--bs-reader-link);
+}
+
+.bs-text-article hr {
+  border: 0;
+  border-top: var(--bs-border-width) solid var(--bs-reader-rule);
+  margin-block: 1.4em;
+}
+
+.bs-text-article ::selection {
+  background: var(--bs-reader-selection);
+  color: inherit;
+}
+
+/* Highlight and search layers: above the text, they do not block clicking/selection. */
+.bs-text-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* `.bs-text-highlight` (fill, underline style, note hint): `../highlight.css`. */
+
+.bs-text-search-hit {
+  position: absolute;
+  pointer-events: none;
+  background: var(--bs-reader-search-hit);
+  opacity: var(--bs-reader-hit-opacity);
+}
+
+.bs-text-search-hit[data-bs-search-active='true'] {
+  background: var(--bs-reader-search-active);
+  opacity: var(--bs-reader-hit-active-opacity);
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "booksmith.corpus",
+  "version": 1,
+  "entries": [
+    {
+      "id": "pd-text-chinawhoswho-1922",
+      "kind": "public",
+      "format": "pdf",
+      "path": "test-corpus/public/pdf/pd-text-chinawhoswho-1922.pdf",
+      "sha256": "037455352164d7f7f2af2e35e9562086bb74969aab12d0b0d1a86f2583f80f65",
+      "size_bytes": 31135783,
+      "license": "Public Domain",
+      "url": "https://archive.org/download/chinawhoswho1922/chinawhoswho1922.pdf",
+      "retrieved_at": "2026-10-27T11:28:00Z",
+      "license_evidence": "archive.org record https://archive.org/details/chinawhoswho1922 shows \"Public Domain Mark 1.0\" (http://creativecommons.org/publicdomain/mark/1.0/); the metadata licenseurl matches. Category: text-based (OCR text layer), English, 1922 print.",
+      "title": "The China Who's Who 1922: A Biographical Dictionary",
+      "notes": "Text-based public-domain book. The file is 31 MB with a verified text layer (Identity-H font, show operators). The OCR text layer is noisy, so it is not used to measure Turkish or English search accuracy; it is only a real-world text-layer sample."
+    },
+    {
+      "id": "pd-scan-greek-roman-biography-vol1",
+      "kind": "public",
+      "format": "pdf",
+      "path": "test-corpus/public/pdf/pd-scan-greek-roman-biography-vol1.pdf",
+      "sha256": "5b40409f027020225f85dc6d8355bb6957786de5bea22a576cbc5b54156a1772",
+      "size_bytes": 199379830,
+      "license": "Public Domain",
+      "url": "https://archive.org/download/DictionaryOfGreekAndRomanBiographyAndMythology/Dictionary%20of%20Greek%20and%20Roman%20Biography%20and%20Mythology%20-%20Vol%201.pdf",
+      "retrieved_at": "2026-10-27T11:28:00Z",
+      "license_evidence": "archive.org record https://archive.org/details/DictionaryOfGreekAndRomanBiographyAndMythology shows \"Public Domain Mark 1.0\" (http://creativecommons.org/publicdomain/mark/1.0/); the metadata licenseurl matches; file type \"Image Container PDF\". Category: scanned, image-based (1103 image objects, no text layer), 1867 print.",
+      "title": "Dictionary of Greek and Roman Biography and Mythology, Vol. 1 (1867)",
+      "notes": "Large scanned public-domain book, 199 MB (150-300 MB range). Regenerable: a missing file is not an error; it can be downloaded again from url and checked against sha256.",
+      "regenerable": true
+    },
+    {
+      "id": "pd-encrypted-pdfjs-issue3371",
+      "kind": "public",
+      "format": "pdf",
+      "path": "test-corpus/public/pdf/pd-encrypted-pdfjs-issue3371.pdf",
+      "sha256": "0c3fb45d9b61ea762b4b3298c8c47e5375e83d151d356d87d740bcb85d953473",
+      "size_bytes": 12323,
+      "license": "Apache-2.0",
+      "url": "https://raw.githubusercontent.com/mozilla/pdf.js/8e62d2475645a9a625b3e98964fc241d3f9c144f/test/pdfs/issue3371.pdf",
+      "retrieved_at": "2026-10-27T11:28:00Z",
+      "license_evidence": "mozilla/pdf.js repository, commit 8e62d2475645a9a625b3e98964fc241d3f9c144f, LICENSE file https://raw.githubusercontent.com/mozilla/pdf.js/8e62d2475645a9a625b3e98964fc241d3f9c144f/LICENSE : \"Apache License / Version 2.0, January 2004\" (http://www.apache.org/licenses/). The file test/pdfs/issue3371.pdf was taken from this repository.",
+      "title": "pdf.js test/pdfs/issue3371.pdf (encrypted PDF)",
+      "notes": "Encrypted PDF: /Encrypt Standard security handler (V4, R4) with a user password. The password is not written here; it is in pdf.js test/test_manifest.json (id issue3371, password field, same commit). Note: Apache-2.0 is the repository's license; the file's own origin was not verified separately."
+    }
+  ]
+}

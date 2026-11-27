@@ -1,0 +1,582 @@
+/*
+ * stats.css — Stats screen (same geometry as the North Star `views/misc-stats.css`).
+ *
+ * Only --bs-* tokens and calc(var(--bs-px) * n) are used.
+ * Smithy: tiles and cards are a `bs-plate` plate (9-slice `label`, same language as the sidebar/library),
+ * numbers are pixel type + ember color, headings are pixel-1 + ember bead. Minimal: raised
+ * cards and a single accent color. Ember-map cells (sprite, size `--c`/`--g`, glow) are in `stats-art.css`.
+ */
+
+/* ---------------------------------------------------------------- top strip */
+
+.bs-stats-top {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--bs-px) * 6);
+}
+
+/* The heading plate is the shared `PageHead` (pagehead.css); only the Minimal top-strip rule remains here. */
+
+html[data-style='minimal'] .bs-stats-top {
+  align-items: flex-end;
+  padding-bottom: calc(var(--bs-px) * 4);
+  border-bottom: var(--bs-border-width) solid var(--bs-color-border);
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- frame and body */
+
+.bs-stats {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  color: var(--bs-color-text);
+}
+
+.bs-stats-case.bs-frame {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 5);
+  padding: calc(var(--bs-px) * 5) calc(var(--bs-px) * 6);
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--bs-color-surface);
+}
+
+html[data-style='minimal'] .bs-stats-case.bs-frame {
+  padding: calc(var(--bs-px) * 8) calc(var(--bs-px) * 12) calc(var(--bs-px) * 12);
+  background: transparent;
+}
+
+/* ---------------------------------------------------------------- summary tiles */
+
+.bs-stats-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--bs-px) * 100)), 1fr));
+  gap: calc(var(--bs-px) * 4);
+}
+
+.bs-stats-tile {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 2);
+  min-width: 0;
+  min-height: calc(var(--bs-px) * 42);
+  padding: calc(var(--bs-px) * 5) calc(var(--bs-px) * 6);
+  color: var(--bs-color-text);
+}
+
+.bs-stats-tile-label {
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-display-weight) var(--bs-font-size-pixel-1) / 1 var(--bs-font-display);
+  letter-spacing: var(--bs-font-display-tracking);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bs-stats-tile-value {
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-title) / var(--bs-line-height-tight)
+    var(--bs-font-reading);
+  font-variant-numeric: tabular-nums;
+  margin-top: calc(var(--bs-px) * 1);
+  overflow-wrap: anywhere;
+}
+
+/* Smithy: the number in pixel type and ember color (glowing ember), the unit in small UI type. */
+html[data-style='smithy'] .bs-stats-tile-value {
+  line-height: 1.3;
+}
+
+html[data-style='smithy'] .bs-stats-num {
+  font: var(--bs-font-display-weight) var(--bs-font-size-pixel-2) / 1 var(--bs-font-display);
+  letter-spacing: var(--bs-font-display-tracking);
+  color: var(--bs-color-accent-text);
+}
+
+html[data-style='smithy'] .bs-stats-unit {
+  margin: 0 calc(var(--bs-px) * 1);
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui) / 1 var(--bs-font-ui);
+}
+
+.bs-stats-tile-caption {
+  color: var(--bs-color-text-secondary);
+  font-size: var(--bs-font-size-ui-small);
+  line-height: var(--bs-line-height-ui);
+}
+
+html[data-style='minimal'] .bs-stats-tile {
+  background: var(--bs-color-surface-raised);
+  border: var(--bs-border-width) solid var(--bs-color-border);
+  border-radius: var(--bs-radius-lg);
+  box-shadow: var(--bs-shadow-1);
+}
+
+html[data-style='minimal'] .bs-stats-tile-label {
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  letter-spacing: var(--bs-tracking-label);
+  color: var(--bs-color-text-faint);
+}
+
+html[data-style='minimal'] .bs-stats-tile-value {
+  font: var(--bs-font-display-weight) var(--bs-font-size-title) / var(--bs-line-height-tight)
+    var(--bs-font-display);
+  letter-spacing: var(--bs-font-display-tracking);
+}
+
+/* ---------------------------------------------------------------- cards */
+
+.bs-stats-card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 4);
+  min-width: 0;
+  padding: calc(var(--bs-px) * 6) calc(var(--bs-px) * 8);
+  background: var(--bs-color-surface-inset);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border);
+}
+
+.bs-stats-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--bs-px) * 6);
+  flex-wrap: wrap;
+}
+
+.bs-stats-card-title {
+  color: var(--bs-color-text);
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui-large) / var(--bs-line-height-tight)
+    var(--bs-font-ui);
+}
+
+html[data-style='smithy'] .bs-stats-card-title {
+  font: var(--bs-font-display-weight) var(--bs-font-size-pixel-1) / 1 var(--bs-font-display);
+  letter-spacing: var(--bs-font-display-tracking);
+}
+
+/* One heading style: pixel-1 + 4x4 ember bead (ember-4, 3rd frame = ember). */
+html[data-style='smithy'] .bs-stats-card-title::before {
+  content: '';
+  display: inline-block;
+  width: calc(var(--bs-px) * 4);
+  height: calc(var(--bs-px) * 4);
+  margin-right: calc(var(--bs-px) * 3);
+  background: var(--bs-art-ember-4) calc(var(--bs-px) * -8) 0 / calc(var(--bs-px) * 28)
+    calc(var(--bs-px) * 4) no-repeat;
+  image-rendering: pixelated;
+}
+
+.bs-stats-note {
+  color: var(--bs-color-text-secondary);
+  font-size: var(--bs-font-size-ui-small);
+  line-height: var(--bs-line-height-ui);
+  max-width: calc(var(--bs-px) * 280);
+}
+
+.bs-stats-foot {
+  color: var(--bs-color-text-faint);
+  font-size: var(--bs-font-size-ui-small);
+  padding: 0 calc(var(--bs-px) * 2);
+}
+
+.bs-stats-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: calc(var(--bs-px) * 5);
+}
+
+/* When only one type remains the type section is not drawn: the weekly chart takes the place of two columns. */
+.bs-stats-pair.bs-stats-pair-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+html:not([data-layout='full']) .bs-stats-pair {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Smithy: the plate draws the edge; no flat background or rule. */
+html[data-style='smithy'] .bs-stats-card,
+html[data-style='smithy'] .bs-stats-tile,
+html[data-style='smithy'] .bs-stats-empty {
+  background: none;
+  box-shadow: none;
+}
+
+html[data-style='smithy'] .bs-stats-card {
+  padding: calc(var(--bs-px) * 7) calc(var(--bs-px) * 9);
+}
+
+html[data-style='minimal'] .bs-stats-card {
+  background: var(--bs-color-surface-raised);
+  border: var(--bs-border-width) solid var(--bs-color-border);
+  border-radius: var(--bs-radius-lg);
+  box-shadow: var(--bs-shadow-1);
+}
+
+/* ---------------------------------------------------------------- legend */
+
+.bs-stats-legend {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 3);
+  flex-wrap: wrap;
+  color: var(--bs-color-text-secondary);
+  font-size: var(--bs-font-size-ui-small);
+}
+
+.bs-stats-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 1);
+}
+
+.bs-stats-legend-item > span:last-child,
+.bs-stats-legend-edge {
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- ember map */
+/* Cells, legend, month/day labels and tooltip: `stats-art.css` (ember sprites + Minimal flat squares). */
+
+/* ---------------------------------------------------------------- weekly chart */
+
+.bs-stats-wk {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 2);
+  min-width: 0;
+}
+
+.bs-stats-wk-plot {
+  position: relative;
+  height: calc(var(--bs-px) * 56);
+  margin-left: calc(var(--bs-px) * 18);
+}
+
+.bs-stats-wk-grid,
+.bs-stats-wk-axis {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--y) * 100%);
+  height: 0;
+}
+
+.bs-stats-wk-grid {
+  border-top: var(--bs-border-width) dashed var(--bs-color-border);
+}
+
+.bs-stats-wk-axis {
+  border-top: var(--bs-border-width) solid var(--bs-color-border-strong);
+}
+
+.bs-stats-wk-y {
+  position: absolute;
+  right: 100%;
+  top: calc(var(--bs-px) * -5);
+  margin-right: calc(var(--bs-px) * 2);
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / calc(var(--bs-px) * 10)
+    var(--bs-font-ui);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.bs-stats-wk-bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--bs-px) * 2);
+}
+
+.bs-stats-wk-col {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+}
+
+.bs-stats-wk-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--bs-stats-bar, 0%);
+  background: var(--bs-color-accent-text);
+}
+
+html[data-style='smithy'] .bs-stats-wk-bar {
+  box-shadow: inset 0 var(--bs-border-width) 0 var(--bs-color-lantern);
+}
+
+.bs-stats-wk-col[data-current='1'] .bs-stats-wk-bar {
+  background: var(--bs-color-marker);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-text);
+}
+
+.bs-stats-wk-col:hover .bs-stats-wk-bar {
+  background: var(--bs-color-text);
+}
+
+.bs-stats-wk-x {
+  display: flex;
+  gap: calc(var(--bs-px) * 2);
+  margin-left: calc(var(--bs-px) * 18);
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+}
+
+.bs-stats-wk-label {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- genres read */
+
+.bs-stats-types {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bs-stats-type {
+  display: grid;
+  grid-template-columns: calc(var(--bs-px) * 38) minmax(0, 1fr);
+  column-gap: calc(var(--bs-px) * 4);
+  row-gap: calc(var(--bs-px) * 1);
+  align-items: center;
+}
+
+.bs-stats-type-name {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  color: var(--bs-color-text);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui) / 1 var(--bs-font-ui);
+}
+
+.bs-stats-type-bar {
+  grid-column: 2;
+  grid-row: 1;
+  display: block;
+  height: calc(var(--bs-px) * 4);
+  background: var(--bs-color-progress-track);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border-strong);
+  border-radius: var(--bs-radius-sm);
+  overflow: hidden;
+}
+
+.bs-stats-type-bar i {
+  display: block;
+  height: 100%;
+  width: calc(var(--f, 0) * 100%);
+  background: var(--bs-color-accent-text);
+}
+
+/* Smithy: the same trough + ember ramp as the library progress bar (cold end to warmed end). */
+html[data-style='smithy'] .bs-stats-type-bar {
+  border-radius: 0;
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+}
+
+html[data-style='smithy'] .bs-stats-type-bar i {
+  background-image: linear-gradient(
+    90deg,
+    var(--bs-color-progress-start) 0%,
+    var(--bs-color-progress-mid) 67%,
+    var(--bs-color-progress-end) 100%
+  );
+  background-size: calc(100% / max(var(--f, 0.01), 0.01)) 100%;
+  background-repeat: no-repeat;
+}
+
+.bs-stats-type-value {
+  grid-column: 2;
+  grid-row: 2;
+  color: var(--bs-color-text-secondary);
+  font-size: var(--bs-font-size-ui-small);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- book table */
+
+.bs-stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--bs-color-text);
+  font-size: var(--bs-font-size-ui);
+  line-height: var(--bs-line-height-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.bs-stats-caption {
+  padding-bottom: calc(var(--bs-px) * 3);
+  color: var(--bs-color-text-secondary);
+  font-size: var(--bs-font-size-ui-small);
+  text-align: left;
+}
+
+.bs-stats-table th,
+.bs-stats-table td {
+  padding: calc(var(--bs-px) * 3) calc(var(--bs-px) * 4);
+  text-align: left;
+  box-shadow: inset 0 calc(var(--bs-border-width) * -1) 0 var(--bs-color-border);
+}
+
+.bs-stats-table thead th {
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+}
+
+.bs-stats-table tbody th {
+  font-weight: var(--bs-font-weight-medium);
+}
+
+/* ---------------------------------------------------------------- empty, error, skeleton */
+
+.bs-stats-case[data-empty] > :first-child {
+  margin-top: auto;
+}
+
+.bs-stats-case[data-empty] > :last-child {
+  margin-bottom: auto;
+}
+
+.bs-stats-empty {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 10);
+  padding: calc(var(--bs-px) * 8) calc(var(--bs-px) * 12);
+  color: var(--bs-color-text);
+}
+
+.bs-stats-empty-art {
+  flex: none;
+  display: inline-flex;
+  width: calc(var(--bs-px) * 16);
+  height: calc(var(--bs-px) * 16);
+  align-items: center;
+  justify-content: center;
+}
+
+.bs-stats-empty-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 2);
+}
+
+.bs-stats-empty-text .bs-btn {
+  align-self: flex-start;
+}
+
+.bs-stats-empty h2 {
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-title) / var(--bs-line-height-tight)
+    var(--bs-font-reading);
+}
+
+.bs-stats-empty p {
+  max-width: calc(var(--bs-px) * 220);
+  color: var(--bs-color-text-secondary);
+  line-height: var(--bs-line-height-ui);
+}
+
+html[data-style='minimal'] .bs-stats-empty {
+  border: var(--bs-border-width) dashed var(--bs-color-border-strong);
+  border-radius: var(--bs-radius-lg);
+}
+
+.bs-stats-heat-quiet {
+  margin: 0;
+  padding: 0 calc(var(--bs-px) * 2);
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+.bs-stats-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--bs-px) * 2);
+  padding: calc(var(--bs-px) * 8) calc(var(--bs-px) * 10);
+  background: var(--bs-color-surface-inset);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border);
+}
+
+.bs-stats-state-title {
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-title) / var(--bs-line-height-tight)
+    var(--bs-font-reading);
+}
+
+.bs-stats-state-body {
+  max-width: calc(var(--bs-px) * 240);
+  color: var(--bs-color-text-secondary);
+  line-height: var(--bs-line-height-ui);
+}
+
+.bs-stats-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 5);
+}
+
+.bs-stats-skeleton-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(var(--bs-px) * 4);
+}
+
+html:not([data-layout='full']) .bs-stats-skeleton-tiles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.bs-stats-skeleton-block {
+  display: block;
+  height: calc(var(--bs-px) * 42);
+  background: var(--bs-color-surface-inset);
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-color-border);
+}
+
+.bs-stats-skeleton-heat {
+  height: calc(var(--bs-px) * 66);
+}
+
+.bs-stats-skeleton-chart {
+  height: calc(var(--bs-px) * 80);
+}
+
+html[data-style='minimal'] .bs-stats-skeleton-block {
+  background: var(--bs-color-surface-raised);
+  border-radius: var(--bs-radius-lg);
+}
+
+@media (forced-colors: active) {
+  .bs-stats-wk-bar {
+    background: Highlight;
+  }
+
+  .bs-stats-type-bar {
+    border: var(--bs-border-width) solid CanvasText;
+  }
+
+  .bs-stats-type-bar i {
+    background: Highlight;
+  }
+}

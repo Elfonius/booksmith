@@ -1,0 +1,151 @@
+<!doctype html>
+<!--
+  Positive-control fixture for step 60 (empty library art).
+  Implements the EXPECTED behaviour: in the full layout (`data-layout=full`) the diorama scene fits the
+  column at a WHOLE-MULTIPLE scale (visible art 100%) and is really painted in the screenshot;
+  the invitation card's hearth strip keeps its 150x60 aspect ratio (flex:none). In other layouts there is no diorama
+  (as in the product) and the invitation strip still has the correct aspect ratio. No external resources (0 network requests).
+-->
+<html lang="en" data-theme="smithy-night" data-style="smithy">
+  <head>
+    <meta charset="utf-8" />
+    <title>U0.4c fixture 60 — empty library art</title>
+    <style>
+      :root {
+        --bs-px: 2px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #16100a;
+        color: #e6b86f;
+        font-family: system-ui, sans-serif;
+        overflow: hidden;
+      }
+      #bs-main {
+        display: flex;
+        height: 100vh;
+      }
+      .bs-body {
+        display: flex;
+        flex: 1;
+        min-width: 0;
+      }
+      .bs-lib-diorama {
+        position: relative;
+        flex: none;
+        width: calc(var(--bs-px) * 220);
+        height: 100vh;
+        background: #211a12;
+      }
+      /* As in the product: the diorama is drawn only in the full layout. */
+      html:not([data-layout='full']) .bs-lib-diorama {
+        display: none;
+      }
+      .bs-lib-diorama-clip {
+        position: absolute;
+        inset: calc(var(--bs-px) * 7);
+        overflow: hidden;
+      }
+      /* The scene is at a whole-multiple scale that fits the column (96x64 art px); the drawn image is the whole box. */
+      .bs-lib-scene {
+        position: absolute;
+        left: calc(var(--bs-px) * 20);
+        top: calc(var(--bs-px) * 20);
+        width: calc(var(--bs-px) * 96);
+        height: calc(var(--bs-px) * 64);
+        background-image:
+          repeating-linear-gradient(90deg, #3a2a18 0 8px, #6b4a2a 8px 16px, #e6b86f 16px 24px),
+          repeating-linear-gradient(0deg, rgb(0 0 0 / 25%) 0 6px, rgb(255 255 255 / 12%) 6px 12px);
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+      }
+      .bs-lib-invite {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 24px;
+        text-align: center;
+      }
+      /* The strip is flex:none and keeps its 150x60 aspect ratio (even if the card is squeezed). */
+      .bs-lib-invite-art {
+        display: block;
+        flex: none;
+        width: calc(var(--bs-px) * 150);
+        aspect-ratio: 150 / 60;
+        background-image: repeating-linear-gradient(
+          90deg,
+          #3a2a18 0 10px,
+          #6b4a2a 10px 20px,
+          #e6b86f 20px 30px
+        );
+      }
+      .bs-lib-invite h2 {
+        margin: 0;
+        font:
+          700 22px/1.2 Georgia,
+          'Times New Roman',
+          serif;
+        color: #f4ecd8;
+      }
+      .bs-lib-invite p {
+        margin: 0;
+        color: #d8d4cc;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="bs-main">
+      <div class="bs-body">
+        <aside class="bs-lib-diorama" data-bs-diorama>
+          <div class="bs-lib-diorama-clip">
+            <span
+              class="bs-lib-scene"
+              data-bs-scene
+              data-scene="empty"
+              data-art-size="96x64"
+            ></span>
+          </div>
+        </aside>
+        <div class="bs-lib-invite" role="status">
+          <span
+            class="bs-lib-invite-art"
+            data-bs-invite-art
+            data-art="forge"
+            data-art-size="150x60"
+            aria-hidden="true"
+          ></span>
+          <h2>Your shelf is empty</h2>
+          <p>Add a book to begin.</p>
+        </div>
+      </div>
+    </main>
+    <script>
+      (function () {
+        'use strict';
+        var root = document.documentElement;
+        function clamp(value, min, max) {
+          return Math.min(max, Math.max(min, value));
+        }
+        function applyTiers() {
+          var dpr = window.devicePixelRatio || 1;
+          var px = clamp(Math.max(1, Math.round(2 * dpr)) / dpr, 1, 4);
+          root.style.setProperty('--bs-px', px + 'px');
+          var artWidth = window.innerWidth / px;
+          var artHeight = window.innerHeight / px;
+          root.dataset.layout = artWidth >= 700 ? 'full' : artWidth >= 580 ? 'mid' : 'compact';
+          root.dataset.height = artHeight >= 400 ? 'tall' : artHeight >= 330 ? 'mid' : 'short';
+        }
+        window.addEventListener('resize', applyTiers);
+        applyTiers();
+      })();
+    </script>
+  </body>
+</html>

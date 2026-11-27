@@ -1,0 +1,68 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "BookSmith",
+  "version": "0.1.0",
+  "identifier": "io.github.elfonius.booksmith",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob: http://bsasset.localhost bsasset://localhost; font-src 'self' http://bsasset.localhost bsasset://localhost; connect-src ipc: http://ipc.localhost ipc://localhost http://bsasset.localhost bsasset://localhost; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+      "devCsp": "default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: http://bsasset.localhost bsasset://localhost; font-src 'self' http://bsasset.localhost bsasset://localhost; connect-src ipc: http://ipc.localhost ipc://localhost http://bsasset.localhost bsasset://localhost http://localhost:1420 ws://localhost:1420; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "dmg", "deb", "appimage"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico",
+      "icons/icon.icns",
+      "icons/icon.png"
+    ],
+    "publisher": "Elfonius",
+    "copyright": "(c) 2026 Elfonius",
+    "shortDescription": "A calm, local-first reading room for your books, comics and manga.",
+    "longDescription": "A calm, local-first reading room for PDF, EPUB, CBZ/CBR, TXT and Markdown books. Highlights, notes and progress stay on your device.",
+    "category": "Education",
+    "licenseFile": "../LICENSE",
+    "resources": {
+      "../docs/legal/THIRD-PARTY-NOTICES.md": "THIRD-PARTY-NOTICES.md",
+      "../LICENSE": "LICENSE.txt"
+    },
+    "macOS": {
+      "minimumSystemVersion": "11.0"
+    },
+    "linux": {
+      "deb": {
+        "depends": [
+          "libwebkit2gtk-4.1-0",
+          "libgtk-3-0",
+          "libayatana-appindicator3-1",
+          "libsecret-1-0"
+        ]
+      }
+    },
+    "windows": {
+      "webviewInstallMode": {
+        "type": "embedBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["English", "Turkish"],
+        "displayLanguageSelector": true,
+        "startMenuFolder": "BookSmith",
+        "installerIcon": "icons/icon.ico",
+        "installerHooks": "windows/installer-hooks.nsh"
+      }
+    }
+  }
+}

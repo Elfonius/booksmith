@@ -1,0 +1,86 @@
+/*
+ * sprites.css — empty-state sprites (EmptySprite) and frame-strip animations (SpriteAnim).
+ *
+ * Size: art pixel = --bs-px (integer device pixel). Sprite files are shown at 1×
+ * size (80×80 empty state, 48×48 frame). Only tokens and calc(var(--bs-px) * n);
+ * the duration is only --bs-sprite-cycle (comes from the TS constant). Decorative: no pointer-events.
+ *
+ * Visual language: Smithy shows the sprite and hides the icon; Minimal hides the sprite
+ * and keeps the icon (no ornament). Night/day use the same sprite (readable on a dark ground).
+ */
+
+/* ---------------------------------------------------------------- empty-state sprite */
+.bs-empty-sprite {
+  display: block;
+  flex: none;
+  width: calc(var(--bs-px) * 80);
+  height: calc(var(--bs-px) * 80);
+  image-rendering: pixelated;
+  pointer-events: none;
+  user-select: none;
+}
+
+/*
+ * In Smithy the box the sprite sits in is sized to its own content (a fixed 16–20 art pixel
+ * box would crop the sprite). In Minimal the box keeps its old size.
+ */
+html[data-style='smithy'] .bs-empty-host {
+  width: auto;
+  height: auto;
+  min-width: 0;
+}
+
+html[data-style='smithy'] .bs-empty-host .bs-empty-icon {
+  display: none;
+}
+
+html[data-style='minimal'] .bs-empty-host .bs-empty-sprite {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- frame-strip animation */
+.bs-sprite-anim {
+  --bs-sprite-frame: calc(var(--bs-px) * 48);
+  display: inline-block;
+  flex: none;
+  width: var(--bs-sprite-frame);
+  height: var(--bs-sprite-frame);
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: calc(var(--bs-sprite-frame) * 4) var(--bs-sprite-frame);
+  image-rendering: pixelated;
+  pointer-events: none;
+  animation: bs-sprite-steps var(--bs-sprite-cycle) steps(4) infinite;
+}
+
+/* When the tab is hidden or Animations is off, only the first frame remains. */
+.bs-sprite-anim[data-paused='true'] {
+  animation-play-state: paused;
+}
+
+html[data-animations='off'] .bs-sprite-anim,
+html[data-style='minimal'] .bs-sprite-anim {
+  animation: none;
+  background-position: 0 0;
+}
+
+html[data-style='minimal'] .bs-sprite-anim {
+  display: none;
+}
+
+/* Reduced motion: no animation, first frame. */
+@media (prefers-reduced-motion: reduce) {
+  .bs-sprite-anim {
+    animation: none;
+    background-position: 0 0;
+  }
+}
+
+@keyframes bs-sprite-steps {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: calc(var(--bs-sprite-frame) * -4) 0;
+  }
+}

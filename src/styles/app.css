@@ -1,0 +1,32 @@
+/*
+ * app.css — the single entry of product style (shell and screens).
+ *
+ * Tokens are NOT COPIED: identity package v2 is imported directly. `tokens.css` is the single source;
+ * the product does not change the values in this file. Vite resolves the relative `@import` at build and
+ * bundles into a single CSS; in development the browser loads it directly.
+ *
+ * Order: tokens → art variables (generated; `art.css` + reader icons `reader-art.css`) → fonts → base → shell →
+ * library → reader. Component files use only `--bs-*` variables.
+ */
+@import '../../docs/design/identity/tokens.css';
+@import './art.css';
+@import './reader-art.css';
+@import './fonts.css';
+@import './base.css';
+@import './shell.css';
+@import './library.css';
+@import './reader.css';
+@import './resume.css';
+@import './menus.css';
+
+/*
+ * Derived tokens that belong to the reading surface (not defined in tokens.css;
+ * the values still derive from tokens, no fixed color). The search hit comes from the reading
+ * link, the active hit from the app highlight.
+ */
+:root {
+  --bs-reader-search-hit: var(--bs-reader-link);
+  --bs-reader-search-active: var(--bs-color-accent);
+  --bs-reader-hit-opacity: 0.26;
+  --bs-reader-hit-active-opacity: 0.55;
+}

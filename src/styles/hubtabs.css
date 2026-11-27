@@ -1,0 +1,105 @@
+/*
+ * hubtabs.css — Room and Notebook tab strip (North Star `app.css` .ns-hub*). Only --bs-* tokens.
+ *
+ * Smithy: labeled plaque tabs (selected: button plate; same language as the Settings and reader panel tabs;
+ * the 9-slice frame is in the `shell.css` list). Minimal: the selected tab is an underlined wash.
+ */
+
+.bs-hub {
+  flex: none;
+  min-width: 0;
+}
+
+.bs-hub-tabs {
+  display: flex;
+  gap: calc(var(--bs-px) * 2);
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.bs-hub-tab {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: calc(var(--bs-px) * 18);
+  padding: 0 calc(var(--bs-px) * 6);
+  color: var(--bs-color-text);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui) / 1 var(--bs-font-ui);
+  outline: none;
+  cursor: default;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.bs-hub-tab:hover {
+  background: var(--bs-color-state-hover);
+}
+
+.bs-hub-tab[aria-selected='true'] {
+  background: var(--bs-color-state-selected);
+  color: var(--bs-color-on-selected);
+  font-weight: var(--bs-font-weight-semibold);
+  box-shadow: inset 0 calc(var(--bs-px) * -2) 0 var(--bs-color-marker);
+}
+
+.bs-hub-tab:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+  z-index: 1;
+}
+
+html[data-style='smithy'] .bs-hub-tab {
+  border-radius: 0;
+  --bs-9: var(--bs-art-label);
+  --s: 3;
+  --e: 6;
+  --f: 6;
+}
+
+html[data-style='smithy'] .bs-hub-tab:hover {
+  background: none;
+  --bs-9: var(--bs-art-label-hover);
+}
+
+html[data-style='smithy'] .bs-hub-tab[aria-selected='true'] {
+  background: none;
+  box-shadow: none;
+  color: var(--bs-color-on-accent);
+  --bs-9: var(--bs-art-btn);
+  --s: 4;
+  --e: 8;
+  --f: 14;
+}
+
+html[data-style='smithy'] .bs-hub-tab[aria-selected='true']:hover {
+  --bs-9: var(--bs-art-btn-hover);
+}
+
+html[data-style='smithy'] .bs-hub-tab:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+
+html[data-style='minimal'] .bs-hub {
+  padding: calc(var(--bs-px) * 4) calc(var(--bs-px) * 12) 0;
+  box-shadow: inset 0 calc(var(--bs-border-width) * -1) 0 var(--bs-color-border);
+}
+
+html[data-style='minimal'] .bs-hub-tabs {
+  gap: calc(var(--bs-px) * 4);
+}
+
+html[data-style='minimal'] .bs-hub-tab {
+  border-radius: var(--bs-radius-md) var(--bs-radius-md) 0 0;
+}
+
+html[data-style='minimal'] .bs-hub-tab[aria-selected='true'] {
+  background: var(--bs-sel-wash);
+  box-shadow: var(--bs-sel-bar-b);
+  color: var(--bs-color-on-selected);
+}
+
+@media (forced-colors: active) {
+  .bs-hub-tab {
+    outline: var(--bs-border-width) solid CanvasText;
+    outline-offset: calc(var(--bs-border-width) * -1);
+  }
+}

@@ -1,0 +1,262 @@
+/*
+ * roots.css — "Portable room": add-folder window, library folders list, restore
+ * window, the "Found: … — link" panel. Only --bs-* tokens: no fixed color, px, font or duration;
+ * art sizes `calc(var(--bs-px) * n)`. Four themes and two languages use the same rules (colors follow tokens).
+ */
+
+/* ---------------------------------------------------------------- window */
+.bs-roots-dlg {
+  width: min(calc(100vw - var(--bs-space-16)), calc(var(--bs-px) * 360));
+}
+
+.bs-roots-dlg .bs-dialog-b {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bs-space-2);
+  max-height: calc(100vh - calc(var(--bs-px) * 120));
+  overflow: auto;
+  scrollbar-gutter: stable;
+  color: var(--bs-color-text);
+}
+
+.bs-roots-dlg p {
+  margin: 0;
+}
+
+.bs-roots-head {
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+/* ---------------------------------------------------------------- summary rows */
+.bs-roots-sum {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+}
+
+.bs-roots-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--bs-space-3);
+  padding: var(--bs-space-1) 0;
+  border-top: calc(var(--bs-px) * 1) solid var(--bs-color-border);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+.bs-roots-row:first-child {
+  border-top: 0;
+}
+
+.bs-roots-row dt {
+  margin: 0;
+  color: var(--bs-color-text-secondary);
+}
+
+.bs-roots-row dd {
+  margin: 0;
+  font-weight: var(--bs-font-weight-medium);
+  color: var(--bs-color-text);
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.bs-roots-samples {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bs-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bs-roots-samples li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bs-space-1) var(--bs-space-2);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+  overflow-wrap: anywhere;
+}
+
+.bs-roots-samples li span {
+  color: var(--bs-color-text-secondary);
+}
+
+.bs-roots-more summary {
+  cursor: pointer;
+  color: var(--bs-color-accent-text);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+.bs-roots-more summary:focus-visible {
+  outline: none;
+  box-shadow: var(--bs-focus-ring);
+}
+
+/* ---------------------------------------------------------------- progress: skeleton + number, no spinner */
+.bs-roots-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bs-space-2);
+}
+
+.bs-roots-bar {
+  --bs-roots-p: 0;
+  height: calc(var(--bs-px) * 4);
+  background: var(--bs-color-progress-track, var(--bs-color-surface-inset));
+  border: calc(var(--bs-px) * 1) solid var(--bs-color-border-strong);
+  overflow: hidden;
+}
+
+.bs-roots-bar-fill {
+  display: block;
+  height: 100%;
+  width: calc(var(--bs-roots-p) * 100%);
+  background: var(--bs-color-accent);
+}
+
+.bs-roots-bar[data-indeterminate='true'] .bs-roots-bar-fill {
+  width: 100%;
+}
+
+.bs-roots-skel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bs-space-1);
+}
+
+.bs-roots-skel span {
+  display: block;
+  height: calc(var(--bs-px) * 6);
+}
+
+.bs-roots-skel span:nth-child(2) {
+  width: 70%;
+}
+
+.bs-roots-skel span:nth-child(3) {
+  width: 45%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bs-roots-skel .bs-skel,
+  .bs-roots-bar .bs-skel {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------- Settings > Library folders */
+.bs-roots-sec {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bs-space-2);
+}
+
+.bs-roots-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bs-roots-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--bs-space-2) var(--bs-space-3);
+  padding: var(--bs-space-2) 0;
+  border-top: calc(var(--bs-px) * 1) solid var(--bs-color-border);
+}
+
+.bs-roots-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bs-space-1);
+  min-width: 0;
+  flex: 1 1 calc(var(--bs-px) * 160);
+}
+
+.bs-roots-name {
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+  overflow-wrap: anywhere;
+}
+
+.bs-roots-path {
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+  overflow-wrap: anywhere;
+}
+
+.bs-roots-meta {
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+.bs-roots-warn {
+  color: var(--bs-color-text);
+  background: var(--bs-color-warning-soft);
+  padding: var(--bs-space-1) var(--bs-space-2);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+.bs-roots-new {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bs-space-1) var(--bs-space-2);
+  color: var(--bs-color-text);
+  background: var(--bs-color-accent-soft);
+  padding: var(--bs-space-1) var(--bs-space-2);
+  font: var(--bs-font-weight-regular) var(--bs-font-size-ui-small) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+}
+
+.bs-roots-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bs-space-2);
+}
+
+.bs-roots-add {
+  display: flex;
+}
+
+/* ---------------------------------------------------------------- tag: Found — link */
+.bs-relink {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bs-space-2);
+}
+
+.bs-relink-found {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bs-space-1);
+  padding: var(--bs-space-2);
+  background: var(--bs-color-accent-soft);
+  color: var(--bs-color-text);
+  border: calc(var(--bs-px) * 1) solid var(--bs-color-border-strong);
+}
+
+.bs-relink-file {
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui) / var(--bs-line-height-ui)
+    var(--bs-font-ui);
+  overflow-wrap: anywhere;
+}
+
+.bs-relink-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bs-space-2);
+}

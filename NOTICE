@@ -1,0 +1,29 @@
+BookSmith
+Copyright (c) 2026 Elfonius
+
+BookSmith is licensed under the Business Source License 1.1 (see LICENSE).
+The name "BookSmith" and the Smithy visual identity (artwork, mascot, logo)
+may not be used by third parties as a trademark or logo, except to refer to
+this project (see also the Notice section of LICENSE).
+
+Third-party components
+----------------------
+BookSmith includes or links to third-party software, fonts and data that remain
+under their own licenses. The complete, generated list (Rust crates, npm
+packages, fonts, PDF.js data files and the UnRAR notice) with full license
+texts is in:
+
+    docs/legal/THIRD-PARTY-NOTICES.md
+
+The same information ships inside the application under Settings -> About.
+Notable components: PDF.js (Apache-2.0), React (MIT), Tauri (MIT or Apache-2.0),
+SQLite (public domain), UnRAR source (freeware license, read-only extraction;
+see the UnRAR notice in the file above), and open-licensed fonts (SIL OFL).
+
+The pixel-art assets in docs/design/identity/art-v2 were produced for this
+project with AI image generation and post-processed in this repository; their
+provenance and the open copyright questions are recorded in
+docs/design/identity/art-v2/PROVENANCE.md.
+
+The images in docs/media (hero.png, social-card.png) were generated with AI
+(Codex image generation) for BookSmith and then cropped and resized here.

@@ -1,0 +1,55 @@
+[
+  { "id": "search", "status": "product", "since": "U1", "layouts": "all", "phase": "U" },
+  { "id": "highlight", "status": "product", "since": "U1", "layouts": "all", "phase": "U" },
+  { "id": "note", "status": "product", "since": "U1", "layouts": "all", "phase": "U" },
+  { "id": "panel", "status": "product", "since": "U1", "layouts": "all", "phase": "U" },
+  { "id": "look", "status": "product", "since": "U1", "layouts": "all", "phase": "U" },
+  { "id": "full", "status": "product", "since": "U1", "layouts": ["full", "mid"], "phase": "U" },
+  { "id": "more", "status": "product", "since": "U1", "layouts": ["compact", "mid"], "phase": "U" },
+  {
+    "id": "rt",
+    "status": "moved",
+    "since": "U1",
+    "layouts": "all",
+    "phase": "U",
+    "movedTo": "look"
+  },
+  {
+    "id": "zout",
+    "status": "moved",
+    "since": "U2",
+    "layouts": "all",
+    "phase": "U",
+    "movedTo": "zoom"
+  },
+  {
+    "id": "zin",
+    "status": "moved",
+    "since": "U2",
+    "layouts": "all",
+    "phase": "U",
+    "movedTo": "zoom"
+  },
+  {
+    "id": "amb",
+    "status": "moved",
+    "since": "U2",
+    "layouts": "all",
+    "phase": "U",
+    "movedTo": "more"
+  },
+  {
+    "id": "focus",
+    "status": "moved",
+    "since": "U2",
+    "layouts": "all",
+    "phase": "U",
+    "movedTo": "more"
+  },
+  { "id": "toc", "status": "later", "since": "B5.5", "layouts": "all", "phase": "B" },
+  { "id": "notes", "status": "later", "since": "B3.5", "layouts": "all", "phase": "B" },
+  { "id": "ai", "status": "later", "since": "v0.3", "layouts": "all", "phase": "v0.3" },
+  { "id": "layout", "status": "later", "since": "B5.11", "layouts": "all", "phase": "B" },
+  { "id": "region", "status": "later", "since": "v0.5", "layouts": "all", "phase": "v0.5" },
+  { "id": "bm", "status": "later", "since": "B5.7", "layouts": "all", "phase": "B" }
+]

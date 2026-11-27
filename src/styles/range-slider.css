@@ -1,0 +1,116 @@
+/*
+ * range-slider.css — shared themed slider.
+ *
+ * The track, filled part and thumb are derived only from `--bs-*` tokens; the four
+ * theme variants take colors from theme tokens. Sizes are in art pixels
+ * (`calc(var(--bs-px) * n)`); no fixed color/px/duration.
+ */
+
+.bs-slider {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: calc(var(--bs-px) * 3);
+  min-width: 0;
+}
+
+.bs-slider-input {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: calc(var(--bs-px) * 24);
+  height: calc(var(--bs-px) * 12);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+.bs-slider-input:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+
+.bs-slider-input:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* WebKit/Chromium (WebView2): track + filled part + prominent thumb. */
+.bs-slider-input::-webkit-slider-runnable-track {
+  height: calc(var(--bs-px) * 4);
+  background: linear-gradient(
+    90deg,
+    var(--bs-color-progress-mid) 0%,
+    var(--bs-color-progress-end) calc(var(--bs-slider-p, 0) * 1%),
+    var(--bs-color-progress-track) calc(var(--bs-slider-p, 0) * 1%),
+    var(--bs-color-progress-track) 100%
+  );
+  border-radius: var(--bs-radius-sm);
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+}
+
+.bs-slider-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: calc(var(--bs-px) * 5);
+  height: calc(var(--bs-px) * 10);
+  margin-top: calc(var(--bs-px) * -3);
+  background: var(--bs-color-accent);
+  border-radius: var(--bs-radius-sm);
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+}
+
+/* Firefox: the same look with standard properties. */
+.bs-slider-input::-moz-range-track {
+  height: calc(var(--bs-px) * 4);
+  background: var(--bs-color-progress-track);
+  border-radius: var(--bs-radius-sm);
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+}
+
+.bs-slider-input::-moz-range-progress {
+  height: calc(var(--bs-px) * 4);
+  background: var(--bs-color-progress-mid);
+  border-radius: var(--bs-radius-sm);
+}
+
+.bs-slider-input::-moz-range-thumb {
+  width: calc(var(--bs-px) * 5);
+  height: calc(var(--bs-px) * 10);
+  background: var(--bs-color-accent);
+  border: 0;
+  border-radius: var(--bs-radius-sm);
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+}
+
+.bs-slider-value {
+  flex: none;
+  min-width: calc(var(--bs-px) * 24);
+  color: var(--bs-color-text-secondary);
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  text-align: end;
+  white-space: nowrap;
+}
+
+html[data-style='minimal'] .bs-slider-input::-webkit-slider-thumb {
+  width: calc(var(--bs-px) * 6);
+  height: calc(var(--bs-px) * 6);
+  margin-top: calc(var(--bs-px) * -1);
+  border-radius: 50%;
+  background: var(--bs-color-accent);
+}
+
+html[data-style='minimal'] .bs-slider-input::-moz-range-thumb {
+  width: calc(var(--bs-px) * 6);
+  height: calc(var(--bs-px) * 6);
+  border-radius: 50%;
+}
+
+/* Reduced motion: no transition on the slider. */
+@media (prefers-reduced-motion: reduce) {
+  .bs-slider-input {
+    transition: none;
+  }
+}
