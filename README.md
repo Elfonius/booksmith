@@ -15,7 +15,12 @@ A local-first desktop reader for your PDFs, EPUBs, comics and notes.
 
 **English** | [Türkçe](README.tr.md)
 
-**[Download for Windows, macOS and Linux](https://github.com/Elfonius/booksmith/releases/latest)** (early preview, unsigned builds)
+[![Download for Windows](https://img.shields.io/badge/Download%20for%20Windows-4b6a78?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.0_x64-setup.exe)
+[![Download for macOS](https://img.shields.io/badge/Download%20for%20macOS-8a5a2b?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.0_universal.dmg)
+[![Download for Linux .deb](https://img.shields.io/badge/Download%20for%20Linux%20.deb-c28a2c?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.0_amd64.deb)
+[![Download for Linux AppImage](https://img.shields.io/badge/Download%20for%20Linux%20AppImage-5b7a4a?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.0_amd64.AppImage)
+
+<sub>v0.1.0 · unsigned early preview · [all downloads & checksums](https://github.com/Elfonius/booksmith/releases/latest)</sub>
 
 </div>
 
@@ -122,6 +127,13 @@ BookSmith keeps all your reading in one quiet place. Open a book, read, highligh
 ## Download & install
 
 Every release on the [Releases page](https://github.com/Elfonius/booksmith/releases) lists one package per system, built by the project's [release workflow](.github/workflows/release.yml), together with a `SHA256SUMS.txt` file: a Windows installer (`.exe`), a macOS disk image (`.dmg`) and Linux packages (`.deb` and `.AppImage`). This is an early preview and the installers are **not code-signed**, so your operating system will warn you the first time. To check a download, compare its SHA-256 with `SHA256SUMS.txt` (`Get-FileHash <file> -Algorithm SHA256` on Windows, `shasum -a 256 <file>` on macOS and Linux).
+
+Direct downloads (v0.1.0):
+
+- Windows: [`BookSmith_0.1.0_x64-setup.exe`](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.0_x64-setup.exe)
+- macOS: [`BookSmith_0.1.0_universal.dmg`](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.0_universal.dmg)
+- Linux: [`BookSmith_0.1.0_amd64.deb`](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.0_amd64.deb) or [`BookSmith_0.1.0_amd64.AppImage`](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.0_amd64.AppImage)
+- Checksums: [`SHA256SUMS.txt`](https://github.com/Elfonius/booksmith/releases/latest/download/SHA256SUMS.txt)
 
 **Windows 11** (`BookSmith_0.1.0_x64-setup.exe`)
 

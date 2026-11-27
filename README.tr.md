@@ -15,7 +15,12 @@ PDF, EPUB, çizgiroman ve notların için yerel-öncelikli bir masaüstü okuyuc
 
 [English](README.md) | **Türkçe**
 
-**[Windows, macOS ve Linux için indir](https://github.com/Elfonius/booksmith/releases/latest)** (erken önizleme, imzasız paketler)
+[![Windows için indir](https://img.shields.io/badge/Windows%20i%C3%A7in%20indir-4b6a78?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.0_x64-setup.exe)
+[![macOS için indir](https://img.shields.io/badge/macOS%20i%C3%A7in%20indir-8a5a2b?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.0_universal.dmg)
+[![Linux için indir .deb](https://img.shields.io/badge/Linux%20i%C3%A7in%20indir%20.deb-c28a2c?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.0_amd64.deb)
+[![Linux için indir AppImage](https://img.shields.io/badge/Linux%20i%C3%A7in%20indir%20AppImage-5b7a4a?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.0_amd64.AppImage)
+
+<sub>v0.1.0 · imzasız erken önizleme · [tüm indirmeler ve sağlama toplamları](https://github.com/Elfonius/booksmith/releases/latest)</sub>
 
 </div>
 
@@ -124,6 +129,13 @@ BookSmith bütün okumalarını tek ve sakin bir yerde toplar. Bir kitabı aç, 
 ## İndirme ve kurulum
 
 [Sürümler sayfasındaki](https://github.com/Elfonius/booksmith/releases) her sürüm, projenin [sürüm iş akışı](.github/workflows/release.yml) tarafından derlenmiş her sistem için bir paket ve bir `SHA256SUMS.txt` dosyası içerir: Windows kurulum dosyası (`.exe`), macOS disk görüntüsü (`.dmg`) ve Linux paketleri (`.deb` ve `.AppImage`). Bu erken bir önizlemedir ve paketler **kod imzalı değildir**; bu yüzden işletim sistemin ilk açılışta seni uyaracaktır. İndirdiğin dosyayı doğrulamak için SHA-256 değerini `SHA256SUMS.txt` ile karşılaştır (Windows'ta `Get-FileHash <dosya> -Algorithm SHA256`, macOS ve Linux'ta `shasum -a 256 <dosya>`).
+
+Doğrudan indirme bağlantıları (v0.1.0):
+
+- Windows: [`BookSmith_0.1.0_x64-setup.exe`](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.0_x64-setup.exe)
+- macOS: [`BookSmith_0.1.0_universal.dmg`](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.0_universal.dmg)
+- Linux: [`BookSmith_0.1.0_amd64.deb`](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.0_amd64.deb) ya da [`BookSmith_0.1.0_amd64.AppImage`](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.0_amd64.AppImage)
+- Sağlama toplamları: [`SHA256SUMS.txt`](https://github.com/Elfonius/booksmith/releases/latest/download/SHA256SUMS.txt)
 
 **Windows 11** (`BookSmith_0.1.0_x64-setup.exe`)
 
