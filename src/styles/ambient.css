@@ -21,6 +21,25 @@
   display: none;
 }
 
+/* Framed scene (Library side drawer): 9-slice frame (`.bs-frame`, 7 art px) around the scene; fills column width so
+   edges align with cards while the scene stays centred at integer scale. Workshop is already inside a framed case. */
+.bs-ws[data-framed] {
+  width: 100%;
+  align-self: stretch;
+}
+
+.bs-ws-frame.bs-frame {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  padding: calc(var(--bs-px) * 7);
+  background: var(--bs-color-surface);
+}
+
+.bs-ws-frame .bs-lib-diorama {
+  align-self: auto;
+}
+
 /* Scene box = the scene itself (the extra sizes of library.css `.bs-lib-diorama` are overridden here). */
 .bs-ws .bs-lib-diorama,
 .bs-ws .bs-lib-diorama.bs-frame,
@@ -34,7 +53,8 @@
   image-rendering: pixelated;
 }
 
-/* ---------------------------------------------------------------- cat and mug steam */
+/* ---------------------------------------------------------------- cat and mug steam
+   The base scene (`--bs-art-scene-winter`) is the cat-less plate; the cat + cushion come solely from this strip. */
 .bs-ws-cat,
 .bs-ws-steam {
   position: absolute;
@@ -149,20 +169,27 @@ html[data-theme='smithy-night'] .bs-ws-cat .bs-ws-strip {
   animation: none;
 }
 
-/* Animations off or reduced motion: strips are not drawn, the scene base remains (forge/lantern/cat/steam still frame). */
+/* Animations off or reduced motion: fire/lantern/steam strips are hidden, leaving the calm base scene. */
 html[data-animations='off'] .bs-ws-fire,
 html[data-animations='off'] .bs-ws-lantern,
-html[data-animations='off'] .bs-ws-cat,
 html[data-animations='off'] .bs-ws-steam {
   display: none;
+}
+
+/* Cat: the base plate has no cat, so the cat layer is never hidden; with motion off it pauses on frame 1. */
+html[data-animations='off'] .bs-ws-cat .bs-ws-strip {
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .bs-ws-fire,
   .bs-ws-lantern,
-  .bs-ws-cat,
   .bs-ws-steam {
     display: none;
+  }
+
+  .bs-ws-cat .bs-ws-strip {
+    animation: none;
   }
 }
 

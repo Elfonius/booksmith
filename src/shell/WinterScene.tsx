@@ -193,8 +193,15 @@ export interface WinterDioramaProps {
   label: string | undefined;
   /** Scene unit (CSS px / source pixel): the Workshop screen supplies its own integer scale; otherwise the side panel scale. */
   unit?: number;
+  /** Wraps the scene in a 9-slice frame (Library side drawer); Workshop is already inside a framed case. */
+  framed?: boolean;
   /** Bottom of the scene (sound bar); same width as the scene. */
   children?: ReactNode;
+}
+
+/** Wraps the scene in a 9-slice framed box when `framed` is true; otherwise renders children directly. */
+function FrameIf({ framed, children }: { framed: boolean; children: ReactNode }): ReactNode {
+  return framed ? <div className="bs-ws-frame bs-frame">{children}</div> : children;
 }
 
 export function WinterDiorama({
@@ -202,6 +209,7 @@ export function WinterDiorama({
   hidden,
   label,
   unit: fixedUnit,
+  framed = false,
   children,
 }: WinterDioramaProps): ReactNode {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -221,50 +229,53 @@ export function WinterDiorama({
       className="bs-ws"
       data-paused="false"
       data-motion="off"
+      data-framed={framed ? '1' : undefined}
       hidden={hidden}
       style={style}
     >
-      <section
-        className="bs-lib-diorama bs-frame"
-        data-bs-diorama="1"
-        data-empty={empty ? '1' : undefined}
-        aria-label={empty ? label : undefined}
-        role={empty ? 'img' : undefined}
-        aria-hidden={empty ? undefined : true}
-      >
-        {/*
-         * Art markers: the scene is fully visible; `data-art-size` is the source size (art pixels),
-         * `data-art-focus` is the normalized position of the main focus (the forge). No window: no cropping.
-         */}
-        <div className="bs-lib-diorama-clip">
-          <span
-            className="bs-lib-scene"
-            data-bs-scene="1"
-            data-scene={empty ? 'empty' : 'library'}
-            data-art-scene={empty ? 'empty' : 'library'}
-            data-art-size={`${SCENE_W}x${SCENE_H}`}
-            data-art-focus="0.2,0.5"
-          >
-            <span className="bs-ws-fire" data-bs-motion="fire" aria-hidden="true">
-              <span className="bs-ws-strip" />
+      <FrameIf framed={framed}>
+        <section
+          className="bs-lib-diorama bs-frame"
+          data-bs-diorama="1"
+          data-empty={empty ? '1' : undefined}
+          aria-label={empty ? label : undefined}
+          role={empty ? 'img' : undefined}
+          aria-hidden={empty ? undefined : true}
+        >
+          {/*
+           * Art markers: the scene is fully visible; `data-art-size` is the source size (art pixels),
+           * `data-art-focus` is the normalized position of the main focus (the forge). No window: no cropping.
+           */}
+          <div className="bs-lib-diorama-clip">
+            <span
+              className="bs-lib-scene"
+              data-bs-scene="1"
+              data-scene={empty ? 'empty' : 'library'}
+              data-art-scene={empty ? 'empty' : 'library'}
+              data-art-size={`${SCENE_W}x${SCENE_H}`}
+              data-art-focus="0.2,0.5"
+            >
+              <span className="bs-ws-fire" data-bs-motion="fire" aria-hidden="true">
+                <span className="bs-ws-strip" />
+              </span>
+              <span className="bs-ws-lantern" data-bs-motion="lantern" aria-hidden="true">
+                <span className="bs-ws-strip" />
+              </span>
+              {/*
+               * The cat and steam were reduced to 8 frames from Codex contact strips. The cat has separate night/day
+               * palettes; the steam is the same file in both themes. Layers sit above the base scene, `steps(8)`.
+               */}
+              <span className="bs-ws-cat" data-bs-motion="cat" aria-hidden="true">
+                <span className="bs-ws-strip" />
+              </span>
+              <span className="bs-ws-steam" data-bs-motion="steam" aria-hidden="true">
+                <span className="bs-ws-strip" />
+              </span>
+              <SnowCanvas running={running} />
             </span>
-            <span className="bs-ws-lantern" data-bs-motion="lantern" aria-hidden="true">
-              <span className="bs-ws-strip" />
-            </span>
-            {/*
-             * The cat and steam were reduced to 8 frames from Codex contact strips. The cat has separate night/day
-             * palettes; the steam is the same file in both themes. Layers sit above the base scene, `steps(8)`.
-             */}
-            <span className="bs-ws-cat" data-bs-motion="cat" aria-hidden="true">
-              <span className="bs-ws-strip" />
-            </span>
-            <span className="bs-ws-steam" data-bs-motion="steam" aria-hidden="true">
-              <span className="bs-ws-strip" />
-            </span>
-            <SnowCanvas running={running} />
-          </span>
-        </div>
-      </section>
+          </div>
+        </section>
+      </FrameIf>
       {children}
     </div>
   );

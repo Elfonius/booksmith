@@ -1719,7 +1719,11 @@ describe('raflar (P3.4)', () => {
 
     const renamed = await ipc.call('shelf_rename', { shelfId: second.id, name: 'Sonra' });
     expect(renamed.name).toBe('Sonra');
-    expect((await ipc.call('shelf_list')).map((shelf) => shelf.id)).toEqual([first.id, second.id]);
+    expect(
+      (await ipc.call('shelf_list'))
+        .filter((shelf) => shelf.kind === 'manual')
+        .map((shelf) => shelf.id),
+    ).toEqual([first.id, second.id]);
 
     await ipc.call('shelf_add_book', { shelfId: first.id, bookId: 'b1' });
     await ipc.call('shelf_add_book', { shelfId: first.id, bookId: 'b1' });
@@ -1731,10 +1735,14 @@ describe('raflar (P3.4)', () => {
       'b1',
       'b2',
     ]);
-    expect((await ipc.call('shelves_for_book', { bookId: 'b1' })).map((shelf) => shelf.id)).toEqual(
-      [first.id],
+    expect(
+      (await ipc.call('shelves_for_book', { bookId: 'b1' }))
+        .filter((shelf) => shelf.kind === 'manual')
+        .map((shelf) => shelf.id),
+    ).toEqual([first.id]);
+    expect((await ipc.call('shelf_list')).find((shelf) => shelf.id === first.id)?.book_count).toBe(
+      2,
     );
-    expect((await ipc.call('shelf_list'))[0]?.book_count).toBe(2);
 
     // A removed book drops out of the shelf view and returns on undo.
     await ipc.call('book_remove', { bookId: 'b1' });
@@ -1751,7 +1759,34 @@ describe('raflar (P3.4)', () => {
     await ipc.call('shelf_delete', { shelfId: first.id });
     expect(await failureCode(ipc.call('shelf_delete', { shelfId: first.id }))).toBe('not-found');
     expect(await failureCode(ipc.call('shelf_books', { shelfId: first.id }))).toBe('not-found');
-    expect(await ipc.call('shelf_list')).toHaveLength(1);
+    expect((await ipc.call('shelf_list')).filter((shelf) => shelf.kind === 'manual')).toHaveLength(
+      1,
+    );
+  });
+
+  it('rejects removing format-matched built-in shelf membership and reserved EN+TR shelf names with conflict', async () => {
+    const ipc = createMockIpc({ books: [v3Book('b1')] });
+
+    expect(
+      await failureCode(ipc.call('shelf_remove_book', { shelfId: 'sys-books', bookId: 'b1' })),
+    ).toBe('conflict');
+
+    await ipc.call('shelf_add_book', { shelfId: 'sys-comics', bookId: 'b1' });
+    await ipc.call('shelf_remove_book', { shelfId: 'sys-comics', bookId: 'b1' });
+    expect(await ipc.call('shelf_books', { shelfId: 'sys-comics' })).toHaveLength(0);
+
+    for (const reserved of [
+      'Books',
+      'Comics',
+      'Articles',
+      'Kitap',
+      'KİTAP',
+      'Çizgiroman',
+      'cizgiroman',
+      'Makale',
+    ]) {
+      expect(await failureCode(ipc.call('shelf_create', { name: reserved }))).toBe('conflict');
+    }
   });
 });
 

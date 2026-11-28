@@ -262,13 +262,13 @@ for (const [q, sel, en, tr] of [
     return { fraction: visible === null ? 0 : areaOf(visible) / areaOf(image), fill: areaOf(inter(column, visible)) / areaOf(column), box, declared: nat, px };
   };
   for (const [label, W, H, dsf] of [['fhd100', 1920, 1080, 1], ['fhd125', 1536, 864, 1.25], ['mid720', 1280, 720, 1], ['win1200', 1200, 800, 1.25]]) {
-    const p = await page('view=library&state=empty&theme=smithy-night&lang=en', W, H, dsf);
+    const p = await page('view=library&state=empty&theme=smithy-night&lang=en&drawer=open', W, H, dsf); // drawer open so scene is measured on screen
     // In an empty library there is NO hearth strip; the dashed "drop" area + "Add book" are visible, the strip/second scene is not drawn.
     const drop = await p.evaluate(() => { const z = document.querySelector('.lib-invite-empty .lib-drop'), b = document.querySelector('.lib-invite-empty .ns-btn-primary'), f = document.querySelector('.lib-invite-art[data-art="forge"]'); const vis = (e) => e !== null && e.offsetParent !== null && e.getBoundingClientRect().width > 0; return { zone: vis(z), add: vis(b), forge: f !== null, text: z === null ? '' : z.textContent }; });
     ok(`boş kütüphane/${label}: bırak alanı ve Kitap ekle görünür`, drop.zone && drop.add, JSON.stringify(drop));
     ok(`boş kütüphane/${label}: ocak şeridi kaldırıldı (çifte sahne yok)`, drop.forge === false);
     const facts = await p.evaluate(sceneFacts);
-    // The diorama is drawn only in the full layout; fhd100 MUST be measured, absence is legitimate in the other geometries.
+    // The diorama lives in the drawer at all window sizes (measured while open); fhd100 MUST be measured.
     ok(`boş kütüphane/${label}: diorama sahnesi çizilir`, facts !== null || label !== 'fhd100');
     if (facts !== null) {
       ok(`empty_diorama_visible_fraction_ge_80 (${label}): görünen sanat >= %80`, facts.fraction >= 0.8, `${(facts.fraction * 100).toFixed(1)}%`);
@@ -278,7 +278,7 @@ for (const [q, sel, en, tr] of [
     await p.context().close();
   }
   // Full library: the column scene fills the column, it is not squashed.
-  const p = await page('view=library&theme=smithy-night&lang=en', 1920, 1080, 1);
+  const p = await page('view=library&theme=smithy-night&lang=en&drawer=open', 1920, 1080, 1);
   const filled = await p.evaluate(sceneFacts);
   ok('dolu kütüphane/fhd100: diorama sahnesi çizilir', filled !== null);
   if (filled !== null) {

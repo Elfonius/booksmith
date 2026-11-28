@@ -6,6 +6,20 @@ All notable changes to BookSmith are recorded here. The format follows [Keep a C
 
 Nothing yet.
 
+## [0.1.1] - 2026-11-28
+
+### Added
+
+- On-demand side drawer in the Smithy library with an **Also reading** list of up to three other in-progress books.
+
+### Fixed
+
+- Removed the doubled sleeping cat in the winter smithy scene by rendering from a cat-less base plate.
+- Backed the built-in **Books**, **Comics**, and **Articles** tabs with real system shelves that accept manually added books alongside format matches.
+- Fixed empty-state copy so empty shelves and non-search filters no longer show the search spelling hint.
+- Scaled shelf pixel art in whole device pixels on large windows to preserve laptop density.
+- Made arrow-key scrolling in the reader slightly faster and smoother on held keys.
+
 ## [0.1.0] - 2026-11-27
 
 First public preview (early preview). Expect rough edges; the builds are unsigned and there is no auto-update.
@@ -55,5 +69,6 @@ First public preview (early preview). Expect rough edges; the builds are unsigne
 - No auto-update; install newer builds manually.
 - License: Business Source License 1.1 (source-available); each version becomes Apache-2.0 on its change date. See `LICENSE`.
 
-[Unreleased]: https://github.com/Elfonius/booksmith/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Elfonius/booksmith/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/Elfonius/booksmith/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Elfonius/booksmith/releases/tag/v0.1.0

@@ -83,13 +83,13 @@
     },
     {
       "file": "views/library.css",
-      "line": 235,
+      "line": 271,
       "rule": "container",
       "reason": "Kütüphane liste başlığı kapsayıcı genişliği 832 px altında (libscroll) iki sütun düşer (7 sütun ~832 css px ister; sanat pikseli ~2-2,4 css px); düzen kesme noktası, var() @container'da geçersiz"
     },
     {
       "file": "views/library.css",
-      "line": 236,
+      "line": 272,
       "rule": "container",
       "reason": "Kütüphane liste başlığı kapsayıcı genişliği 608 px altında (libscroll) üç sütun düşer (5 sütun ~600 css px ister); düzen kesme noktası, var() @container'da geçersiz"
     },

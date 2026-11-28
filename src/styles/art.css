@@ -139,7 +139,7 @@
   --bs-art-scene-diorama:url(/art/scenes/diorama-library-night-1x.png);
   --bs-art-scene-empty:url(/art/scenes/empty-library-night-1x.png);
   --bs-art-scene-reader-strip:url(/art/scenes/reader-strip-night-1x.png);
-  --bs-art-scene-winter:url(/art/scenes/winter-smithy-night-1x.png);
+  --bs-art-scene-winter:url(/art/scenes/winter-smithy-plate-night-1x.png);
   --bs-art-frame:url(/art/night/frame-tl.png),url(/art/night/frame-tr.png),url(/art/night/frame-bl.png),url(/art/night/frame-br.png),url(/art/night/frame-t.png),url(/art/night/frame-b.png),url(/art/night/frame-l.png),url(/art/night/frame-r.png);
   --bs-art-welcome-frame:url(/art/night/welcome-frame-tl.png),url(/art/night/welcome-frame-tr.png),url(/art/night/welcome-frame-bl.png),url(/art/night/welcome-frame-br.png),url(/art/night/welcome-frame-t.png),url(/art/night/welcome-frame-b.png),url(/art/night/welcome-frame-l.png),url(/art/night/welcome-frame-r.png);
   --bs-art-stitch:url(/art/night/stitch-tl.png),url(/art/night/stitch-tr.png),url(/art/night/stitch-bl.png),url(/art/night/stitch-br.png),url(/art/night/stitch-t.png),url(/art/night/stitch-b.png),url(/art/night/stitch-l.png),url(/art/night/stitch-r.png);
@@ -210,7 +210,7 @@
   --bs-art-scene-diorama:url(/art/scenes/library-day2-1x.png);
   --bs-art-scene-empty:url(/art/scenes/empty-library-day-1x.png);
   --bs-art-scene-reader-strip:url(/art/scenes/reader-strip-day-1x.png);
-  --bs-art-scene-winter:url(/art/scenes/winter-smithy-day-1x.png);
+  --bs-art-scene-winter:url(/art/scenes/winter-smithy-plate-day-1x.png);
   --bs-art-frame:url(/art/day/frame-tl.png),url(/art/day/frame-tr.png),url(/art/day/frame-bl.png),url(/art/day/frame-br.png),url(/art/day/frame-t.png),url(/art/day/frame-b.png),url(/art/day/frame-l.png),url(/art/day/frame-r.png);
   --bs-art-welcome-frame:url(/art/day/welcome-frame-tl.png),url(/art/day/welcome-frame-tr.png),url(/art/day/welcome-frame-bl.png),url(/art/day/welcome-frame-br.png),url(/art/day/welcome-frame-t.png),url(/art/day/welcome-frame-b.png),url(/art/day/welcome-frame-l.png),url(/art/day/welcome-frame-r.png);
   --bs-art-stitch:url(/art/day/stitch-tl.png),url(/art/day/stitch-tr.png),url(/art/day/stitch-bl.png),url(/art/day/stitch-br.png),url(/art/day/stitch-t.png),url(/art/day/stitch-b.png),url(/art/day/stitch-l.png),url(/art/day/stitch-r.png);

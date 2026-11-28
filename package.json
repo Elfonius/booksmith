@@ -2,7 +2,7 @@
   "name": "booksmith",
   "private": true,
   "description": "A calm, local-first desktop reader for PDF, EPUB, comics and notes.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "Elfonius",
   "license": "BUSL-1.1",
   "homepage": "https://github.com/Elfonius/booksmith#readme",

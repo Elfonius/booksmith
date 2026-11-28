@@ -21,10 +21,11 @@ const NINE = { // order: CSS layers (corners on top, then edges, fill at the bot
   'label-hover': ['tl', 'tr', 'bl', 'br', 't', 'b', 'l', 'r', 'c'],
 };
 // The winter-night smithy scene (`--bs-art-scene-winter`: ambient.css, library.css) is GENERATED from here: a hand-added line
-// would be deleted on every regeneration (it left an empty scene in the library/Workshop side panel). Contract test: src/styles/art-tokens.test.ts.
+// would be deleted on every regeneration (it left an empty scene in the library/Workshop side panel). The base is the cat-less plate
+// (`tools/scene-catless.py`) so the sleeping cat comes solely from the motion strip without doubling. Contract test: src/styles/art-tokens.test.ts.
 const SCENES = {
-  night: { 'scene-diorama': 'diorama-library-night-1x', 'scene-empty': 'empty-library-night-1x', 'scene-reader-strip': 'reader-strip-night-1x', 'scene-winter': 'winter-smithy-night-1x' },
-  day: { 'scene-diorama': 'library-day2-1x', 'scene-empty': 'empty-library-day-1x', 'scene-reader-strip': 'reader-strip-day-1x', 'scene-winter': 'winter-smithy-day-1x' },
+  night: { 'scene-diorama': 'diorama-library-night-1x', 'scene-empty': 'empty-library-night-1x', 'scene-reader-strip': 'reader-strip-night-1x', 'scene-winter': 'winter-smithy-plate-night-1x' },
+  day: { 'scene-diorama': 'library-day2-1x', 'scene-empty': 'empty-library-day-1x', 'scene-reader-strip': 'reader-strip-day-1x', 'scene-winter': 'winter-smithy-plate-day-1x' },
 };
 const used = new Set(Object.entries(NINE).flatMap(([n, ps]) => ps.map((p) => `${n}-${p}`)));
 const files = (th) => fs.readdirSync(path.join(art, th)).filter((f) => f.endsWith('.png')).map((f) => f.slice(0, -4));

@@ -368,3 +368,90 @@ describe('ses her temada kullanılabilir (ADR-046)', () => {
     act(() => controller.setActive(false));
   });
 });
+
+/**
+ * Cat doubling fix: the base scene previously contained its own sleeping cat while the motion strip
+ * overlaid another silhouette/pose. The live scene now draws a cat-less base plate; the cat comes solely from the strip.
+ */
+describe('cat-less base plate', () => {
+  const MARGIN = 12;
+
+  function read(dir: string, name: string) {
+    return PNG.sync.read(readFileSync(join(dir, name)));
+  }
+
+  it.each(['night', 'day'])(
+    'the_%s_plate_differs_from_the_base_scene_only_around_the_cat_cushion_region',
+    (variant) => {
+      const base = read(SOURCE_SCENES_DIR, `winter-smithy-${variant}-1x.png`);
+      const plate = read(SOURCE_SCENES_DIR, `winter-smithy-plate-${variant}-1x.png`);
+      expect([plate.width, plate.height]).toEqual([SCENE_W, SCENE_H]);
+      let changed = 0;
+      for (let y = 0; y < SCENE_H; y += 1) {
+        for (let x = 0; x < SCENE_W; x += 1) {
+          const i = (y * SCENE_W + x) * 4;
+          const same =
+            base.data[i] === plate.data[i] &&
+            base.data[i + 1] === plate.data[i + 1] &&
+            base.data[i + 2] === plate.data[i + 2];
+          if (same) continue;
+          changed += 1;
+          const inside =
+            x >= CAT_RECT.x - MARGIN &&
+            x < CAT_RECT.x + CAT_RECT.w + MARGIN &&
+            y >= CAT_RECT.y - MARGIN &&
+            y < CAT_RECT.y + CAT_RECT.h + MARGIN;
+          expect(inside, `pixel (${x},${y}) changed outside the cat region`).toBe(true);
+        }
+      }
+      expect(changed).toBeGreaterThan(1000);
+    },
+  );
+
+  it.each(['night', 'day'])('the_%s_plate_adds_no_new_colours_to_the_base_palette', (variant) => {
+    const base = read(SOURCE_SCENES_DIR, `winter-smithy-${variant}-1x.png`);
+    const plate = read(SOURCE_SCENES_DIR, `winter-smithy-plate-${variant}-1x.png`);
+    const colours = (png: ReturnType<typeof read>): Set<number> => {
+      const set = new Set<number>();
+      for (let i = 0; i < png.data.length; i += 4) {
+        set.add(
+          ((png.data[i] ?? 0) << 16) | ((png.data[i + 1] ?? 0) << 8) | (png.data[i + 2] ?? 0),
+        );
+      }
+      return set;
+    };
+    const allowed = colours(base);
+    for (const colour of colours(plate)) expect(allowed.has(colour)).toBe(true);
+  });
+
+  it('the_live_scene_ships_the_plate_files_that_the_token_points_at', () => {
+    for (const name of ['winter-smithy-plate-night-1x.png', 'winter-smithy-plate-day-1x.png']) {
+      expect(pngSize(join(SCENES_DIR, name))).toMatchObject({ w: SCENE_W, h: SCENE_H });
+    }
+  });
+
+  it('never_hides_the_cat_layer_in_css_because_the_base_has_no_cat_any_more', () => {
+    const css = readFileSync(join(process.cwd(), 'src', 'styles', 'ambient.css'), 'utf8');
+    // The cat is never hidden: with animations off / reduced motion, the strip pauses on frame 1.
+    expect(css).not.toMatch(/data-animations='off'\]\s+\.bs-ws-cat,/);
+    expect(css).toMatch(
+      /data-animations='off'\]\s+\.bs-ws-cat \.bs-ws-strip\s*\{\s*animation: none;/,
+    );
+  });
+});
+
+describe('framed scene', () => {
+  it('wraps_the_picture_in_the_nine_slice_frame_only_when_framed', () => {
+    const framed = render(<WinterDiorama framed empty={false} hidden={false} label={undefined} />);
+    const root = framed.container.querySelector('.bs-ws') as HTMLElement;
+    expect(root.getAttribute('data-framed')).toBe('1');
+    const frame = root.querySelector('.bs-ws-frame.bs-frame') as HTMLElement;
+    expect(frame).not.toBeNull();
+    expect(frame.querySelector('.bs-lib-diorama')).not.toBeNull();
+    framed.unmount();
+
+    const plain = render(<WinterDiorama empty={false} hidden={false} label={undefined} />);
+    expect(plain.container.querySelector('.bs-ws-frame')).toBeNull();
+    expect(plain.container.querySelector('.bs-ws')?.getAttribute('data-framed')).toBeNull();
+  });
+});

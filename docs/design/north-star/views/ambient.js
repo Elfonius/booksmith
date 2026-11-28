@@ -171,13 +171,15 @@
     bars.push(b); paintBar(b); return b;
   }
   /* `sound` is true only on the Room > Workshop scene: there is no sound bar on the library scene. */
-  function stage(empty, hidden, sound) {
+  function stage(empty, hidden, sound, framed) {
     var canvas = el('canvas.ws-snow', { width: String(WIN.w), height: String(WIN.h), 'aria-hidden': 'true' });
     var section = el('section.lib-diorama.ns-frame', { 'aria-label': empty ? t('lib.empty.scene') : null, role: empty ? 'img' : null, 'aria-hidden': empty ? null : 'true', 'data-empty': empty ? '1' : null },
       el('div.lib-diorama-clip', el('span.lib-scene', { 'data-scene': empty ? 'empty' : 'library', 'data-art-scene': empty ? 'empty' : 'library', 'data-art-size': SCENE_W + 'x' + SCENE_H, 'data-art-focus': '0.2,0.5' },
         el('span.ws-fire', { 'aria-hidden': 'true' }, el('span.ws-strip')), el('span.ws-lantern', { 'aria-hidden': 'true' }, el('span.ws-strip')),
         el('span.ws-cat', { 'aria-hidden': 'true' }, el('span.ws-strip')), el('span.ws-steam', { 'aria-hidden': 'true' }, el('span.ws-strip')), canvas)));
-    var wrap = el('div.ws', { hidden: hidden ? '' : null }, section, sound ? bar() : null);
+    /* framed: Library right column wraps the scene in a 9-slice frame (Workshop is already inside a framed case). */
+    var picture = framed ? el('div.ws-frame.ns-frame', section) : section;
+    var wrap = el('div.ws', { hidden: hidden ? '' : null, 'data-framed': framed ? '1' : null }, picture, sound ? bar() : null);
     wrap.style.setProperty('--bs-ws-u', unit());
     wrap.style.setProperty('--bs-ws-fire-cycle', '840ms'); wrap.style.setProperty('--bs-ws-lantern-cycle', '1500ms');
     wrap.style.setProperty('--bs-ws-cat-cycle', '4600ms'); wrap.style.setProperty('--bs-ws-steam-cycle', '1600ms');

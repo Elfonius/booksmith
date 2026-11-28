@@ -1904,7 +1904,8 @@ export function Reader({
           if (action === null) return;
           event.preventDefault();
           const continuous = viewModeRef.current === 'continuous';
-          const scrollBehavior = readerScrollBehavior(prefersReducedMotion());
+          // On held keys (event.repeat) smooth scroll restarts on every repeat and stutters; scroll immediately.
+          const scrollBehavior = readerScrollBehavior(prefersReducedMotion() || event.repeat);
           switch (action) {
             case 'scroll-up':
             case 'scroll-down': {

@@ -160,6 +160,12 @@ export const tr: Record<MessageKey, string> = {
   'lib.resume.chapter': 'Bölüm {page} / {pages} · {pct}',
   'lib.resume.note': 'Son notun',
   'lib.resume.none': 'Bir kitap aç; seni burada bekleyecek.',
+  'lib.also.h': 'Şunları da okuyorsun',
+  'lib.also.open': '{title} kitabına devam et ({pct} okundu)',
+  'lib.drawer.tab': 'Yan panel',
+  'lib.drawer.h': 'Yan panel',
+  'lib.drawer.open': 'Yan paneli aç',
+  'lib.drawer.close': 'Yan paneli kapat',
   'resume.when': 'Son okuma: {when}',
   'resume.today': 'bugün',
   'resume.yesterday': 'dün',
@@ -244,6 +250,8 @@ export const tr: Record<MessageKey, string> = {
   'lib.none.hFilters': 'Bu filtrelerle eşleşen kitap yok',
   'lib.none.p':
     'Yazımı kontrol edin ya da daha az sözcük deneyin. Türkçe harfler esnek eşleşir: “isik”, “ışık”ı bulur.',
+  'lib.none.pFilters':
+    'Başka bir filtre deneyin ya da kütüphanedeki tüm kitapları görmek için filtreleri sıfırlayın.',
   'lib.none.clear': 'Aramayı temizle',
   'lib.none.reset': 'Filtreleri sıfırla',
   'lib.removed': '{title} kütüphaneden kaldırıldı. Dosyaya dokunulmadı.',
@@ -925,7 +933,9 @@ export const tr: Record<MessageKey, string> = {
   'col.error.delete': 'Raf silinemedi. {reason}',
   'col.error.add': 'Kitaplar eklenemedi. {reason}',
   'col.error.remove': 'Kitap çıkarılamadı. {reason}',
+  'col.error.removeBuiltIn': 'Biçimiyle eşleşen kitaplar yerleşik raftan çıkarılamaz.',
   'col.error.restore': 'Raf geri getirilemedi. {reason}',
+  'col.disambig.manual': '{name} (Özel)',
 
   // Stats screen (North Star `views/i18n.misc-stats.js`, Stats.tsx). No streak counter or guilt language.
   'stats.title': 'İstatistik',

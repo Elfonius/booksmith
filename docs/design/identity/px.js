@@ -23,6 +23,8 @@
     var dpr = win.devicePixelRatio || 1;
     var px = compute(dpr);
     (el || win.document.documentElement).style.setProperty('--bs-px', px + 'px');
+    // Base art pixel: sub-regions (e.g. Library shelf) derive integer multiples from this without self-referential cycles.
+    (el || win.document.documentElement).style.setProperty('--bs-px-base', px + 'px');
     return px;
   }
 

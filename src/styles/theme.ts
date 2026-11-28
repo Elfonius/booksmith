@@ -168,6 +168,8 @@ export function applyPx(): number {
   const root = document.documentElement;
   const px = pxFor(window.devicePixelRatio || 1);
   root.style.setProperty('--bs-px', `${px}px`);
+  // Base art pixel: Library shelf derives integer multiples (`data-scale`) from this.
+  root.style.setProperty('--bs-px-base', `${px}px`);
   root.dataset.bsPx = String(px);
   return px;
 }

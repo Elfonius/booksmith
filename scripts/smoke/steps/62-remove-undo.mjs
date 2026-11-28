@@ -750,10 +750,19 @@ async function backToLibrary(page, h) {
 async function setupNoteAndProgress(page, h, cardId) {
   const open = await openBookCard(page, cardId);
   if (!open.ok) return { ok: false, stage: 'open-book', open };
-  await sleep(page, 250);
-  let state = await readReader(page);
+  // Wait for the reader's initial page attribute instead of a fixed 250 ms sleep
+  // (continuous PDF open + progress_get + layout can exceed 250 ms; after page.goto data-bs-page starts empty).
+  const state = await waitForValue(
+    page,
+    () => readReader(page).catch(() => null),
+    (current) => isReaderState(current) && pageNumberOf(current) !== null,
+    5000,
+    100,
+  );
   const startPage = pageNumberOf(state);
-  if (startPage === null) return { ok: false, stage: 'page-unknown', state };
+  if (startPage === null) {
+    return { ok: false, stage: 'page-unknown', state: state ?? (await readReader(page)) };
+  }
   let pageNo = startPage;
   // If the opening page is 1, or the progress saved at open does not match the displayed page (if a book
   // opens on its last page `bsProgressPage` carries a stale value from the previous book and no new write

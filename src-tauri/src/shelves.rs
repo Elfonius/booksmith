@@ -82,7 +82,7 @@ pub fn shelf_create_in(conn: &Connection, name: &str) -> Result<ShelfSummary, Ip
         .iter()
         .map(|shelf| shelf.sort_order)
         .max()
-        .map_or(0, |max| max.saturating_add(1));
+        .map_or(0, |max| max.max(-1).saturating_add(1));
     let shelf = store::shelf_create(
         conn,
         &NewShelf {
@@ -328,7 +328,11 @@ mod tests {
         assert_eq!(code(shelf_create_in(conn, "  ")), "invalid-argument");
         assert_eq!(code(shelf_create_in(conn, "\u{0}\t")), "invalid-argument");
 
-        let listed = shelf_list_in(conn).expect("list");
+        let listed: Vec<ShelfSummary> = shelf_list_in(conn)
+            .expect("list")
+            .into_iter()
+            .filter(|s| s.kind == "manual")
+            .collect();
         assert_eq!(
             listed.iter().map(|s| s.id.as_str()).collect::<Vec<_>>(),
             vec![first.id.as_str(), second.id.as_str()]
@@ -347,7 +351,14 @@ mod tests {
         );
 
         shelf_delete_in(conn, &second.id).expect("delete");
-        assert_eq!(shelf_list_in(conn).expect("list").len(), 1);
+        assert_eq!(
+            shelf_list_in(conn)
+                .expect("list")
+                .into_iter()
+                .filter(|s| s.kind == "manual")
+                .count(),
+            1
+        );
         assert_eq!(code(shelf_delete_in(conn, &second.id)), "not-found");
     }
 
@@ -380,12 +391,21 @@ mod tests {
         assert_eq!(books.len(), 2);
         assert!(books.iter().all(|book| book.missing), "dosyalar diskte yok");
         assert_eq!(
-            shelf_list_in(conn).expect("list")[0].book_count,
+            shelf_list_in(conn)
+                .expect("list")
+                .into_iter()
+                .find(|s| s.id == shelf.id)
+                .expect("shelf")
+                .book_count,
             2,
             "kitap sayısı üyelikleri sayar"
         );
 
-        let of_book = shelves_for_book_in(conn, "b1").expect("shelves for book");
+        let of_book: Vec<ShelfSummary> = shelves_for_book_in(conn, "b1")
+            .expect("shelves for book")
+            .into_iter()
+            .filter(|s| s.kind == "manual")
+            .collect();
         assert_eq!(of_book.len(), 1);
         assert_eq!(of_book[0].id, shelf.id);
 
@@ -413,9 +433,77 @@ mod tests {
 
         booksmith_store::books::remove(conn, "b1").expect("soft remove");
         assert!(shelf_books_in(conn, &shelf.id).expect("books").is_empty());
-        assert_eq!(shelf_list_in(conn).expect("list")[0].book_count, 0);
+        assert_eq!(
+            shelf_list_in(conn)
+                .expect("list")
+                .into_iter()
+                .find(|s| s.id == shelf.id)
+                .expect("shelf")
+                .book_count,
+            0
+        );
 
         booksmith_store::books::restore(conn, "b1").expect("restore");
         assert_eq!(shelf_books_in(conn, &shelf.id).expect("books").len(), 1);
+    }
+
+    #[test]
+    fn built_in_comics_and_articles_shelves_accept_manual_add_and_reject_rename_delete() {
+        let fixture = fixture();
+        let conn = &fixture.conn;
+        seed_book(conn, "b1");
+
+        shelf_add_book_in(conn, store::SYSTEM_SHELF_COMICS, "b1").expect("add to comics");
+        shelf_add_book_in(conn, store::SYSTEM_SHELF_ARTICLES, "b1").expect("add to articles");
+
+        let comics = shelf_books_in(conn, store::SYSTEM_SHELF_COMICS).expect("comics books");
+        assert_eq!(comics.len(), 1);
+        assert_eq!(comics[0].id, "b1");
+
+        let articles = shelf_books_in(conn, store::SYSTEM_SHELF_ARTICLES).expect("articles books");
+        assert_eq!(articles.len(), 1);
+        assert_eq!(articles[0].id, "b1");
+
+        assert_eq!(
+            code(shelf_rename_in(conn, store::SYSTEM_SHELF_COMICS, "X")),
+            "conflict"
+        );
+        assert_eq!(
+            code(shelf_delete_in(conn, store::SYSTEM_SHELF_ARTICLES)),
+            "conflict"
+        );
+    }
+
+    #[test]
+    fn format_matched_remove_and_reserved_built_in_names_return_conflict() {
+        let fixture = fixture();
+        let conn = &fixture.conn;
+        seed_book(conn, "b1");
+
+        // A PDF matched into sys-books by format cannot be removed.
+        assert_eq!(
+            code(shelf_remove_book_in(conn, store::SYSTEM_SHELF_BOOKS, "b1")),
+            "conflict"
+        );
+
+        // Manually added membership can be removed.
+        shelf_add_book_in(conn, store::SYSTEM_SHELF_COMICS, "b1").expect("add to comics");
+        shelf_remove_book_in(conn, store::SYSTEM_SHELF_COMICS, "b1").expect("remove manual");
+
+        // Built-in shelf names (EN+TR) collide when creating a manual shelf.
+        for name in [
+            "Books",
+            "Comics",
+            "Articles",
+            "Kitap",
+            "Çizgiroman",
+            "Makale",
+        ] {
+            assert_eq!(
+                code(shelf_create_in(conn, name)),
+                "conflict",
+                "{name} must return conflict"
+            );
+        }
     }
 }

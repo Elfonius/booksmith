@@ -334,10 +334,6 @@ html[data-height='short'] {
   --bs-font-size-pagehead: var(--bs-font-size-pixel-1);
 }
 
-html[data-aside='on'][data-layout='full'] .bs-app {
-  grid-template-columns: var(--bs-side-w) minmax(0, 1fr) calc(var(--bs-px) * 196);
-}
-
 /* Reader: `chrome:'bare'` — no sidebar, single column. */
 html[data-chrome='bare'] .bs-app {
   grid-template-columns: minmax(0, 1fr);
@@ -376,18 +372,6 @@ html[data-chrome='bare'] .bs-side {
   flex-direction: column;
   gap: calc(var(--bs-px) * 4);
   position: relative;
-}
-
-.bs-aside {
-  display: none;
-  min-width: 0;
-  min-height: 0;
-  flex-direction: column;
-  gap: calc(var(--bs-px) * 4);
-}
-
-html[data-aside='on'][data-layout='full'] .bs-aside {
-  display: flex;
 }
 
 .bs-layer {

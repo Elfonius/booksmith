@@ -10,6 +10,7 @@ import {
   readerScrollBehavior,
   readerScrollStep,
   SCROLL_STEP_MIN_PX,
+  SCROLL_STEP_RATIO,
   scrollHostByStep,
   scrollHostVertically,
   type ScrollableHost,
@@ -28,19 +29,28 @@ function host(over: Partial<ScrollableHost> = {}): ScrollableHost {
 }
 
 describe('readerScrollStep', () => {
-  it('görünür alanın ~%11’i kadar adım atar', () => {
-    expect(readerScrollStep(500)).toBe(55);
-    expect(readerScrollStep(800)).toBe(88);
+  it('steps ~14% of the visible area', () => {
+    expect(readerScrollStep(500)).toBe(70);
+    expect(readerScrollStep(800)).toBe(112);
   });
 
-  it('küçük görünür alanda bile en az 40 CSS px adım atar', () => {
+  it('steps at least 50 CSS px even in a small viewport', () => {
     expect(readerScrollStep(100)).toBe(SCROLL_STEP_MIN_PX);
     expect(readerScrollStep(0)).toBe(SCROLL_STEP_MIN_PX);
     expect(readerScrollStep(Number.NaN)).toBe(SCROLL_STEP_MIN_PX);
   });
 
-  it('sürekli kip adımı 40 CSS px’in altına düşmez', () => {
-    expect(readerScrollStep(360)).toBeGreaterThanOrEqual(40);
+  it('never drops below 50 CSS px in continuous mode', () => {
+    expect(readerScrollStep(360)).toBeGreaterThanOrEqual(50);
+  });
+});
+
+describe('step increase', () => {
+  it('is noticeably but moderately larger than the previous step (11%, min 40 px)', () => {
+    expect(SCROLL_STEP_RATIO).toBeGreaterThan(0.11);
+    expect(SCROLL_STEP_MIN_PX).toBeGreaterThan(40);
+    expect(readerScrollStep(500)).toBeGreaterThan(55);
+    expect(readerScrollStep(500)).toBeLessThanOrEqual(Math.round(55 * 1.3));
   });
 });
 
@@ -73,7 +83,7 @@ describe('scrollHostVertically', () => {
   it('taşarken adım kadar kaydırır', () => {
     const element = host();
     expect(scrollHostVertically(element, 1, 'auto')).toBe(true);
-    expect(element.scrollTop).toBe(55);
+    expect(element.scrollTop).toBe(70);
     expect(scrollHostVertically(element, -1, 'auto')).toBe(true);
     expect(element.scrollTop).toBe(0);
   });
@@ -92,12 +102,12 @@ describe('scrollHostVertically', () => {
       },
     });
     expect(scrollHostVertically(element, 1, 'smooth')).toBe(true);
-    expect(calls).toEqual([{ top: 55, behavior: 'smooth' }]);
+    expect(calls).toEqual([{ top: 70, behavior: 'smooth' }]);
   });
 });
 
 describe('scrollHostByStep', () => {
-  it('sürekli kipte ölçü yoksa da en az 40 CSS px kaydırır', () => {
+  it('scrolls at least 50 CSS px even without layout metrics in continuous mode', () => {
     const element = host({ scrollHeight: 0, clientHeight: 0 });
     expect(scrollHostByStep(element, 1, 'auto')).toBe(true);
     expect(element.scrollTop).toBe(SCROLL_STEP_MIN_PX);
@@ -115,7 +125,7 @@ describe('panHostHorizontally', () => {
   it('yatay taşarken önce pan yapar, kenarda false döner', () => {
     const element = host({ scrollWidth: 900 });
     expect(panHostHorizontally(element, 1, 'auto')).toBe(true);
-    expect(element.scrollLeft).toBe(55);
+    expect(element.scrollLeft).toBe(70);
     element.scrollLeft = 400;
     expect(panHostHorizontally(element, 1, 'auto')).toBe(false);
     element.scrollLeft = 0;

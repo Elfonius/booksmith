@@ -8,7 +8,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
-import { t } from '../i18n';
+import { t, type MessageKey } from '../i18n';
 import { isIpcError, LIBRARY_PAGE_MAX, type Ipc, type ShelfSummary } from '../ipc';
 import { errorKeyOf } from '../ipc/errorKey';
 import { fold } from '../readers/pdf/fold';
@@ -19,6 +19,32 @@ import '../styles/library.css';
 import '../styles/collections.css';
 
 const NAME_MAX = 80;
+
+const SYSTEM_SHELF_KEYS: Readonly<Record<string, MessageKey>> = {
+  'sys-books': 'lib.kind.book',
+  'sys-comics': 'lib.kind.comic',
+  'sys-articles': 'lib.kind.article',
+};
+
+/** Folded EN and TR names of built-in shelves (used to disambiguate pre-existing manual shelves). */
+const RESERVED_SYSTEM_SHELF_FOLDS: ReadonlySet<string> = new Set(
+  ['Books', 'Comics', 'Articles', 'Kitap', 'Çizgiroman', 'Makale'].map((label) => fold(label)),
+);
+
+/**
+ * Localized display name for built-in (`kind === 'system'`) shelves; pre-existing manual shelves
+ * whose folded name collides with a built-in shelf get a disambiguating suffix.
+ */
+export function shelfDisplayName(shelf: Pick<ShelfSummary, 'id' | 'name' | 'kind'>): string {
+  if (shelf.kind === 'system') {
+    const key = SYSTEM_SHELF_KEYS[shelf.id];
+    return key === undefined ? shelf.name : t(key);
+  }
+  if (RESERVED_SYSTEM_SHELF_FOLDS.has(fold(shelf.name))) {
+    return t('col.disambig.manual', { name: shelf.name });
+  }
+  return shelf.name;
+}
 
 type LoadState = 'loading' | 'ready' | 'error';
 
@@ -266,7 +292,10 @@ export function AddBooksDialog({
             onChange={(event) => setQuery(event.target.value)}
           />
         </label>
-        <ul className="bs-col-addlist" aria-label={t('col.add.h', { name: shelf.name })}>
+        <ul
+          className="bs-col-addlist"
+          aria-label={t('col.add.h', { name: shelfDisplayName(shelf) })}
+        >
           {visible.length === 0 ? (
             <li className="bs-col-addnone">{t('col.add.none')}</li>
           ) : (
@@ -311,7 +340,7 @@ export function AddBooksDialog({
 
   return (
     <Dialog
-      title={t('col.add.h', { name: shelf.name })}
+      title={t('col.add.h', { name: shelfDisplayName(shelf) })}
       onClose={onClose}
       actions={[
         { label: t('ui.cancel') },
@@ -375,7 +404,7 @@ export function AddToShelf({ ipc, book, onClose, onChanged }: AddToShelfProps): 
       busyRef.current = true;
       try {
         await ipc.call('shelf_add_book', { shelfId: shelf.id, bookId: book.id });
-        toast(t('col.live.added', { title: book.title, name: shelf.name }));
+        toast(t('col.live.added', { title: book.title, name: shelfDisplayName(shelf) }));
         onChanged?.();
         onClose();
       } catch (thrown: unknown) {
@@ -442,7 +471,7 @@ export function AddToShelf({ ipc, book, onClose, onChanged }: AddToShelfProps): 
                   disabled={member}
                   onClick={() => void add(shelf)}
                 >
-                  <span className="bs-col-pick-name">{shelf.name}</span>
+                  <span className="bs-col-pick-name">{shelfDisplayName(shelf)}</span>
                   <span className="bs-col-pick-count">
                     {t('col.count', { count: shelf.book_count })}
                   </span>

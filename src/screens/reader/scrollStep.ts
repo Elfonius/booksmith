@@ -1,23 +1,23 @@
 /**
  * Reader keyboard scroll step (↑/↓ page scrolling).
  *
- * A pure computation: ~11% of the visible area, at least 40 CSS px. In single/spread mode
+ * A pure computation: ~14% of the visible area, at least 50 CSS px. In single/spread mode
  * `.bs-rd-page-host`, in continuous mode the `ContinuousView` container uses the same computation.
  * Applying the scroll is tied to the DOM but the decision (is there overflow, are we at the edge)
  * is kept pure here; when `prefers-reduced-motion` is on the behavior is `auto`.
  */
 
-/** Scroll step ratio of the visible area (~10-12% target). */
-export const SCROLL_STEP_RATIO = 0.11;
+/** Scroll step ratio of the visible area (~14%; previously 0.11). */
+export const SCROLL_STEP_RATIO = 0.14;
 /** Smallest readable step even in a small window (CSS px). */
-export const SCROLL_STEP_MIN_PX = 40;
+export const SCROLL_STEP_MIN_PX = 50;
 /** Sub-pixel rounding allowance in overflow/edge comparisons. */
 const EDGE_SLACK_PX = 1;
 
 export type ReaderScrollBehavior = 'auto' | 'smooth';
 
 /**
- * Scroll step (CSS px): 11% of the visible area, at least 40 px.
+ * Scroll step (CSS px): 14% of the visible area, at least 50 px.
  * With an invalid/unmeasurable height the smallest step is returned.
  */
 export function readerScrollStep(viewportSize: number): number {

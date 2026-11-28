@@ -9,7 +9,7 @@ import { useState, type ReactNode } from 'react';
 import { t } from '../../i18n';
 import type { Ipc } from '../../ipc';
 import { Icon } from '../../shell/icons';
-import { AddBooksDialog, RenameField } from '../Collections';
+import { AddBooksDialog, RenameField, shelfDisplayName } from '../Collections';
 import type { ShelfView } from './useShelves';
 
 export function ShelfStrip({ ipc, view }: { ipc: Ipc; view: ShelfView }): ReactNode {
@@ -17,6 +17,8 @@ export function ShelfStrip({ ipc, view }: { ipc: Ipc; view: ShelfView }): ReactN
   const [adding, setAdding] = useState(false);
   const shelf = view.selected;
   if (shelf === null) return null;
+  const isSystem = shelf.kind === 'system';
+  const name = shelfDisplayName(shelf);
   const count = view.loading ? shelf.book_count : (view.memberIds?.size ?? shelf.book_count);
 
   return (
@@ -24,7 +26,7 @@ export function ShelfStrip({ ipc, view }: { ipc: Ipc; view: ShelfView }): ReactN
       <div
         className="bs-lib-strip bs-plate"
         role="region"
-        aria-label={t('shelf.strip.label', { name: shelf.name })}
+        aria-label={t('shelf.strip.label', { name })}
         data-bs-shelf-strip=""
       >
         <button
@@ -36,7 +38,7 @@ export function ShelfStrip({ ipc, view }: { ipc: Ipc; view: ShelfView }): ReactN
           <span>{t('shelf.menu.all')}</span>
         </button>
         <div className="bs-lib-strip-t">
-          {renaming ? (
+          {!isSystem && renaming ? (
             <RenameField
               ipc={ipc}
               shelf={shelf}
@@ -47,22 +49,30 @@ export function ShelfStrip({ ipc, view }: { ipc: Ipc; view: ShelfView }): ReactN
               }}
             />
           ) : (
-            <h2 className="bs-lib-strip-name">{shelf.name}</h2>
+            <h2 className="bs-lib-strip-name">{name}</h2>
           )}
           <p className="bs-lib-strip-sub">{t('col.count', { count })}</p>
         </div>
         <div className="bs-lib-strip-a">
-          <button type="button" className="bs-btn bs-btn-plate" onClick={() => setRenaming(true)}>
-            {t('col.menu.rename')}
-          </button>
-          <button
-            type="button"
-            className="bs-btn bs-btn-plate"
-            disabled={view.loading}
-            onClick={() => void view.removeSelected()}
-          >
-            {t('col.menu.delete')}
-          </button>
+          {isSystem ? null : (
+            <>
+              <button
+                type="button"
+                className="bs-btn bs-btn-plate"
+                onClick={() => setRenaming(true)}
+              >
+                {t('col.menu.rename')}
+              </button>
+              <button
+                type="button"
+                className="bs-btn bs-btn-plate"
+                disabled={view.loading}
+                onClick={() => void view.removeSelected()}
+              >
+                {t('col.menu.delete')}
+              </button>
+            </>
+          )}
           <button type="button" className="bs-btn bs-btn-primary" onClick={() => setAdding(true)}>
             <Icon name="plus" />
             <span>{t('col.add')}</span>

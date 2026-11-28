@@ -11,7 +11,7 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { setLanguage } from '../i18n';
-import type { BookSummary, ShelfSummary } from '../ipc';
+import { createMockIpc, type BookSummary, type ShelfSummary } from '../ipc';
 import { fakeIpc, renderWithIpc, type FakeHandlers } from '../test/render';
 import { Library } from './Library';
 
@@ -393,5 +393,164 @@ describe('Raflar (kütüphane içinde)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
     await waitFor(() => expect(ipc.calls.shelf_books).toBe(2));
     expect((await screen.findAllByText('Işığın Zanaatı')).length).toBeGreaterThan(0);
+  });
+
+  it('built_in_comics_and_articles_shelves_accept_manual_books_and_show_format_matches', async () => {
+    const books: BookSummary[] = [
+      { ...book('b-pdf', 'Bilim Makalesi', 'A. Yazar'), format: 'pdf' },
+      { ...book('b-cbz', 'Gece Postacısı', 'M. Lenoir'), format: 'cbz' },
+    ];
+    const ipc = createMockIpc({ books });
+    renderWithIpc(<Library ipc={ipc} mock={false} theme="minimal-light" navigate={vi.fn()} />, ipc);
+
+    expect((await screen.findAllByText('Bilim Makalesi')).length).toBeGreaterThan(0);
+
+    // Book card menu "Add to shelf" lists built-in Comics and Articles shelves as targets.
+    fireEvent.click(screen.getByRole('button', { name: 'More actions for Bilim Makalesi' }));
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Add to shelf' }));
+    const comicsDialog = await screen.findByRole('dialog');
+    fireEvent.click(within(comicsDialog).getByRole('button', { name: /^Comics/ }));
+    expect(await screen.findByText('Added “Bilim Makalesi” to Comics.')).toBeTruthy();
+
+    // Also add the same PDF to Articles.
+    fireEvent.click(screen.getByRole('button', { name: 'More actions for Bilim Makalesi' }));
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Add to shelf' }));
+    const articlesDialog = await screen.findByRole('dialog');
+    fireEvent.click(within(articlesDialog).getByRole('button', { name: /^Articles/ }));
+    expect(await screen.findByText('Added “Bilim Makalesi” to Articles.')).toBeTruthy();
+
+    // Comics tab shows both the format-matched CBZ and the manually added PDF; no Rename/Delete.
+    fireEvent.click(screen.getByRole('button', { name: 'Comics' }));
+    const comicsStrip = await screen.findByRole('region', { name: 'Shelf: Comics' });
+    expect(within(comicsStrip).queryByRole('button', { name: 'Rename' })).toBeNull();
+    expect(within(comicsStrip).queryByRole('button', { name: 'Delete shelf' })).toBeNull();
+    expect((await screen.findAllByText('Gece Postacısı')).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText('Bilim Makalesi')).length).toBeGreaterThan(0);
+
+    // Articles tab shows the manually added PDF and not the CBZ.
+    fireEvent.click(screen.getByRole('button', { name: 'Articles' }));
+    await screen.findByRole('region', { name: 'Shelf: Articles' });
+    await waitFor(() => expect(screen.queryByText('Gece Postacısı')).toBeNull());
+    expect((await screen.findAllByText('Bilim Makalesi')).length).toBeGreaterThan(0);
+  });
+
+  it('empty_comics_and_empty_filter_without_search_never_show_search_spelling_hint', async () => {
+    const books: BookSummary[] = [{ ...book('b-pdf', 'Sefiller', 'Victor Hugo'), format: 'pdf' }];
+    const ipc = createMockIpc({ books });
+    renderWithIpc(<Library ipc={ipc} mock={false} theme="minimal-light" navigate={vi.fn()} />, ipc);
+    expect((await screen.findAllByText('Sefiller')).length).toBeGreaterThan(0);
+
+    // Empty Comics shelf shows the empty-shelf state, never the search spelling hint.
+    fireEvent.click(screen.getByRole('button', { name: 'Comics' }));
+    expect(await screen.findByText('This shelf is empty')).toBeTruthy();
+    expect(screen.queryByText(/Check the spelling/i)).toBeNull();
+    expect(screen.queryByText('No books match these filters')).toBeNull();
+
+    // Back to All with a format filter (no search): spelling hint is not shown.
+    fireEvent.click(screen.getByRole('button', { name: 'All' }));
+    expect((await screen.findAllByText('Sefiller')).length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
+    fireEvent.click(await screen.findByRole('menuitemradio', { name: 'EPUB' }));
+    expect(await screen.findByText('No books match these filters')).toBeTruthy();
+    expect(screen.queryByText(/Check the spelling/i)).toBeNull();
+  });
+
+  it('built_in_shelf_hides_remove_for_format_match_and_allows_removing_manual_addition', async () => {
+    const books: BookSummary[] = [
+      { ...book('b-pdf', 'Bilim Makalesi', 'A. Yazar'), format: 'pdf' },
+      { ...book('b-cbz', 'Gece Postacısı', 'M. Lenoir'), format: 'cbz' },
+    ];
+    const ipc = createMockIpc({ books });
+    await ipc.call('shelf_add_book', { shelfId: 'sys-comics', bookId: 'b-pdf' });
+
+    renderWithIpc(<Library ipc={ipc} mock={false} theme="minimal-light" navigate={vi.fn()} />, ipc);
+    expect((await screen.findAllByText('Bilim Makalesi')).length).toBeGreaterThan(0);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Comics' }));
+    await screen.findByRole('region', { name: 'Shelf: Comics' });
+    expect((await screen.findAllByText('Gece Postacısı')).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText('Bilim Makalesi')).length).toBeGreaterThan(0);
+
+    // Format-matched CBZ in Comics does not show "Remove from this shelf".
+    fireEvent.click(screen.getByRole('button', { name: 'More actions for Gece Postacısı' }));
+    expect(await screen.findByRole('menuitem', { name: 'Add to shelf' })).toBeTruthy();
+    expect(screen.queryByRole('menuitem', { name: 'Remove from this shelf' })).toBeNull();
+    fireEvent.keyDown(screen.getByRole('menu'), { key: 'Escape' });
+
+    // Manually added PDF shows "Remove from this shelf" and removes normally.
+    fireEvent.click(screen.getByRole('button', { name: 'More actions for Bilim Makalesi' }));
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Remove from this shelf' }));
+    expect(await screen.findByText('Removed “Bilim Makalesi” from Comics.')).toBeTruthy();
+    await waitFor(() => expect(screen.queryByText('Bilim Makalesi')).toBeNull());
+    expect((await screen.findAllByText('Gece Postacısı')).length).toBeGreaterThan(0);
+  });
+
+  it('legacy_manual_shelf_colliding_with_built_in_name_is_disambiguated_in_en_and_tr', async () => {
+    const books: BookSummary[] = [{ ...book('b1', 'Kürk Mantolu Madonna', 'Sabahattin Ali') }];
+    const shelves: ShelfSummary[] = [
+      {
+        id: 'sys-books',
+        name: 'Books',
+        kind: 'system',
+        sort_order: -30,
+        created_at: '1970-01-01T00:00:00Z',
+        book_count: 1,
+      },
+      {
+        id: 'sys-comics',
+        name: 'Comics',
+        kind: 'system',
+        sort_order: -20,
+        created_at: '1970-01-01T00:00:00Z',
+        book_count: 0,
+      },
+      {
+        id: 'sys-articles',
+        name: 'Articles',
+        kind: 'system',
+        sort_order: -10,
+        created_at: '1970-01-01T00:00:00Z',
+        book_count: 0,
+      },
+      {
+        id: 'legacy-en',
+        name: 'Books',
+        kind: 'manual',
+        sort_order: 0,
+        created_at: '2026-11-01T00:00:00Z',
+        book_count: 1,
+      },
+      {
+        id: 'legacy-tr',
+        name: 'Çizgiroman',
+        kind: 'manual',
+        sort_order: 1,
+        created_at: '2026-11-01T00:00:00Z',
+        book_count: 0,
+      },
+    ];
+    const ipc = fakeIpc({
+      library_books: async () => ({ items: books, total: books.length }),
+      shelf_list: async () => shelves,
+      shelf_books: async () => books,
+      shelves_for_book: async () => [],
+    });
+
+    // EN: built-in "Books" does not collide with legacy manual "Books" ("Books (Custom)").
+    const { unmount } = renderWithIpc(
+      <Library ipc={ipc} mock={false} theme="minimal-light" navigate={vi.fn()} />,
+      ipc,
+    );
+    expect(await screen.findByRole('button', { name: 'Books (Custom)' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Çizgiroman (Custom)' })).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: 'Books' })).toHaveLength(1);
+    unmount();
+
+    // TR: built-in shelf does not collide with a legacy manual shelf of the same name.
+    setLanguage('tr');
+    renderWithIpc(<Library ipc={ipc} mock={false} theme="minimal-light" navigate={vi.fn()} />, ipc);
+    expect(await screen.findByRole('button', { name: 'Çizgiroman (Özel)' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Books (Özel)' })).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: 'Çizgiroman' })).toHaveLength(1);
   });
 });

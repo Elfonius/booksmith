@@ -126,6 +126,9 @@ const SCENES = [
   // The winter-night blacksmith house (a Codex base + a script-derived day version + fire/lantern difference strips).
   'scenes/winter-smithy-night-1x.png',
   'scenes/winter-smithy-day-1x.png',
+  // Cat-less base plates: rendered by the live scene so the cat comes solely from the motion strip (tools/scene-catless.py).
+  'scenes/winter-smithy-plate-night-1x.png',
+  'scenes/winter-smithy-plate-day-1x.png',
   'scenes/winter-smithy-fire-strip.png',
   'scenes/winter-smithy-lantern-strip.png',
   // Room > Workshop motion layers: a cat (night/day) and mug steam downsampled to 8 frames from Codex contact strips.

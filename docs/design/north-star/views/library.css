@@ -54,7 +54,40 @@ html[data-style="minimal"] .lq-n { font: var(--bs-font-weight-semibold) var(--bs
 .lq-empty { padding: calc(var(--bs-px) * 2) 0; }
 
 /* ---------------------------------------------------------------- cards: Continue reading, quote of the day */
-.lib-aside { display: contents; }
+/* Drawer (Smithy): right-edge tab + scene/cards panel overlays the shelf (no reflow). The tab slides with the drawer:
+   only the tab is visible when closed. Reduced motion / animations off: no slide transition. Product: src/styles/library.css `.bs-drawer`. */
+.lib-drawer { position: fixed; right: 0; top: var(--lib-drawer-top, calc(var(--bs-px) * 56)); max-height: calc(100vh - var(--lib-drawer-top, calc(var(--bs-px) * 56)) - var(--bs-px) * 4); z-index: var(--bs-z-panel); display: flex; align-items: center; pointer-events: none; transform: translateX(calc(var(--bs-px) * 218)); transition: transform var(--bs-motion-base) var(--bs-ease-standard); }
+.lib-drawer[data-open] { transform: none; }
+html[data-animations="off"] .lib-drawer { transition: none; }
+@media (prefers-reduced-motion: reduce) { .lib-drawer { transition: none; } }
+.lib-drawer > * { pointer-events: auto; }
+/* Tab: vertical plaque on the right window edge when closed (in the right gutter strip; shelf never touches it, see `.lib` padding-right).
+   When open, moves to the top-left corner of the panel header row so it never overlaps cards. Starts below the toolbar and grows with content. */
+.lib-drawer-tab { flex: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--bs-px) * 3); width: calc(var(--bs-px) * 12); min-height: calc(var(--bs-px) * 48); padding: calc(var(--bs-px) * 5) 0; color: var(--bs-color-text); cursor: default; }
+.lib-drawer[data-open] .lib-drawer-tab { position: absolute; z-index: 2; left: calc(var(--bs-px) * 4); top: calc(var(--bs-px) * 4); flex-direction: row; width: auto; min-height: 0; height: calc(var(--bs-px) * 14); padding: 0 calc(var(--bs-px) * 6); }
+.lib-drawer-tab .ns-svg, .lib-drawer-close .ns-svg { flex: none; width: calc(var(--bs-px) * 8); height: calc(var(--bs-px) * 8); }
+.lib-drawer-lbl { writing-mode: vertical-rl; font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui); white-space: nowrap; }
+.lib-drawer[data-open] .lib-drawer-lbl { writing-mode: horizontal-tb; }
+.lib-drawer-tab:focus-visible, .lib-drawer-close:focus-visible { box-shadow: var(--bs-focus-ring); }
+.lib-drawer-panel { align-self: flex-start; flex: none; width: calc(var(--bs-px) * 218); max-height: calc(100vh - var(--lib-drawer-top, calc(var(--bs-px) * 56)) - var(--bs-px) * 4); min-height: 0; display: flex; flex-direction: column; gap: calc(var(--bs-px) * 4); padding: 0 calc(var(--bs-px) * 4) calc(var(--bs-px) * 4); overflow-x: hidden; overflow-y: auto; background: var(--bs-color-surface-inset); border: var(--bs-border-width) solid var(--bs-color-border); border-right: 0; }
+.lib-drawer-panel > :first-child:not(.lib-drawer-bar) { margin-top: calc(var(--bs-px) * 4); }
+.lib-drawer-bar { flex: none; position: sticky; top: 0; z-index: 1; display: flex; justify-content: flex-end; padding: calc(var(--bs-px) * 4) 0 0; background: var(--bs-color-surface-inset); }
+.lib-drawer-close { flex: none; display: inline-grid; place-items: center; width: calc(var(--bs-px) * 14); height: calc(var(--bs-px) * 14); padding: 0; color: var(--bs-color-text); cursor: default; }
+html[data-style="minimal"] .lib-drawer { display: none; }
+/* Empty library + full layout: content shifts left beside the pinned scene panel so nothing overlaps. */
+.lib[data-pinned] .lib-case { margin-right: calc(var(--bs-px) * 218); }
+/* Right gutter strip for the drawer tab (Smithy): content (band, shelf) is narrower; top bar stays full width. */
+html[data-style="smithy"] .lib { padding-right: calc(var(--bs-px) * 12); }
+/* "Also reading": up to 3 in-progress books; cover thumbnail, title, mini bar, page · percent. */
+.lib-also { flex: none; display: flex; flex-direction: column; gap: calc(var(--bs-px) * 3); }
+.la-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: calc(var(--bs-px) * 2); }
+.la-link { display: flex; align-items: center; gap: calc(var(--bs-px) * 5); min-width: 0; padding: calc(var(--bs-px) * 2); color: inherit; text-decoration: none; outline: none; cursor: default; }
+.la-link:hover { background: var(--bs-color-state-hover); }
+.la-link:focus-visible { box-shadow: var(--bs-focus-ring); }
+.la-cover { flex: none; width: calc(var(--bs-px) * 16); height: calc(var(--bs-px) * 22); background-size: 100% 100%; background-repeat: no-repeat; box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow); image-rendering: pixelated; }
+.la-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: calc(var(--bs-px) * 2); }
+.la-title { font: var(--bs-font-weight-semibold) var(--bs-font-size-ui) / var(--bs-line-height-tight) var(--bs-font-reading); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.la-meta { color: var(--bs-color-text-secondary); font-size: var(--bs-font-size-ui-small); font-variant-numeric: tabular-nums; }
 .lib-card { position: relative; background: var(--bs-color-surface); color: var(--bs-color-text); min-width: 0; }
 .lib-resume { flex: none; display: grid; grid-template-columns: calc(var(--bs-px) * 40) minmax(0, 1fr); gap: calc(var(--bs-px) * 3) calc(var(--bs-px) * 6); align-items: start; }
 .lr-cover { grid-row: 1; width: calc(var(--bs-px) * 40); height: calc(var(--bs-px) * 60); margin-top: calc(var(--bs-px) * 8); background-size: 100% 100%; background-repeat: no-repeat; box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow); }
@@ -99,6 +132,9 @@ html[data-style="minimal"] .bk-bar { width: 100%; flex: 1; }
 .lib-case { flex: 1; min-height: 0; position: relative; overflow: hidden; background: var(--bs-art-wall) 0 0 / calc(var(--bs-px) * 96) calc(var(--bs-px) * 128) repeat; }
 .lib-scroll { position: absolute; inset: calc(var(--bs-px) * 7); overflow-y: auto; overflow-x: hidden; scrollbar-gutter: stable; container-type: inline-size; container-name: libscroll; }
 .lib-scroll.lib-board { background: var(--bs-art-board) 0 0 / calc(var(--bs-px) * 288) calc(var(--bs-px) * 112) repeat local; }
+/* Shelf scale (Smithy; written by `views/library.js` applyScale): `--bs-px` scales in whole device pixels on the shelf scroller,
+   while the outer frame inset stays at the base pixel size. */
+html[data-style="smithy"] .lib-scroll[data-scale] { inset: calc(var(--bs-px-base) * 7); }
 .lib-glow { position: absolute; top: 0; width: calc(var(--bs-px) * 150); height: calc(var(--bs-px) * 96); background-size: 100% 100%; background-repeat: no-repeat; pointer-events: none; z-index: 0; }
 .lib-glow.l { left: calc(var(--bs-px) * -12); background-image: var(--bs-art-glow-l); } .lib-glow.r { right: calc(var(--bs-px) * -12); background-image: var(--bs-art-glow-r); }
 .lib-lamp { position: absolute; top: 0; width: calc(var(--bs-px) * 14); height: calc(var(--bs-px) * 30); background: var(--bs-art-lantern) 0 0 / 100% 100% no-repeat; z-index: 1; pointer-events: none; }
@@ -290,6 +326,10 @@ html[data-style="minimal"] .lib-hint .ns-ic { display: none; }
    as k/dpr). Motion: hearth/lantern difference strips (steps(6)), snow canvas in the window (12 frames/s). Product: src/styles/ambient.css. */
 .ws { --bs-ws-u: calc(var(--bs-px) / 2); flex: none; align-self: center; display: flex; flex-direction: column; gap: calc(var(--bs-px) * 4); width: calc(var(--bs-ws-u) * 384); }
 .ws[hidden] { display: none; }
+/* Framed scene (Library right column): 9-slice frame 7 art px around the scene; fills column width so edges align with cards while the scene stays centred at integer scale. */
+.ws[data-framed] { width: 100%; align-self: stretch; }
+.ws-frame.ns-frame { flex: none; display: flex; justify-content: center; padding: calc(var(--bs-px) * 7); background: var(--bs-color-surface); }
+.ws-frame .lib-diorama { align-self: auto; }
 .lib-diorama { position: relative; flex: none; align-self: center; width: calc(var(--bs-ws-u) * 384); height: calc(var(--bs-ws-u) * 256); background: var(--bs-color-surface); }
 .lib-diorama.ns-frame { padding: 0; }
 .lib-diorama[hidden] { display: none; }
@@ -309,8 +349,9 @@ html[data-style="minimal"] .lib-hint .ns-ic { display: none; }
 html[data-theme="smithy-night"] .ws-cat .ws-strip { background-image: url(../../identity/art-v2/scenes/winter-smithy-cat-night-strip.png); }
 @keyframes ws-steps { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 @keyframes ws-steps-8 { from { transform: translateX(0); } to { transform: translateX(-100%); } }
-html[data-animations="off"] .ws-fire, html[data-animations="off"] .ws-lantern, html[data-animations="off"] .ws-cat, html[data-animations="off"] .ws-steam { display: none; }
-@media (prefers-reduced-motion: reduce) { .ws-fire, .ws-lantern, .ws-cat, .ws-steam { display: none; } }
+html[data-animations="off"] .ws-fire, html[data-animations="off"] .ws-lantern, html[data-animations="off"] .ws-steam { display: none; }
+html[data-animations="off"] .ws-cat .ws-strip { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ws-fire, .ws-lantern, .ws-steam { display: none; } .ws-cat .ws-strip { animation: none; } }
 .ws-snow { position: absolute; left: calc(var(--bs-ws-u) * 304); top: calc(var(--bs-ws-u) * 62); width: calc(var(--bs-ws-u) * 69); height: calc(var(--bs-ws-u) * 77); image-rendering: pixelated; pointer-events: none; color: var(--bs-color-text); }
 html[data-theme="smithy-day"] .ws-snow { color: var(--bs-color-surface); }
 
@@ -417,7 +458,7 @@ html[data-style="minimal"] .bk[data-selected] .bk-cover { box-shadow: 0 0 0 calc
 html[data-style="minimal"] .bk-link:focus-visible .bk-cover { box-shadow: var(--bs-focus-ring); }
 html[data-style="minimal"] .lib[data-mode="grid"][data-density="compact"] .bk-plate { justify-content: center; }
 html[data-style="minimal"] .lib[data-mode="list"] .bk { border-radius: var(--bs-radius-sm); }
-html[data-style="minimal"] .lib[data-mode="list"] .bk-link { padding-right: calc(var(--bs-px) * 16); }
+html[data-style="minimal"] .lib[data-mode="list"] .bk-link { padding-right: calc(var(--bs-px) * 12); }
 html[data-style="minimal"] .lib[data-mode="list"] .bk-title { font-size: var(--bs-font-size-ui); margin: 0; }
 html[data-style="minimal"] .lib-listhead { background: var(--bs-color-surface); }
 html[data-style="minimal"] .lq-link { border-radius: var(--bs-radius-md); }

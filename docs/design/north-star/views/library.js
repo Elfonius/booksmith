@@ -15,7 +15,15 @@
   var S = null;          // view state
   var R = {};            // DOM references
   var books = [], queue = [], shown = [], cleanups = [];
-  var CELL = 58, GUT = 14;   // shelf cell and edge-prop area (art pixels)
+  /* Shelf scale: keeps the library at laptop density (~512 art px wide) across window sizes while preserving whole device pixels.
+     n = round(shelf width [device px] / 512), clamped between d = round(2*dpr) and the max that still shows >= 1.5 rows.
+     Product: libraryData.ts `shelfDevicePx`. */
+  var SHELF_TARGET_W = 512, SHELF_MIN_ROWS = 1.5;
+  function shelfDevicePx(w, h, dpr) {
+    var d = Math.max(1, Math.round(2 * dpr));
+    return Math.max(d, Math.min(Math.round(w * dpr / SHELF_TARGET_W), Math.floor(h * dpr / (112 * SHELF_MIN_ROWS))));
+  }
+  var CELL = 58, GUT = 24;   // shelf cell and edge-prop gutter (art pixels; matches library.css `.lib-rows` 24px gutter and Library.tsx)
 
   function pick(v, list, d) { return list.indexOf(v) >= 0 ? v : d; }
   function style() { return BS.isSmithy() ? 'smithy' : 'minimal'; }
@@ -29,7 +37,7 @@
       sort: pick(p.get('sort') || BS.ls('lib.sort'), SORTS, 'recent'),
       density: pick(p.get('density') || BS.ls('lib.density'), ['comfortable', 'compact'], 'comfortable'),
       kind: pick(p.get('kind'), KINDS, 'all'), fmt: pick(p.get('fmt'), FMTS, 'all'), shelf: pick(p.get('shelf'), SHELVES, 'all'),
-      q: p.get('q') || '', scene: p.get('scene') !== 'off', state: pick(p.get('state'), ['ready', 'loading', 'empty'], 'ready'),
+      q: p.get('q') || '', scene: p.get('scene') !== 'off', drawerOpen: p.get('drawer') ? p.get('drawer') === 'open' : BS.ls('lib.drawer') === 'open', state: pick(p.get('state'), ['ready', 'loading', 'empty'], 'ready'),
       stress: Math.min(2000, parseInt(p.get('stress'), 10) || 0),
       coll: p.get('collection') || null, series: p.get('series') || null, demoSeries: p.get('sr') === '1',
       sel: BS.ls('lastBook') || 'b01', focus: null, cols: 6,
@@ -109,9 +117,20 @@
 
   /* ---------------------------------------------------------------- list/shelf layout */
   /* Shelf grid: column count and gap are whole art pixels (FIT logic; in the real app ResizeObserver + virtualization sets the column count) */
+  /* Shelf/grid scale (list is always 1). Returns whether it changed. Measured from the borderless outer box so scrollbar width does not jitter scale. */
+  function applyScale() {
+    var sc = R.scroll; if (!sc) return false;
+    var m = mode(), r = sc.getBoundingClientRect(), dpr = window.devicePixelRatio || 1, d = Math.max(1, Math.round(2 * dpr));
+    var n = (m !== 'shelf' || !BS.isSmithy()) ? d : shelfDevicePx(r.width, r.height, dpr), px = n / dpr;
+    var changed = px !== S.upx; S.upx = px;
+    if (n === d) { sc.removeAttribute('data-scale'); sc.style.removeProperty('--bs-px'); } else { sc.setAttribute('data-scale', String(n)); sc.style.setProperty('--bs-px', px + 'px'); }
+    return changed;
+  }
+  function unit() { return S.upx || BS.px; }
   function computeCols() {
     var sc = R.scroll; if (!sc || mode() !== 'shelf') return false;
-    var avail = sc.clientWidth / BS.px - 2 * GUT, eff = CELL + (S.density === 'comfortable' ? 1 : 0);
+    applyScale();
+    var avail = sc.clientWidth / unit() - 2 * GUT, eff = CELL + (S.density === 'comfortable' ? 1 : 0);
     var n = Math.max(1, Math.floor(avail / eff)), gap = Math.max(0, Math.floor((avail - n * CELL) / (n + 1)));
     R.rows.style.setProperty('--n', n); R.rows.style.setProperty('--gap', gap);
     var changed = n !== S.cols; S.cols = n; return changed;
@@ -120,7 +139,7 @@
   function renderBooks() {
     var m = mode(), box = R.rows; box.textContent = '';
     R.lib.setAttribute('data-mode', m); R.lib.setAttribute('data-density', S.density);
-    R.scroll.classList.toggle('lib-board', m === 'shelf');
+    R.scroll.classList.toggle('lib-board', m === 'shelf'); applyScale();
     box.classList.remove('lib-empty');
     if (S.state === 'loading') return renderSkeleton();
     var list = entries();
@@ -129,7 +148,7 @@
     // Windowing (first stage): first screen + 2 rows immediately, the rest piece by piece in idle time. On the shelf the unit is a row, elsewhere a book.
     var count = m === 'shelf' ? Math.ceil(list.length / S.cols) : list.length;
     var make = m === 'shelf' ? function (r) { var row = el('div.lib-row', { role: 'presentation' }); list.slice(r * S.cols, (r + 1) * S.cols).forEach(function (b) { row.appendChild(entryEl(b)); }); return row; } : function (i) { return entryEl(list[i]); };
-    var first = m === 'shelf' ? Math.ceil(R.scroll.clientHeight / (112 * BS.px)) + 2 : m === 'list' ? 24 : 30, chunk = m === 'shelf' ? 8 : 40;
+    var first = m === 'shelf' ? Math.ceil(R.scroll.clientHeight / (112 * unit())) + 2 : m === 'list' ? 24 : 30, chunk = m === 'shelf' ? 8 : 40;
     fill(box, count, make, first, chunk);
     var items = links(), cur = null;
     items.forEach(function (a) { if (a.parentNode.getAttribute('data-id') === (S.focus || S.sel)) cur = a; });
@@ -216,6 +235,63 @@
         el('p.lr-when', t('resume.when', { when: whenLabel(b.lastOpened) }))));
     return card;
   }
+  /* "Also reading": up to 3 in-progress books (0 < progress < 1, file present) other than the main resume book.
+     Clicking a row opens the book where you left off. Omitted entirely when empty. Product: libraryData.ts `alsoReading`. */
+  var ALSO_MAX = 3;
+  function alsoList() {
+    var main = resumeBook();
+    return books.filter(function (b) { return b.lastOpened && b.progress > 0 && b.progress < 1 && !b.missing && (!main || b.id !== main.id); })
+      .sort(function (a, b) { return b.lastOpened.localeCompare(a.lastOpened); }).slice(0, ALSO_MAX);
+  }
+  function buildAlso() {
+    var list = alsoList(); if (!list.length) return null;
+    var ul = el('ul.la-list');
+    list.forEach(function (b) {
+      var meta = t('lib.resume.page', { page: BS.fmt.num(b.page), pages: BS.fmt.num(b.pages), pct: pctText(b.progress) });
+      ul.appendChild(el('li.la-i',
+        el('a.la-link', { href: BS.url('reader', { book: b.id }), 'aria-label': t('lib.also.open', { title: b.title, pct: pctText(b.progress) }) },
+          el('span.la-cover', { 'aria-hidden': 'true', style: { backgroundImage: BS.data.coverUrl(b) } }),
+          el('span.la-body', el('span.la-title', b.title),
+            el('span.bk-bar.la-bar', { 'aria-hidden': 'true', style: { '--w': String(Math.max(3, Math.round(38 * b.progress))) } }, el('i')),
+            el('span.la-meta', meta)))));
+    });
+    return el('section.lib-card.lib-also.ns-frame', { 'aria-label': t('lib.also.h') }, el('h2.lib-card-h', lab(t('lib.also.h'))), ul);
+  }
+  /* Drawer (Smithy, all window sizes): scene + "Also reading" + quote open from a right-edge tab and overlay the shelf without reflow.
+     Closed by default. Panel is a complementary aside (non-modal, no focus trap). Esc closes and returns focus to the tab. */
+  function setDrawer(open, toTab) {
+    S.drawerOpen = open; BS.ls('lib.drawer', open ? 'open' : 'closed'); ui.hideTip();
+    var d = R.drawer; if (!d) return;
+    var tab = d.querySelector('.lib-drawer-tab'), panel = d.querySelector('.lib-drawer-panel'), label = t(open ? 'lib.drawer.close' : 'lib.drawer.open');
+    if (open) d.setAttribute('data-open', '1'); else d.removeAttribute('data-open');
+    tab.setAttribute('aria-expanded', open ? 'true' : 'false'); tab.setAttribute('aria-label', label); tab.setAttribute('data-tip', label);
+    tab.replaceChildren(BS.icon(open ? 'arrow-right' : 'arrow-left'), el('span.lib-drawer-lbl', t('lib.drawer.tab')));
+    if (open) panel.removeAttribute('inert'); else panel.setAttribute('inert', '');
+    if (open) { var c = panel.querySelector('.lib-drawer-close'); if (c) c.focus(); } else if (toTab) tab.focus();
+  }
+  function tipOf(btn) { ui.tipLater(btn, function () { return el('div', btn.getAttribute('data-tip')); }); }
+  function buildDrawer() {
+    /* Empty library + full layout: keep the scene pinned on the right (no tab/close). Otherwise toggled by the tab. */
+    var pinned = !books.length && BS.layout === 'full';
+    if (pinned) R.lib.setAttribute('data-pinned', '1'); else R.lib.removeAttribute('data-pinned');
+    var tab = el('button.ns-btn.ns-btn-plate.lib-drawer-tab', { type: 'button', 'aria-controls': 'lib-drawer-panel',
+      onmouseenter: function () { tipOf(tab); }, onfocus: function () { tipOf(tab); }, onmouseleave: function () { ui.hideTip(); }, onblur: function () { ui.hideTip(); },
+      onclick: function () { setDrawer(!S.drawerOpen, true); } });
+    var close = el('button.ns-btn.ns-btn-plate.lib-drawer-close', { type: 'button', 'aria-label': t('lib.drawer.close'), onclick: function () { setDrawer(false, true); } }, BS.icon('x'));
+    var panel = el('aside.lib-drawer-panel.ns-scroll', { id: 'lib-drawer-panel', 'aria-label': t('lib.drawer.h') }, pinned ? null : el('div.lib-drawer-bar', close));
+    panel.appendChild(buildDiorama());
+    if (books.length) { var also = buildAlso(); if (also) panel.append(also); panel.append(R.infoQuote); }   // "Continue reading" stays as a band in the main view
+    var d = el('div.lib-drawer', { onkeydown: function (e) { if (e.key === 'Escape' && S.drawerOpen && !pinned) { e.preventDefault(); e.stopPropagation(); setDrawer(false, true); } } }, pinned ? null : tab, panel);
+    R.drawer = d;
+    if (pinned) d.setAttribute('data-open', '1'); else setDrawer(S.drawerOpen, false);
+    requestAnimationFrame(placeDrawer);
+    return d;
+  }
+  /* Drawer starts below the toolbar so filter/sort/display controls are never covered. */
+  function placeDrawer() {
+    var d = R.drawer, tb = R.toolbar; if (!d || !tb || !tb.isConnected) return;
+    d.style.setProperty('--lib-drawer-top', Math.ceil(tb.getBoundingClientRect().bottom + 4 * BS.px) + 'px');
+  }
   function buildQuote() {
     var h = BS.data.quoteOfDay(), card = el('section.lib-card.lib-quote.ns-frame', { 'aria-label': t('lib.quote.h') });
     if (!h) return card;
@@ -253,29 +329,23 @@
 
   /* ---------------------------------------------------------------- layout: where the info cards sit */
   function place() {
-    var smithy = style() === 'smithy', inAside = smithy && BS.layout === 'full';
-    R.lib.setAttribute('data-place', inAside ? 'aside' : 'home'); R.lib.setAttribute('data-style', style());
+    var smithy = style() === 'smithy';
+    R.lib.setAttribute('data-place', smithy ? 'drawer' : 'home'); R.lib.setAttribute('data-style', style());
     // queue + cards: in Minimal inside the scroll area (scrolls in a short window), in Smithy above the shelf
     var host = smithy ? R.body : R.scroll, before = smithy ? R.caseEl : R.rows;
     host.insertBefore(R.home, before); host.insertBefore(R.queue, before);
     R.home.textContent = '';
-    if (inAside) {
-      R.home.hidden = true;
-      var wrap = el('div.lib-aside'); wrap.appendChild(buildDiorama());
-      if (books.length) wrap.append(R.infoResume, R.infoQuote);
-      R.ctx.setAside(wrap);
-    } else {
-      // In the narrow layout "Continue reading" is a one-line compact strip; the quote of the day stays only in the right column (so there is no second band).
-      R.home.append(R.infoResume); R.ctx.setAside(null);
-    }
+    if (R.drawer) { R.drawer.remove(); R.drawer = null; }
+    R.home.append(R.infoResume);   // "Continue reading" is a compact one-line strip in the main view across themes
+    if (smithy) R.body.appendChild(buildDrawer());   // drawer: scene + "Also reading" (right-edge tab)
     R.queue.hidden = !books.length;
     band();
   }
   /* Info band policy: AT MOST ONE info band at a time in the main column. Priority: hint > "Continue reading"
-     (a band only when there is no right column) > plaque of the day. No band in an empty library. Product: Library.tsx `resumeBand`/`plaqueBand`. */
+     (band in every theme) > plaque of the day. No band in an empty library. Product: Library.tsx `resumeBand`/`plaqueBand`. */
   function band() {
-    var inAside = style() === 'smithy' && BS.layout === 'full', has = books.length > 0;
-    var resumeBand = has && !R.hint && !inAside;
+    var has = books.length > 0;
+    var resumeBand = has && !R.hint;
     R.home.hidden = !resumeBand;
     if (R.hint) { if (!R.hint.isConnected) R.body.insertBefore(R.hint, R.toolbar); }
     if (R.today) {
@@ -288,7 +358,7 @@
      is the normalized position of the main focus (hearth/anvil). Since the scene is fully visible there is NO window (data-art-window). */
   function buildDiorama() {
     var empty = !books.length, on = S.scene || empty;
-    return BS.ambient.stage(empty, !on);   // winter-night scene + snow/hearth/lantern motion (views/ambient.js); no sound bar, only in Room > Workshop
+    return BS.ambient.stage(empty, !on, false, true);   // winter-night scene + snow/hearth/lantern motion (views/ambient.js); no sound bar, only in Room > Workshop
   }
 
   /* ---------------------------------------------------------------- toolbar */
@@ -322,11 +392,11 @@
     renderChips();
     return el('div.lib-toolbar', kinds, el('div.lib-tools', R.count, shbtn, fbtn, sbtn, style() === 'smithy' ? null : views, dbtn));
   }
-  function updateScene() { var d = R.ctx.aside.querySelector('.ws'); if (d) d.hidden = !S.scene && books.length > 0; }
-  /* View menu: density (comfortable/compact) + show/hide scene (only in the Smithy full layout when there is a right column) */
+  function updateScene() { var d = R.drawer && R.drawer.querySelector('.ws'); if (d) d.hidden = !S.scene && books.length > 0; }
+  /* View menu: density (comfortable/compact) + show/hide scene (only in Smithy when the drawer is present) */
   function openDisplay(anchor) {
     var groups = [{ id: 'density', label: t('lib.density.label'), items: ['comfortable', 'compact'].map(function (d) { return { id: d, label: t('lib.density.' + d), checked: S.density === d }; }) }];
-    if (R.lib.getAttribute('data-place') === 'aside' && books.length) groups.push({ id: 'scene', label: t('lib.scene.label'), items: [{ id: 'show', label: t('lib.scene.show'), checked: S.scene }, { id: 'hide', label: t('lib.scene.hide'), checked: !S.scene }] });
+    if (R.lib.getAttribute('data-place') === 'drawer' && books.length) groups.push({ id: 'scene', label: t('lib.scene.label'), items: [{ id: 'show', label: t('lib.scene.show'), checked: S.scene }, { id: 'hide', label: t('lib.scene.hide'), checked: !S.scene }] });
     ui.menu(anchor, groups, function (id, g) { if (g === 'density') { S.density = id; persist(); update(true); } else { S.scene = id === 'show'; urlState(); updateScene(); } }, { label: t('lib.display') });
   }
   function openFilters(anchor) {
@@ -705,8 +775,10 @@
   function observe() {
     if (ro) ro.disconnect(); if (!window.ResizeObserver) return;
     var raf = 0, last = R.scroll.clientWidth;
-    ro = new ResizeObserver(function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(function () { if (!R.scroll) return; var w = R.scroll.clientWidth; if (w === last) return; last = w; if (!shown.length && S.state !== 'loading') renderBooks(); else if (mode() === 'shelf' && computeCols()) renderBooks(); }); });
+    ro = new ResizeObserver(function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(function () { if (!R.scroll) return; placeDrawer(); var w = R.scroll.clientWidth, kc = applyScale(); if (w === last && !kc) return; last = w; if (kc) { computeCols(); renderBooks(); } else if (!shown.length && S.state !== 'loading') renderBooks(); else if (mode() === 'shelf' && computeCols()) renderBooks(); }); });
     ro.observe(R.scroll);
+    // Initial column math may run before layout settles (sidebar/drawer gutter narrows width): reconcile once settled.
+    requestAnimationFrame(function () { if (R.scroll && mode() === 'shelf' && computeCols()) renderBooks(); });
   }
 
   function onChange(e) {

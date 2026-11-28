@@ -165,6 +165,12 @@ export const en = {
   'lib.resume.chapter': 'Chapter {page} of {pages} · {pct}',
   'lib.resume.note': 'Last note',
   'lib.resume.none': 'Open a book and it will wait for you here.',
+  'lib.also.h': 'Also reading',
+  'lib.also.open': 'Continue {title} ({pct} read)',
+  'lib.drawer.tab': 'Side panel',
+  'lib.drawer.h': 'Side panel',
+  'lib.drawer.open': 'Open side panel',
+  'lib.drawer.close': 'Close side panel',
   'resume.when': 'Last read {when}',
   'resume.today': 'today',
   'resume.yesterday': 'yesterday',
@@ -248,6 +254,7 @@ export const en = {
   'lib.none.hFilters': 'No books match these filters',
   'lib.none.p':
     'Check the spelling or try fewer words. Turkish letters match loosely: “isik” finds “ışık”.',
+  'lib.none.pFilters': 'Try a different filter or reset filters to see all books in your library.',
   'lib.none.clear': 'Clear search',
   'lib.none.reset': 'Reset filters',
   'lib.removed': '{title} removed from the library. The file was not touched.',
@@ -931,7 +938,9 @@ export const en = {
   'col.error.delete': 'The shelf could not be deleted. {reason}',
   'col.error.add': 'The books could not be added. {reason}',
   'col.error.remove': 'The book could not be removed. {reason}',
+  'col.error.removeBuiltIn': 'Books matched by format cannot be removed from a built-in shelf.',
   'col.error.restore': 'The shelf could not be restored. {reason}',
+  'col.disambig.manual': '{name} (Custom)',
 
   // Stats screen (North Star `views/i18n.misc-stats.js`, Stats.tsx). No streak counter or guilt language.
   'stats.title': 'Statistics',

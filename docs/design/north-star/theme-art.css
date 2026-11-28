@@ -134,7 +134,7 @@
   --bs-art-scene-diorama:url(../identity/art-v2/scenes/diorama-library-night-1x.png);
   --bs-art-scene-empty:url(../identity/art-v2/scenes/empty-library-night-1x.png);
   --bs-art-scene-reader-strip:url(../identity/art-v2/scenes/reader-strip-night-1x.png);
-  --bs-art-scene-winter:url(../identity/art-v2/scenes/winter-smithy-night-1x.png);
+  --bs-art-scene-winter:url(../identity/art-v2/scenes/winter-smithy-plate-night-1x.png);
   --bs-art-frame:url(../identity/art-v2/night/frame-tl.png),url(../identity/art-v2/night/frame-tr.png),url(../identity/art-v2/night/frame-bl.png),url(../identity/art-v2/night/frame-br.png),url(../identity/art-v2/night/frame-t.png),url(../identity/art-v2/night/frame-b.png),url(../identity/art-v2/night/frame-l.png),url(../identity/art-v2/night/frame-r.png);
   --bs-art-welcome-frame:url(../identity/art-v2/night/welcome-frame-tl.png),url(../identity/art-v2/night/welcome-frame-tr.png),url(../identity/art-v2/night/welcome-frame-bl.png),url(../identity/art-v2/night/welcome-frame-br.png),url(../identity/art-v2/night/welcome-frame-t.png),url(../identity/art-v2/night/welcome-frame-b.png),url(../identity/art-v2/night/welcome-frame-l.png),url(../identity/art-v2/night/welcome-frame-r.png);
   --bs-art-stitch:url(../identity/art-v2/night/stitch-tl.png),url(../identity/art-v2/night/stitch-tr.png),url(../identity/art-v2/night/stitch-bl.png),url(../identity/art-v2/night/stitch-br.png),url(../identity/art-v2/night/stitch-t.png),url(../identity/art-v2/night/stitch-b.png),url(../identity/art-v2/night/stitch-l.png),url(../identity/art-v2/night/stitch-r.png);
@@ -205,7 +205,7 @@
   --bs-art-scene-diorama:url(../identity/art-v2/scenes/library-day2-1x.png);
   --bs-art-scene-empty:url(../identity/art-v2/scenes/empty-library-day-1x.png);
   --bs-art-scene-reader-strip:url(../identity/art-v2/scenes/reader-strip-day-1x.png);
-  --bs-art-scene-winter:url(../identity/art-v2/scenes/winter-smithy-day-1x.png);
+  --bs-art-scene-winter:url(../identity/art-v2/scenes/winter-smithy-plate-day-1x.png);
   --bs-art-frame:url(../identity/art-v2/day/frame-tl.png),url(../identity/art-v2/day/frame-tr.png),url(../identity/art-v2/day/frame-bl.png),url(../identity/art-v2/day/frame-br.png),url(../identity/art-v2/day/frame-t.png),url(../identity/art-v2/day/frame-b.png),url(../identity/art-v2/day/frame-l.png),url(../identity/art-v2/day/frame-r.png);
   --bs-art-welcome-frame:url(../identity/art-v2/day/welcome-frame-tl.png),url(../identity/art-v2/day/welcome-frame-tr.png),url(../identity/art-v2/day/welcome-frame-bl.png),url(../identity/art-v2/day/welcome-frame-br.png),url(../identity/art-v2/day/welcome-frame-t.png),url(../identity/art-v2/day/welcome-frame-b.png),url(../identity/art-v2/day/welcome-frame-l.png),url(../identity/art-v2/day/welcome-frame-r.png);
   --bs-art-stitch:url(../identity/art-v2/day/stitch-tl.png),url(../identity/art-v2/day/stitch-tr.png),url(../identity/art-v2/day/stitch-bl.png),url(../identity/art-v2/day/stitch-br.png),url(../identity/art-v2/day/stitch-t.png),url(../identity/art-v2/day/stitch-b.png),url(../identity/art-v2/day/stitch-l.png),url(../identity/art-v2/day/stitch-r.png);

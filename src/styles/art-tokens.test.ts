@@ -58,11 +58,14 @@ describe('sanat token sözleşmesi', () => {
   });
 
   it('the_winter_scene_points_at_the_real_day_and_night_files', () => {
-    expect(generated).toContain('--bs-art-scene-winter:url(/art/scenes/winter-smithy-day-1x.png)');
+    // Live scene uses the cat-less base plate so the cat comes solely from the motion strip.
     expect(generated).toContain(
-      '--bs-art-scene-winter:url(/art/scenes/winter-smithy-night-1x.png)',
+      '--bs-art-scene-winter:url(/art/scenes/winter-smithy-plate-day-1x.png)',
     );
-    for (const file of ['winter-smithy-day-1x.png', 'winter-smithy-night-1x.png']) {
+    expect(generated).toContain(
+      '--bs-art-scene-winter:url(/art/scenes/winter-smithy-plate-night-1x.png)',
+    );
+    for (const file of ['winter-smithy-plate-day-1x.png', 'winter-smithy-plate-night-1x.png']) {
       expect(statSync(resolve(root, 'public/art/scenes', file)).size).toBeGreaterThan(1000);
     }
   });

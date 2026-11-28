@@ -34,7 +34,7 @@ export interface AppShellProps {
 
 /** The inner component that writes the layout tiers according to the window size. */
 function ShellFrame(props: AppShellProps): ReactNode {
-  const { setTopbar, setAside } = useSlotTargets();
+  const { setTopbar } = useSlotTargets();
   // Prototype `chrome:'bare'`: no left menu in the reader, the page is full width.
   const bare = props.view === 'reader';
   const mainRef = useRef<HTMLElement>(null);
@@ -95,8 +95,6 @@ function ShellFrame(props: AppShellProps): ReactNode {
           <TopBar onRef={setTopbar} />
           <div className="bs-body">{ready ? props.children : null}</div>
         </main>
-
-        <aside className="bs-aside" ref={setAside} />
       </div>
 
       <div className="bs-layer" id="bs-layer" />

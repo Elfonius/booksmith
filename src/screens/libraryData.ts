@@ -760,3 +760,49 @@ export function resumeBook(books: readonly LibraryBook[]): LibraryBook | null {
   }
   return best;
 }
+
+/**
+ * Shelf scale (Smithy shelf view): keeps the library at laptop density (~512 art px wide) across window
+ * sizes while preserving whole device pixels (`d = round(2 * dpr)`): `n = round(width [device px] / 512)`,
+ * clamped between `d` and the max that still shows at least 1.5 rows.
+ * Covers, shelf board, plaques, bars and props scale together via `--bs-px` on the shelf scroller.
+ */
+export const SHELF_TARGET_WIDTH = 512;
+export const SHELF_MIN_ROWS = 1.5;
+
+/** Device-pixel size of one shelf art pixel (always an integer; at least the base `d`). */
+export function shelfDevicePx(widthCss: number, heightCss: number, dpr: number): number {
+  const ratio = Number.isFinite(dpr) && dpr > 0 ? dpr : 1;
+  const d = Math.max(1, Math.round(2 * ratio));
+  const byWidth = Math.round((widthCss * ratio) / SHELF_TARGET_WIDTH);
+  const byHeight = Math.floor((heightCss * ratio) / (112 * SHELF_MIN_ROWS));
+  return Math.max(d, Math.min(byWidth, byHeight));
+}
+
+/** Upper bound for the "Also reading" list so the side drawer stays compact. */
+export const ALSO_READING_MAX = 3;
+
+/**
+ * "Also reading": up to 3 most-recently-opened in-progress books (0 < progress < 1, file present)
+ * other than the main "Continue reading" book (`exclude`). Returns an empty array if none qualify.
+ */
+export function alsoReading(
+  books: readonly LibraryBook[],
+  exclude: string | null,
+  max: number = ALSO_READING_MAX,
+): LibraryBook[] {
+  return books
+    .filter(
+      (book) =>
+        book.id !== exclude &&
+        book.lastOpened !== null &&
+        book.progress !== null &&
+        book.progress > 0 &&
+        book.progress < 1 &&
+        !book.missing,
+    )
+    .sort(
+      (a, b) => (b.lastOpened ?? '').localeCompare(a.lastOpened ?? '') || a.id.localeCompare(b.id),
+    )
+    .slice(0, Math.max(0, max));
+}

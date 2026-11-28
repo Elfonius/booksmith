@@ -18,7 +18,9 @@ import {
   REAL_FORMATS,
   REAL_SORTS,
   removeBook,
+  alsoReading,
   resumeBook,
+  shelfDevicePx,
   SUPPORTED_FORMATS,
   SUPPORTED_KINDS,
 } from './libraryData';
@@ -359,5 +361,99 @@ describe('resumeBook (Devam et kartı)', () => {
     ];
     resumeBook(books);
     expect(books.map((book) => book.id)).toEqual(['a', 'b']);
+  });
+});
+
+/** "Also reading": in-progress books excluding the main resume book, up to 3, newest first. */
+describe('alsoReading', () => {
+  const row = (id: string, extra: Partial<BookSummary>) =>
+    fromSummary(summary({ id, title: id, ...extra }));
+  const at = (day: number, progress = 0.3): Partial<BookSummary> => ({
+    last_opened_at: `2026-11-${String(day).padStart(2, '0')}T10:00:00Z`,
+    progress,
+  });
+
+  it('lists_up_to_three_unfinished_books_newest_first_without_the_main_book', () => {
+    const books = [
+      row('a', at(1)),
+      row('main', at(20)),
+      row('b', at(5)),
+      row('c', at(9)),
+      row('d', at(7)),
+    ];
+    expect(alsoReading(books, 'main').map((book) => book.id)).toEqual(['c', 'd', 'b']);
+  });
+
+  it('skips_finished_untouched_zero_progress_and_missing_books', () => {
+    const books = [
+      row('never', {}),
+      row('zero', at(3, 0)),
+      row('done', at(4, 1)),
+      row('gone', { ...at(5), missing: true }),
+      row('open-only', { last_opened_at: '2026-11-09T10:00:00Z' }),
+    ];
+    expect(alsoReading(books, null)).toEqual([]);
+  });
+
+  it('is_empty_when_only_the_main_book_qualifies_and_does_not_mutate_its_input', () => {
+    const books = [row('main', at(20)), row('x', at(2))];
+    const before = books.map((book) => book.id);
+    expect(alsoReading([books[0]!], 'main')).toEqual([]);
+    alsoReading(books, 'main');
+    expect(books.map((book) => book.id)).toEqual(before);
+  });
+
+  it('honours_a_custom_limit', () => {
+    const books = [row('a', at(1)), row('b', at(2)), row('c', at(3))];
+    expect(alsoReading(books, null, 2).map((book) => book.id)).toEqual(['c', 'b']);
+    expect(alsoReading(books, null, 0)).toEqual([]);
+  });
+});
+
+/** Shelf scale: keeps laptop density on larger windows in whole device pixels. */
+describe('shelfDevicePx', () => {
+  it('keeps_the_base_scale_on_the_laptop_1536x864_at_125_percent', () => {
+    expect(shelfDevicePx(1224, 492, 1.25)).toBe(3); // d = 3, no scale-up
+    expect(shelfDevicePx(1224, 600, 1.25)).toBe(3);
+  });
+
+  it('keeps_the_base_scale_on_small_windows_at_100_percent', () => {
+    expect(shelfDevicePx(1000, 700, 1)).toBe(2);
+    expect(shelfDevicePx(1230, 700, 1)).toBe(2); // 1536x864 CSS 100%
+  });
+
+  it('steps_up_to_1_5x_on_a_1920x1080_window_at_100_percent', () => {
+    expect(shelfDevicePx(1660, 808, 1)).toBe(3); // same 8-column density as laptop
+  });
+
+  it('steps_up_to_2x_on_2560x1440_at_100_percent', () => {
+    expect(shelfDevicePx(2300, 1168, 1)).toBe(4);
+  });
+
+  it('never_scales_beyond_what_shows_one_and_a_half_rows', () => {
+    // Wide but short shelf: height cap brings scale back down (at least base).
+    expect(shelfDevicePx(3000, 300, 1)).toBe(2);
+    expect(shelfDevicePx(3000, 400, 1)).toBe(2);
+    expect(shelfDevicePx(3000, 800, 1)).toBe(4);
+  });
+
+  it('always_returns_an_integer_number_of_device_pixels_for_any_dpr', () => {
+    for (const dpr of [1, 1.25, 1.5, 1.75, 2, 2.5, 3]) {
+      for (const [w, h] of [
+        [500, 400],
+        [1200, 500],
+        [2000, 1000],
+        [3000, 1800],
+      ] as const) {
+        const device = shelfDevicePx(w, h, dpr);
+        expect(Number.isInteger(device)).toBe(true);
+        expect(device).toBeGreaterThanOrEqual(Math.max(1, Math.round(2 * dpr)));
+      }
+    }
+  });
+
+  it('falls_back_to_a_sane_value_for_a_bad_dpr', () => {
+    expect(shelfDevicePx(2300, 1168, 0)).toBe(4);
+    expect(shelfDevicePx(2300, 1168, Number.NaN)).toBe(4);
   });
 });

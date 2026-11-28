@@ -9,9 +9,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { t } from '../../i18n';
-import type { BookSummary, Ipc, ShelfSummary } from '../../ipc';
+import { isIpcError, type BookSummary, type Ipc, type ShelfSummary } from '../../ipc';
 import { useToast } from '../../shell/ui';
-import { reasonOf } from '../Collections';
+import { reasonOf, shelfDisplayName } from '../Collections';
 
 /** Undo window (same as other screens: 10 s). */
 const UNDO_MS = 10_000;
@@ -72,7 +72,9 @@ export function useShelves(ipc: Ipc, initial: string | null): ShelfView {
         const wanted = initialRef.current;
         initialRef.current = null;
         setSelectedId((current) => {
-          if (wanted === 'first') return list[0]?.id ?? null;
+          if (wanted === 'first') {
+            return list.find((row) => row.kind !== 'system')?.id ?? list[0]?.id ?? null;
+          }
           const candidate = wanted ?? current;
           return candidate !== null && list.some((row) => row.id === candidate) ? candidate : null;
         });
@@ -179,7 +181,7 @@ export function useShelves(ipc: Ipc, initial: string | null): ShelfView {
     }
     setShelves((current) => current.filter((row) => row.id !== selected.id));
     setSelectedId(null);
-    toast(t('col.live.deleted', { name: entry.name }), {
+    toast(t('col.live.deleted', { name: shelfDisplayName(selected) }), {
       label: t('toast.undo'),
       onAction: () => void undoDelete(entry),
       ttlMs: UNDO_MS,
@@ -192,7 +194,11 @@ export function useShelves(ipc: Ipc, initial: string | null): ShelfView {
       try {
         await ipc.call('shelf_remove_book', { shelfId: selected.id, bookId: book.id });
       } catch (thrown: unknown) {
-        toast(t('col.error.remove', { reason: reasonOf(thrown) }));
+        if (isIpcError(thrown) && thrown.code === 'conflict') {
+          toast(t('col.error.removeBuiltIn'));
+        } else {
+          toast(t('col.error.remove', { reason: reasonOf(thrown) }));
+        }
         return;
       }
       setMembers((current) => {
@@ -202,7 +208,7 @@ export function useShelves(ipc: Ipc, initial: string | null): ShelfView {
         return { id: current.id, ids: next };
       });
       void refreshList();
-      toast(t('col.live.removed', { title: book.title, name: selected.name }), {
+      toast(t('col.live.removed', { title: book.title, name: shelfDisplayName(selected) }), {
         label: t('toast.undo'),
         onAction: () => {
           void ipc.call('shelf_add_book', { shelfId: selected.id, bookId: book.id }).then(
@@ -226,7 +232,7 @@ export function useShelves(ipc: Ipc, initial: string | null): ShelfView {
       setMemberReload((value) => value + 1);
       void refreshList();
       if (selected !== null) {
-        toast(t('col.live.addedn', { count, name: selected.name }));
+        toast(t('col.live.addedn', { count, name: shelfDisplayName(selected) }));
       }
     },
     [refreshList, selected, toast],

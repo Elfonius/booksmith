@@ -1004,10 +1004,45 @@ export function createMockIpc(seed: MockIpcSeed = {}): MockIpc {
   interface MockShelf {
     id: string;
     name: string;
+    kind: 'manual' | 'system';
     sort_order: number;
     created_at: string;
   }
-  const mockShelves: MockShelf[] = [];
+  const SYSTEM_SHELF_CREATED_AT = '1970-01-01T00:00:00Z';
+  const mockShelves: MockShelf[] = [
+    {
+      id: 'sys-books',
+      name: 'Books',
+      kind: 'system',
+      sort_order: -30,
+      created_at: SYSTEM_SHELF_CREATED_AT,
+    },
+    {
+      id: 'sys-comics',
+      name: 'Comics',
+      kind: 'system',
+      sort_order: -20,
+      created_at: SYSTEM_SHELF_CREATED_AT,
+    },
+    {
+      id: 'sys-articles',
+      name: 'Articles',
+      kind: 'system',
+      sort_order: -10,
+      created_at: SYSTEM_SHELF_CREATED_AT,
+    },
+  ];
+  const systemShelfMatchesFormat = (shelfId: string, format: string): boolean => {
+    if (shelfId === 'sys-books') return format === 'pdf' || format === 'epub';
+    if (shelfId === 'sys-comics') return format === 'cbz' || format === 'cbr';
+    if (shelfId === 'sys-articles') return format === 'text';
+    return false;
+  };
+  const shelfHasBook = (shelf: MockShelf, book: BookSummary): boolean =>
+    (shelfMembers.get(shelf.id)?.has(book.id) ?? false) ||
+    (shelf.kind === 'system' &&
+      isCountedBook(book.id) &&
+      systemShelfMatchesFormat(shelf.id, book.format));
   /** Shelf id -> (book id -> time added). */
   const shelfMembers = new Map<string, Map<string, string>>();
   let shelfCounter = 0;
@@ -1319,11 +1354,11 @@ export function createMockIpc(seed: MockIpcSeed = {}): MockIpc {
   const shelfSummary = (shelf: MockShelf): ShelfSummary => ({
     id: shelf.id,
     name: shelf.name,
-    kind: 'manual',
+    kind: shelf.kind,
     sort_order: shelf.sort_order,
     created_at: shelf.created_at,
-    book_count: [...(shelfMembers.get(shelf.id)?.keys() ?? [])].filter(
-      (bookId) => knownBooks.has(bookId) && !removedBooks.has(bookId),
+    book_count: [...knownBooks.values()].filter(
+      (book) => !removedBooks.has(book.id) && shelfHasBook(shelf, book),
     ).length,
   });
   const sortedShelves = (list: MockShelf[]): ShelfSummary[] =>
@@ -1340,11 +1375,17 @@ export function createMockIpc(seed: MockIpcSeed = {}): MockIpc {
     if (shelf === undefined) throw mockNotFoundError('The shelf is not available.');
     return shelf;
   };
+  const RESERVED_SYSTEM_SHELF_FOLDS = new Set(
+    ['Books', 'Comics', 'Articles', 'Kitap', 'Çizgiroman', 'Makale'].map((label) => fold(label)),
+  );
   const cleanShelfName = (raw: unknown, except?: string): string => {
     const name = cleanMetadataText(typeof raw === 'string' ? raw : '', SHELF_NAME_MAX);
     if (name === '') throw mockInvalidArgument('The shelf name must not be empty.');
     const wanted = fold(name);
-    if (mockShelves.some((shelf) => shelf.id !== except && fold(shelf.name) === wanted)) {
+    if (
+      RESERVED_SYSTEM_SHELF_FOLDS.has(wanted) ||
+      mockShelves.some((shelf) => shelf.id !== except && fold(shelf.name) === wanted)
+    ) {
       throw { code: 'conflict', message: 'The shelf was refused.' };
     }
     return name;
@@ -2363,7 +2404,11 @@ ${tr['cirak.kind.question']}`,
       const shelf: MockShelf = {
         id: `mock-shelf-${shelfCounter}`,
         name,
-        sort_order: mockShelves.reduce((max, row) => Math.max(max, row.sort_order + 1), 0),
+        kind: 'manual',
+        sort_order: mockShelves.reduce(
+          (max, row) => Math.max(max, Math.max(-1, row.sort_order) + 1),
+          0,
+        ),
         created_at: nowIso(),
       };
       mockShelves.push(shelf);
@@ -2371,14 +2416,20 @@ ${tr['cirak.kind.question']}`,
     },
     shelf_rename: (args) => {
       const id = nonEmptyId(args?.shelfId, 'shelf');
-      const name = cleanShelfName(args?.name, id);
       const shelf = requireShelf(id);
+      if (shelf.kind === 'system') {
+        throw { code: 'conflict', message: 'Built-in shelves cannot be renamed.' };
+      }
+      const name = cleanShelfName(args?.name, id);
       shelf.name = name;
       return shelfSummary(shelf);
     },
     shelf_delete: (args) => {
       const id = nonEmptyId(args?.shelfId, 'shelf');
       const shelf = requireShelf(id);
+      if (shelf.kind === 'system') {
+        throw { code: 'conflict', message: 'Built-in shelves cannot be deleted.' };
+      }
       mockShelves.splice(mockShelves.indexOf(shelf), 1);
       shelfMembers.delete(id);
       return null;
@@ -2396,6 +2447,19 @@ ${tr['cirak.kind.question']}`,
     shelf_remove_book: (args) => {
       const shelfId = nonEmptyId(args?.shelfId, 'shelf');
       const bookId = nonEmptyId(args?.bookId, 'book');
+      const shelf = mockShelves.find((candidate) => candidate.id === shelfId);
+      const book = knownBooks.get(bookId);
+      if (
+        shelf?.kind === 'system' &&
+        book !== undefined &&
+        isCountedBook(book.id) &&
+        systemShelfMatchesFormat(shelf.id, book.format)
+      ) {
+        throw {
+          code: 'conflict',
+          message: 'Format-based membership on a built-in shelf cannot be removed.',
+        };
+      }
       if (!shelfMembers.get(shelfId)?.delete(bookId)) {
         throw mockNotFoundError('The shelf is not available.');
       }
@@ -2403,18 +2467,29 @@ ${tr['cirak.kind.question']}`,
     },
     shelves_for_book: (args) => {
       const bookId = nonEmptyId(args?.bookId, 'book');
-      if (!knownBooks.has(bookId)) throw mockNotFoundError('The shelf is not available.');
-      return sortedShelves(mockShelves.filter((shelf) => shelfMembers.get(shelf.id)?.has(bookId)));
+      const book = knownBooks.get(bookId);
+      if (book === undefined) throw mockNotFoundError('The shelf is not available.');
+      return sortedShelves(mockShelves.filter((shelf) => shelfHasBook(shelf, book)));
     },
     shelf_books: (args) => {
       const shelfId = nonEmptyId(args?.shelfId, 'shelf');
-      requireShelf(shelfId);
-      return [...(shelfMembers.get(shelfId)?.entries() ?? [])]
-        .filter(([bookId]) => knownBooks.has(bookId) && !removedBooks.has(bookId))
-        .sort(([idA, addedA], [idB, addedB]) =>
-          addedA === addedB ? (idA < idB ? -1 : idA > idB ? 1 : 0) : addedA < addedB ? -1 : 1,
+      const shelf = requireShelf(shelfId);
+      const manual = shelfMembers.get(shelfId);
+      return [...knownBooks.values()]
+        .filter((book) => !removedBooks.has(book.id) && shelfHasBook(shelf, book))
+        .map((book) => ({ book, addedAt: manual?.get(book.id) ?? book.added_at }))
+        .sort((a, b) =>
+          a.addedAt === b.addedAt
+            ? a.book.id < b.book.id
+              ? -1
+              : a.book.id > b.book.id
+                ? 1
+                : 0
+            : a.addedAt < b.addedAt
+              ? -1
+              : 1,
         )
-        .map(([bookId]) => cardOf(knownBooks.get(bookId) as BookSummary));
+        .map(({ book }) => cardOf(book));
     },
     series_list: () => mockSeriesGroups(),
     book_series_set: (args) => {

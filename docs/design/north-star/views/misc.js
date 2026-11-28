@@ -571,7 +571,7 @@
     function fillRows() {
       Array.prototype.slice.call(rows.children).forEach(function (n) { if (!n.classList.contains('lib-listhead')) n.remove(); });
       if (m === 'shelf') {
-        var avail = scroll.clientWidth / BS.px - 28, n = Math.max(1, Math.floor(avail / 59)), gap = Math.max(0, Math.floor((avail - n * 58) / (n + 1)));
+        var avail = scroll.clientWidth / BS.px - 48, n = Math.max(1, Math.floor(avail / 59))   /* 48 = .lib-rows side gutter 2 x 24 (matches library.js GUT); 28 clipped the last column */, gap = Math.max(0, Math.floor((avail - n * 58) / (n + 1)));
         rows.style.setProperty('--n', n); rows.style.setProperty('--gap', gap); CS.cols = n;
         var count = Math.max(Math.ceil(list.length / n), Math.ceil((scroll.clientHeight / BS.px) / 112));   // an empty shelf row is drawn too: the shelf is not full, make it look ready
         for (var r = 0; r < count; r++) { var row = el('div.lib-row', { role: 'presentation' }); list.slice(r * n, (r + 1) * n).forEach(function (b) { row.appendChild(bookEl(b, c)); }); rows.appendChild(row); }

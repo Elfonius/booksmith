@@ -53,13 +53,13 @@ import { SpriteAnim } from '../shell/sprites';
 import { WinterDiorama } from '../shell/WinterScene';
 import { ADD_BOOK_EVENT, ADD_BOOK_PARAM } from '../shell/appEvents';
 import { useLayoutTier, useInviteFit } from '../shell/layout';
-import { AsideSlot, SidebarSlot, TopBarSlot } from '../shell/slots';
+import { SidebarSlot, TopBarSlot } from '../shell/slots';
 import { LAST_BOOK_STORAGE, type Navigate } from '../shell/types';
 import { Dialog, Menu, TooltipView, useToast, useTooltip, type MenuGroup } from '../shell/ui';
 import type { AppTheme } from '../styles/theme';
 import { readStored, writeStored } from '../styles/theme';
 import { forgetLastBook } from './lastBook';
-import { AddBooksDialog, AddToShelf, CreateShelfDialog } from './Collections';
+import { AddBooksDialog, AddToShelf, CreateShelfDialog, shelfDisplayName } from './Collections';
 import { NextVolumeCard } from './library/NextVolumeCard';
 import { RelinkPanel } from './library/RelinkPanel';
 import { RenameSeriesDialog, SeriesDialog, SeriesStrip } from './library/SeriesBar';
@@ -97,8 +97,11 @@ import {
   nextCardId,
   quoteOfDay,
   removeBook as removeBookRow,
+  alsoReading,
   resumeBook,
+  shelfDevicePx,
   searchText,
+  type BookKind,
   type Density,
   type LibraryBook,
   type LibraryMode,
@@ -107,7 +110,9 @@ import {
 } from './libraryData';
 import { dropPathsOf } from './libraryDrop';
 import type { DroppedImport } from '../ipc/generated/DroppedImport';
+import { AlsoReading } from './library/AlsoReading';
 import { ResumeCard } from './library/ResumeCard';
+import { SideDrawer } from './library/SideDrawer';
 import { createMetadataQueue, type MetadataOpener, type MetadataQueue } from './metadataQueue';
 
 const MODE_STORAGE = 'bs.lib.mode';
@@ -115,6 +120,8 @@ const SORT_STORAGE = 'bs.lib.sort';
 const DENSITY_STORAGE = 'bs.lib.density';
 /** Settings key that records the first-book hint strip was shown once (`settings`, no new command). */
 const HINT_SETTING = 'library.hint.done';
+/** Settings key for the side drawer open state (`settings`, JSON boolean); defaults to closed. */
+const DRAWER_SETTING = 'library.drawer.open';
 
 /** Format filter labels: an explicit table instead of dynamic keys (typed i18n). */
 const FORMAT_LABEL_KEYS: Readonly<Record<string, MessageKey>> = {
@@ -138,6 +145,12 @@ const metadataAttempted = new Set<string>();
 const MINIMAL_MODES: readonly LibraryMode[] = ['grid', 'list'];
 /** Shelf buttons in the Sade sidebar (order is visual order). */
 const SHELF_FILTERS: readonly Shelf[] = ['reading', 'queued', 'toread', 'finished', 'dropped'];
+/** Rust system shelf IDs backing the built-in kind tabs. */
+const SYSTEM_SHELF_FOR_KIND: Readonly<Partial<Record<BookKind, string>>> = {
+  book: 'sys-books',
+  comic: 'sys-comics',
+  article: 'sys-articles',
+};
 
 function pick<T extends string>(value: string | null, list: readonly T[], fallback: T): T {
   return value !== null && (list as readonly string[]).includes(value) ? (value as T) : fallback;
@@ -452,6 +465,8 @@ export function Library({ ipc, mock, theme, navigate, openMetadata }: LibraryPro
   const [seriesBook, setSeriesBook] = useState<LibraryBook | null>(null);
   const [renamingSeries, setRenamingSeries] = useState(false);
   const [scene, setScene] = useState(() => queryParam('scene') !== 'off');
+  // Side panel drawer (Smithy): closed by default; in real mode read once from settings and persisted on change.
+  const [drawerOpen, setDrawerOpen] = useState(() => mock && queryParam('drawer') === 'open');
   const [state, setState] = useState<'ready' | 'loading' | 'empty'>(
     mock ? pick(queryParam('state'), ['ready', 'loading', 'empty'] as const, 'ready') : 'loading',
   );
@@ -703,15 +718,53 @@ export function Library({ ipc, mock, theme, navigate, openMetadata }: LibraryPro
     target.focus();
   }, [focusAfterRemove]);
 
-  // Column and gap: shelf cell 58, row step 112 (art pixels).
+  // Keep the drawer below the toolbar (`--bs-drawer-top`) so search, Add, Shelves/Filters/Sort/Display stay accessible.
+  useEffect(() => {
+    const toolbar = document.querySelector('.bs-lib-toolbar');
+    const drawer = document.querySelector<HTMLElement>('.bs-drawer');
+    if (toolbar === null || drawer === null) return undefined;
+    const place = (): void => {
+      const px = Number.parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue('--bs-px'),
+      );
+      const unit = Number.isFinite(px) && px > 0 ? px : 2;
+      drawer.style.setProperty(
+        '--bs-drawer-top',
+        `${Math.ceil(toolbar.getBoundingClientRect().bottom + 4 * unit)}px`,
+      );
+    };
+    place();
+    // The toolbar can shift vertically without resizing when a band/hint appears: observe the shelf too.
+    const observer = new ResizeObserver(place);
+    observer.observe(toolbar);
+    const shelf = document.querySelector('.bs-lib-scroll');
+    if (shelf !== null) observer.observe(shelf);
+    window.addEventListener('resize', place);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', place);
+    };
+  }, [isSmithy, state, layout]);
+
+  // Shelf scale + column and gap: shelf cell 58, row step 112 (art pixels). Scales `--bs-px` in whole device pixels
+  // on the shelf scroller when the window is large (`shelfDevicePx`) so covers, board, plaques and bars scale together.
   useEffect(() => {
     const scroller = scrollRef.current;
     if (scroller === null) return;
-    const px = Number.parseFloat(
-      getComputedStyle(document.documentElement).getPropertyValue('--bs-px'),
-    );
-    const unit = Number.isFinite(px) && px > 0 ? px : 2;
     const measure = (): void => {
+      const dpr = window.devicePixelRatio || 1;
+      const base = Math.max(1, Math.round(2 * dpr));
+      const rect = scroller.getBoundingClientRect();
+      const device =
+        effectiveMode === 'shelf' && isSmithy ? shelfDevicePx(rect.width, rect.height, dpr) : base;
+      const unit = device / dpr;
+      if (device === base) {
+        scroller.removeAttribute('data-scale');
+        scroller.style.removeProperty('--bs-px');
+      } else {
+        scroller.setAttribute('data-scale', String(device));
+        scroller.style.setProperty('--bs-px', `${unit}px`);
+      }
       if (effectiveMode !== 'shelf') return;
       const available = scroller.clientWidth / unit - 2 * 24;
       const cell = 58;
@@ -725,9 +778,10 @@ export function Library({ ipc, mock, theme, navigate, openMetadata }: LibraryPro
     const observer = new ResizeObserver(measure);
     observer.observe(scroller);
     return () => observer.disconnect();
-  }, [effectiveMode, density, shown.length]);
+  }, [effectiveMode, density, shown.length, isSmithy]);
 
   const resume = useMemo(() => resumeBook(books), [books]);
+  const also = useMemo(() => alsoReading(books, resume?.id ?? null), [books, resume]);
   // "Next volume": when a volume is finished it replaces the Return card; time decides the race (Rust made the volume decision).
   const nextVolume = useMemo(() => {
     const info = pickNextVolume(series.groups, books);
@@ -782,6 +836,32 @@ export function Library({ ipc, mock, theme, navigate, openMetadata }: LibraryPro
       active = false;
     };
   }, [ipc, mock]);
+  useEffect(() => {
+    if (mock) return;
+    let active = true;
+    void (async () => {
+      try {
+        const row = await ipc.call('setting_get', { key: DRAWER_SETTING });
+        if (active && row !== null) setDrawerOpen(row.value_json === 'true');
+      } catch {
+        // default to closed if unreadable
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [ipc, mock]);
+  const changeDrawer = useCallback(
+    (next: boolean): void => {
+      setDrawerOpen(next);
+      if (!mock) {
+        void Promise.resolve(
+          ipc.call('setting_set', { key: DRAWER_SETTING, valueJson: next ? 'true' : 'false' }),
+        ).catch(() => undefined);
+      }
+    },
+    [ipc, mock],
+  );
   const finishHint = useCallback((): void => {
     if (hintRef.current !== 'show') return;
     hintRef.current = 'done';
@@ -1039,6 +1119,11 @@ export function Library({ ipc, mock, theme, navigate, openMetadata }: LibraryPro
       const queued = queue.includes(book.id);
       // In real mode only working actions are shown: "Open" and
       // "Remove" (`book_remove` exists); there is no Rust command for queue/show.
+      const canUnshelf =
+        shelfView.selected !== null &&
+        (shelfView.selected.kind !== 'system' ||
+          book.kind === null ||
+          SYSTEM_SHELF_FOR_KIND[book.kind] !== shelfView.selected.id);
       const items: MenuGroup = {
         radio: false,
         items: [
@@ -1046,7 +1131,7 @@ export function Library({ ipc, mock, theme, navigate, openMetadata }: LibraryPro
           { id: 'shelf', label: t('col.menu.addto') },
           { id: 'details', label: t('bookedit.menu') },
           { id: 'series', label: t('series.menu') },
-          ...(shelfView.selected === null ? [] : [{ id: 'unshelf', label: t('col.menu.remove') }]),
+          ...(canUnshelf ? [{ id: 'unshelf', label: t('col.menu.remove') }] : []),
           ...(mock
             ? [
                 {
@@ -1158,7 +1243,7 @@ export function Library({ ipc, mock, theme, navigate, openMetadata }: LibraryPro
             { id: 'all', label: t('shelf.menu.all'), checked: shelfView.selectedId === null },
             ...shelfView.shelves.map((row) => ({
               id: row.id,
-              label: row.name,
+              label: shelfDisplayName(row),
               hint: formatNumber(row.book_count),
               checked: shelfView.selectedId === row.id,
             })),
@@ -1193,7 +1278,7 @@ export function Library({ ipc, mock, theme, navigate, openMetadata }: LibraryPro
         })),
       },
     ];
-    if (isSmithy && layout === 'full' && books.length > 0) {
+    if (isSmithy && books.length > 0) {
       groups.push({
         id: 'scene',
         label: t('lib.scene.label'),
@@ -1516,27 +1601,30 @@ export function Library({ ipc, mock, theme, navigate, openMetadata }: LibraryPro
   const showResume = books.length > 0 && (mock || resume !== null || nextVolume !== null);
   const showQuote = mock && books.length > 0;
   // Info band policy: AT MOST ONE info band in the main column at a time. Priority: hint > "Continue reading"
-  // > plaque of the day. "Continue reading" becomes a band only when there is no right column (full Smithy layout); if it is in the column the card stays there and
-  // the plaque band is free. Until the hint setting is read ('unknown') no band is drawn: the band does not change later and make the shelf jump.
-  // The quote of the day (mock only) stays only in the right column so there is no second band in a narrow layout.
-  const resumeInAside = isSmithy && layout === 'full';
+  // > plaque of the day. "Continue reading" is a compact one-line band in every theme and window size; the side drawer
+  // holds only the scene + "Also reading". Until the hint setting is read ('unknown') no band is drawn so the shelf never jumps.
+  // The quote of the day (mock only) stays only in the drawer so there is no second band.
   const bandsReady = hint !== 'unknown';
-  const resumeBand = bandsReady && !hintVisible && showResume && !resumeInAside;
+  const resumeBand = bandsReady && !hintVisible && showResume;
   const plaqueBand = bandsReady && !hintVisible && !resumeBand && books.length > 0;
   const home = resumeBand ? <div className="bs-lib-home">{resumeCard}</div> : null;
 
-  const diorama =
-    isSmithy && layout === 'full' ? (
-      <AsideSlot>
-        <WinterDiorama
-          empty={books.length === 0}
-          hidden={!scene && books.length > 0}
-          label={books.length === 0 ? t('lib.empty.scene') : undefined}
-        />
-        {showResume ? resumeCard : null}
-        {showQuote ? quoteCard : null}
-      </AsideSlot>
-    ) : null;
+  // Empty library + full layout: keep the scene pinned on the right (no tab/Close).
+  const pinnedDrawer = layout === 'full' && books.length === 0 && state !== 'loading';
+  const diorama = isSmithy ? (
+    <SideDrawer open={drawerOpen} onOpenChange={changeDrawer} pinned={pinnedDrawer} tip={tip}>
+      <WinterDiorama
+        framed
+        empty={books.length === 0}
+        hidden={!scene && books.length > 0}
+        label={books.length === 0 ? t('lib.empty.scene') : undefined}
+      />
+      {showResume && nextVolume === null ? (
+        <AlsoReading books={also} language={language} lab={lab} onOpen={openBook} />
+      ) : null}
+      {showQuote ? quoteCard : null}
+    </SideDrawer>
+  ) : null;
 
   // The shelf list exists only in the prototype; in real data every book's shelf is empty.
   const shelvesList =
@@ -1633,7 +1721,9 @@ export function Library({ ipc, mock, theme, navigate, openMetadata }: LibraryPro
             ? t(isSmithy ? 'lib.empty.p' : 'lib.empty.p.minimal')
             : emptyShelf
               ? t('col.empty.p')
-              : t('lib.none.p')}
+              : query !== ''
+                ? t('lib.none.p')
+                : t('lib.none.pFilters')}
         </p>
         {libraryEmpty ? (
           <div className="bs-lib-drop" data-testid="lib-drop">
@@ -1877,39 +1967,58 @@ export function Library({ ipc, mock, theme, navigate, openMetadata }: LibraryPro
   const toolbar = (
     <div className="bs-lib-toolbar">
       <div className="bs-lib-chips" role="group" aria-label={t('lib.kinds.label')}>
-        {(mock ? KINDS : REAL_KINDS).map((value) => (
-          <button
-            key={value}
-            type="button"
-            className="bs-chip"
-            aria-pressed={shelfView.selected === null && kind === value ? 'true' : 'false'}
-            onClick={() => {
-              setKind(value);
-              shelfView.select(null);
-              setSeriesKey(null);
-            }}
-          >
-            {t(`lib.kind.${value}`)}
-          </button>
-        ))}
+        {(mock ? KINDS : REAL_KINDS).map((value) => {
+          const sysId = !mock && value !== 'all' ? (SYSTEM_SHELF_FOR_KIND[value] ?? null) : null;
+          const sysShelf =
+            sysId === null ? undefined : shelfView.shelves.find((row) => row.id === sysId);
+          const pressed =
+            sysShelf !== undefined
+              ? shelfView.selectedId === sysShelf.id
+              : shelfView.selected === null && kind === value;
+          return (
+            <button
+              key={value}
+              type="button"
+              className="bs-chip"
+              aria-pressed={pressed ? 'true' : 'false'}
+              onClick={() => {
+                if (sysShelf !== undefined) {
+                  shelfView.select(sysShelf.id);
+                  setKind('all');
+                } else {
+                  setKind(value);
+                  shelfView.select(null);
+                }
+                setSeriesKey(null);
+              }}
+            >
+              {t(`lib.kind.${value}`)}
+            </button>
+          );
+        })}
         <span className="bs-lib-chips-sep" aria-hidden="true" />
-        {shelfView.shelves.map((row) => (
-          <button
-            key={row.id}
-            type="button"
-            className="bs-chip bs-lib-shelf-chip"
-            aria-pressed={shelfView.selectedId === row.id ? 'true' : 'false'}
-            title={row.name}
-            aria-label={row.name}
-            onClick={() => {
-              shelfView.select(row.id);
-              setKind('all');
-              setSeriesKey(null);
-            }}
-          >
-            <span className="bs-lib-shelf-chip-t">{row.name}</span>
-          </button>
-        ))}
+        {shelfView.shelves
+          .filter((row) => row.kind !== 'system')
+          .map((row) => {
+            const label = shelfDisplayName(row);
+            return (
+              <button
+                key={row.id}
+                type="button"
+                className="bs-chip bs-lib-shelf-chip"
+                aria-pressed={shelfView.selectedId === row.id ? 'true' : 'false'}
+                title={label}
+                aria-label={label}
+                onClick={() => {
+                  shelfView.select(row.id);
+                  setKind('all');
+                  setSeriesKey(null);
+                }}
+              >
+                <span className="bs-lib-shelf-chip-t">{label}</span>
+              </button>
+            );
+          })}
         <button
           type="button"
           className="bs-chip bs-lib-shelf-add"
@@ -2045,7 +2154,8 @@ export function Library({ ipc, mock, theme, navigate, openMetadata }: LibraryPro
         data-mode={effectiveMode}
         data-density={density}
         data-state={state}
-        data-place={isSmithy && layout === 'full' ? 'aside' : 'home'}
+        data-place={isSmithy ? 'drawer' : 'home'}
+        data-pinned={isSmithy && pinnedDrawer ? '1' : undefined}
       >
         {hintVisible ? (
           <aside className="bs-lib-hint bs-plate" aria-label={t('lib.hint.text')}>

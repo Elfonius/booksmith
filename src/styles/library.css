@@ -1882,6 +1882,215 @@ html[data-style='minimal'] .bs-lib-hint .bs-ic {
   background-image: var(--bs-art-scene-winter);
 }
 
+/* ---------------------------------------------------------------- side drawer + "Also reading"
+   Smithy, all window sizes: right-edge tab opens the drawer; scene + cards overlay the shelf without reflow.
+   Tab slides with the drawer (only tab visible when closed); reduced motion / animations off: no transition.
+   Panel width 218 = 4 + 210 + 4 art px: all blocks (scene frame, cards) share the same 210 width. */
+.bs-drawer {
+  position: fixed;
+  right: 0;
+  top: var(--bs-drawer-top, calc(var(--bs-px) * 56));
+  max-height: calc(100vh - var(--bs-drawer-top, calc(var(--bs-px) * 56)) - var(--bs-px) * 4);
+  z-index: var(--bs-z-panel);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  transform: translateX(calc(var(--bs-px) * 218));
+  transition: transform var(--bs-motion-base) var(--bs-ease-standard);
+}
+
+.bs-drawer[data-open] {
+  transform: none;
+}
+
+html[data-animations='off'] .bs-drawer {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bs-drawer {
+    transition: none;
+  }
+}
+
+.bs-drawer > * {
+  pointer-events: auto;
+}
+
+/* Tab: vertical plaque on the right window edge when closed (in the right gutter strip; shelf never touches it).
+   When open, moves to the top-left corner of the panel header row so it never overlaps cards. Starts below the toolbar
+   (`--bs-drawer-top` measured in Library.tsx) and grows with content; scrolls inside the panel on short windows. */
+.bs-drawer .bs-drawer-tab {
+  flex: none;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--bs-px) * 3);
+  width: calc(var(--bs-px) * 12);
+  min-height: calc(var(--bs-px) * 48);
+  padding: calc(var(--bs-px) * 5) 0;
+  color: var(--bs-color-text);
+}
+
+.bs-drawer[data-open] .bs-drawer-tab {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--bs-px) * 4);
+  top: calc(var(--bs-px) * 4);
+  flex-direction: row;
+  width: auto;
+  min-height: 0;
+  height: calc(var(--bs-px) * 14);
+  padding: 0 calc(var(--bs-px) * 6);
+}
+
+.bs-drawer-tab .bs-svg,
+.bs-drawer-close .bs-svg {
+  flex: none;
+  width: calc(var(--bs-px) * 8);
+  height: calc(var(--bs-px) * 8);
+}
+
+.bs-drawer-lbl {
+  writing-mode: vertical-rl;
+  font: var(--bs-font-weight-medium) var(--bs-font-size-ui-small) / 1 var(--bs-font-ui);
+  white-space: nowrap;
+}
+
+.bs-drawer[data-open] .bs-drawer-lbl {
+  writing-mode: horizontal-tb;
+}
+
+.bs-drawer-panel {
+  align-self: flex-start;
+  flex: none;
+  width: calc(var(--bs-px) * 218);
+  max-height: calc(100vh - var(--bs-drawer-top, calc(var(--bs-px) * 56)) - var(--bs-px) * 4);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 4);
+  padding: 0 calc(var(--bs-px) * 4) calc(var(--bs-px) * 4);
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--bs-color-surface-inset);
+  border: var(--bs-border-width) solid var(--bs-color-border);
+  border-right: 0;
+}
+
+.bs-drawer-panel > :first-child:not(.bs-drawer-bar) {
+  margin-top: calc(var(--bs-px) * 4);
+}
+
+.bs-drawer-bar {
+  flex: none;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  padding: calc(var(--bs-px) * 4) 0 0;
+  background: var(--bs-color-surface-inset);
+}
+
+.bs-drawer .bs-drawer-close {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: calc(var(--bs-px) * 14);
+  height: calc(var(--bs-px) * 14);
+  padding: 0;
+  color: var(--bs-color-text);
+}
+
+/* Empty library + full layout: content shifts left beside the pinned scene panel so nothing overlaps. */
+.bs-lib[data-pinned] .bs-lib-case {
+  margin-right: calc(var(--bs-px) * 218);
+}
+
+/* Right gutter strip for the drawer tab (Smithy): content (band, shelf) is narrower; top bar stays full width. */
+html[data-style='smithy'] .bs-lib {
+  padding-right: calc(var(--bs-px) * 12);
+}
+
+/* "Also reading": up to 3 in-progress books; cover thumbnail, title, mini bar, page · percent. */
+.bs-lib-also {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 3);
+}
+
+.bs-la-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 2);
+}
+
+.bs-la-link {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bs-px) * 5);
+  min-width: 0;
+  padding: calc(var(--bs-px) * 2);
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+  cursor: default;
+}
+
+.bs-la-link:hover {
+  background: var(--bs-color-state-hover);
+}
+
+.bs-la-link:focus-visible {
+  box-shadow: var(--bs-focus-ring);
+}
+
+.bs-la-cover {
+  flex: none;
+  width: calc(var(--bs-px) * 16);
+  height: calc(var(--bs-px) * 22);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  box-shadow: 0 0 0 var(--bs-border-width) var(--bs-color-shadow);
+  image-rendering: pixelated;
+}
+
+.bs-la-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bs-px) * 2);
+}
+
+.bs-la-title {
+  font: var(--bs-font-weight-semibold) var(--bs-font-size-ui) / var(--bs-line-height-tight)
+    var(--bs-font-reading);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.bs-la-meta {
+  color: var(--bs-color-text-secondary);
+  font-size: var(--bs-font-size-ui-small);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shelf scale (Smithy; written by Library.tsx `shelfDevicePx`): `--bs-px` scales in whole device pixels on the shelf scroller,
+   while the outer frame inset stays at the base pixel size. */
+html[data-style='smithy'] .bs-lib-scroll[data-scale] {
+  inset: calc(var(--bs-px-base) * 7);
+}
+
 /* ---------------------------------------------------------------- narrow layouts: info cards as a horizontal strip (Smithy) */
 .bs-lib-home {
   flex: none;
@@ -2423,7 +2632,7 @@ html[data-style='minimal'] .bs-lib[data-mode='list'] .bs-bk {
 }
 
 html[data-style='minimal'] .bs-lib[data-mode='list'] .bs-bk-link {
-  padding-right: calc(var(--bs-px) * 16);
+  padding-right: calc(var(--bs-px) * 12);
 }
 
 html[data-style='minimal'] .bs-lib[data-mode='list'] .bs-bk-title {

@@ -16,14 +16,13 @@ function TopbarTarget() {
   return <div ref={setTopbar} />;
 }
 
-/** Shell slots: the diorama is rendered via a portal into the `bs-aside` column (like AppShell). */
+/** Shell slots: top bar and sidebar extra (like AppShell). */
 function ShellSlots() {
-  const { setTopbar, setAside, setSidebar } = useSlotTargets();
+  const { setTopbar, setSidebar } = useSlotTargets();
   return (
     <>
       <div ref={setTopbar} />
       <div ref={setSidebar} />
-      <aside className="bs-aside" ref={setAside} />
     </>
   );
 }
@@ -596,32 +595,41 @@ describe('Library — boş kütüphane sanatı (US3)', () => {
     );
   }
 
-  it('empty_state_renders_diorama_in_side_column_only_in_full_layout', async () => {
-    setViewport(1920, 1080); // 960x540 art pixels: full layout
+  it('empty_state_shows_the_framed_diorama_pinned_at_full_layout_and_in_the_closed_drawer_when_narrow', async () => {
+    setViewport(1920, 1080);
     const full = renderEmptyLibrary('smithy-night');
     const diorama = await waitFor(() => {
       const node = full.container.querySelector('.bs-lib-diorama');
       expect(node).not.toBeNull();
       return node as HTMLElement;
     });
-    // In the right column: the diorama is portaled into the shell's `aside.bs-aside` slot.
-    expect(full.container.querySelector('aside.bs-aside .bs-lib-diorama')).toBe(diorama);
+    // Empty library at full layout: scene stays pinned on the right (open drawer, no tab/Close), framed.
+    const panel = full.container.querySelector('aside.bs-drawer-panel') as HTMLElement;
+    expect(panel.contains(diorama)).toBe(true);
+    expect(diorama.closest('.bs-ws-frame.bs-frame')).not.toBeNull();
+    expect(panel.hasAttribute('inert')).toBe(false);
+    expect(full.container.querySelector('.bs-drawer')?.getAttribute('data-open')).toBe('1');
+    expect(full.container.querySelector('.bs-drawer-tab')).toBeNull();
     expect(diorama.getAttribute('data-empty')).toBe('1');
     expect(diorama.getAttribute('role')).toBe('img');
 
     const scene = diorama.querySelector('.bs-lib-scene') as HTMLElement;
     expect(scene.getAttribute('data-scene')).toBe('empty');
-    // Art marks (matrix art-visible/art-squash, step 60): declared size = source scene.
+    // Art marks: declared size = source scene.
     expect(scene.getAttribute('data-art-scene')).toBe('empty');
     expect(scene.getAttribute('data-art-size')).toBe('384x256');
     expect(scene.getAttribute('data-art-focus')).toMatch(/^\d(\.\d+)?,\d(\.\d+)?$/);
     expect(scene.hasAttribute('data-art-window')).toBe(false);
     full.unmount();
 
-    setViewport(800, 600); // 400x300 art pixels: narrow layout
+    setViewport(800, 600); // narrow layout: scene inside closed drawer, opened by tab
     const narrow = renderEmptyLibrary('smithy-night');
     expect((await narrow.findAllByText('Your library is empty')).length).toBeGreaterThan(0);
-    expect(narrow.container.querySelector('.bs-lib-diorama')).toBeNull();
+    expect(narrow.container.querySelector('aside.bs-drawer-panel .bs-lib-diorama')).not.toBeNull();
+    expect(narrow.container.querySelector('aside.bs-drawer-panel')?.hasAttribute('inert')).toBe(
+      true,
+    );
+    expect(narrow.container.querySelector('.bs-drawer-tab')).not.toBeNull();
   });
 
   it('empty_state_has_a_cat_a_drop_zone_and_no_forge_strip', async () => {
@@ -1074,7 +1082,7 @@ describe('Library: Devam et kartı (gerçek mod, ADR-047)', () => {
     expect(container.querySelector('.bs-lr-meta')?.textContent).toBe('40% read');
   });
 
-  it('is_placed_in_the_side_column_in_the_wide_smithy_layout', async () => {
+  it('keeps_the_resume_card_as_the_main_column_band_in_smithy_and_not_in_the_drawer', async () => {
     setViewport(1920, 1080);
     const ipc = fakeIpc({ library_books: async () => ({ items: [READING], total: 1 }) });
     const view = render(
@@ -1086,7 +1094,8 @@ describe('Library: Devam et kartı (gerçek mod, ADR-047)', () => {
       </ToastProvider>,
     );
     await view.findAllByText('Yarım Kalan');
-    expect(view.container.querySelector('aside.bs-aside .bs-lib-resume')).not.toBeNull();
+    expect(view.container.querySelector('.bs-lib-home .bs-lib-resume')).not.toBeNull();
+    expect(view.container.querySelector('aside.bs-drawer-panel .bs-lib-resume')).toBeNull();
   });
 });
 
@@ -1253,7 +1262,8 @@ describe('Library: ilk kitap ipucu şeridi (ADR-047)', () => {
       done,
     );
     await first.findAllByText(BOOK.title);
-    await waitFor(() => expect(done.calls.setting_get).toBe(1));
+    // Two settings are read: first-book hint and side drawer state.
+    await waitFor(() => expect(done.calls.setting_get).toBe(2));
     expect(first.container.querySelector('.bs-lib-hint')).toBeNull();
     first.unmount();
 
@@ -1267,7 +1277,7 @@ describe('Library: ilk kitap ipucu şeridi (ADR-047)', () => {
       failing,
     );
     await second.findAllByText(BOOK.title);
-    await waitFor(() => expect(failing.calls.setting_get).toBe(1));
+    await waitFor(() => expect(failing.calls.setting_get).toBe(2));
     expect(second.container.querySelector('.bs-lib-hint')).toBeNull();
   });
 
@@ -1571,10 +1581,12 @@ describe('Library: bilgi bandı politikası (denetim A2)', () => {
 
   it('draws_no_band_until_the_hint_setting_is_known_so_the_shelf_does_not_jump', async () => {
     setViewport(1280, 720);
-    let release: (value: null) => void = () => undefined;
+    // setting_get is called for two keys (hint + side drawer): wait until all resolve.
+    const pending: Array<(value: null) => void> = [];
+    const release = (value: null): void => pending.forEach((resolve) => resolve(value));
     const ipc = fakeIpc({
       library_books: async () => ({ items: [READING_NOW], total: 1 }),
-      setting_get: () => new Promise((resolve) => (release = resolve)),
+      setting_get: () => new Promise((resolve) => pending.push(resolve)),
       workshop_state: async () => ({
         enabled: true,
         greeting: 'welcome',
@@ -1597,14 +1609,18 @@ describe('Library: bilgi bandı politikası (denetim A2)', () => {
     await waitFor(() => expect(bandsIn(container)).toEqual(['.bs-lib-hint']));
   });
 
-  it('wide_smithy_keeps_the_resume_card_in_the_side_column_and_frees_the_band_for_the_plaque', async () => {
+  it('wide_smithy_shows_the_resume_strip_as_the_single_band_like_the_laptop', async () => {
     setViewport(1920, 1080);
     const ipc = bandIpc([READING_NOW], true);
     const { container, findAllByText } = renderBand(ipc, 'smithy-night');
     await findAllByText('Yarım Kalan');
-    await waitFor(() => expect(container.querySelector('.bs-wk-today')).not.toBeNull());
-    expect(container.querySelector('aside.bs-aside .bs-lib-resume')).not.toBeNull();
-    expect(bandsIn(container)).toEqual(['.bs-wk-today']);
+    await waitFor(() => expect(ipc.calls.workshop_state).toBe(1));
+    await waitFor(() =>
+      expect(container.querySelector('.bs-lib-home .bs-lib-resume')).not.toBeNull(),
+    );
+    expect(container.querySelector('.bs-lib-home .bs-lib-resume')).not.toBeNull();
+    expect(container.querySelector('aside.bs-drawer-panel .bs-lib-resume')).toBeNull();
+    expect(bandsIn(container)).toEqual(['.bs-lib-home']);
   });
 
   it('minimal_theme_uses_the_same_single_band_rule', async () => {
@@ -1641,5 +1657,137 @@ describe('Library: bilgi bandı politikası (denetim A2)', () => {
     // The warning badge is on the cover, the status in the card's accessible name; the second warning in the credits is hidden with CSS only.
     expect(card.querySelector('.bs-bk-cover .bs-bk-warn')).not.toBeNull();
     expect(getByRole('link', { name: /File not found/ })).toBeTruthy();
+  });
+});
+
+/** Side drawer (Smithy, all window sizes): "Also reading" list, tab, focus, Esc and persistence. */
+describe('Library: side drawer and Also reading', () => {
+  const reading = (id: string, day: number, progress: number): BookSummary => ({
+    ...BOOK,
+    id,
+    title: `Okuma ${id}`,
+    page_count: 100,
+    current_page: Math.round(progress * 100),
+    progress,
+    last_opened_at: `2026-11-${String(day).padStart(2, '0')}T10:00:00Z`,
+  });
+
+  function renderDrawer(
+    items: BookSummary[],
+    extra: Parameters<typeof fakeIpc>[0] = {},
+    theme: AppTheme = 'smithy-night',
+  ) {
+    setViewport(1536, 864);
+    const navigate = vi.fn();
+    const ipc = fakeIpc({
+      library_books: async () => ({ items, total: items.length }),
+      // Hint strip already dismissed: main column shows the resume band; drawer setting absent = closed.
+      setting_get: async ({ key }) =>
+        key === 'library.hint.done' ? { key, value_json: 'true', updated_at: 'x' } : null,
+      setting_set: async ({ key, valueJson }) => ({
+        key,
+        value_json: valueJson,
+        updated_at: 'x',
+      }),
+      ...extra,
+    });
+    const view = render(
+      <ToastProvider>
+        <SlotProvider>
+          <ShellSlots />
+          <Library ipc={ipc} mock={false} theme={theme} navigate={navigate} />
+        </SlotProvider>
+      </ToastProvider>,
+    );
+    return { ...view, ipc, navigate };
+  }
+
+  it('lists_the_other_unfinished_books_under_the_main_card_and_opens_one_on_click', async () => {
+    const { container, findAllByText, navigate } = renderDrawer([
+      reading('a', 20, 0.5),
+      reading('b', 18, 0.2),
+      reading('c', 16, 0.7),
+      reading('d', 14, 0.1),
+      reading('e', 12, 0.1),
+    ]);
+    await findAllByText('Okuma a');
+    const panel = container.querySelector('aside.bs-drawer-panel') as HTMLElement;
+    // "Continue reading" stays as a band in the main view; the drawer holds only the scene + Also reading.
+    expect(container.querySelector('.bs-lib-home .bs-lr-title')?.textContent).toBe('Okuma a');
+    expect(panel.querySelector('.bs-lib-resume')).toBeNull();
+    const titles = [...panel.querySelectorAll('.bs-lib-also .bs-la-title')].map(
+      (node) => node.textContent,
+    );
+    expect(titles).toEqual(['Okuma b', 'Okuma c', 'Okuma d']);
+    fireEvent.click(within(panel).getByRole('link', { name: /Continue Okuma c/ }));
+    expect(navigate).toHaveBeenCalledWith('reader', { book: 'c', mock: null });
+  });
+
+  it('hides_the_section_when_no_other_book_is_in_progress', async () => {
+    const { container, findAllByText } = renderDrawer([reading('a', 20, 0.5)]);
+    await findAllByText('Okuma a');
+    expect(container.querySelector('.bs-lib-home .bs-lr-title')).not.toBeNull();
+    expect(container.querySelector('.bs-lib-also')).toBeNull();
+  });
+
+  it('is_closed_by_default_with_the_panel_inert_and_the_tab_collapsed', async () => {
+    const { container, findAllByText, getByRole } = renderDrawer([reading('a', 20, 0.5)]);
+    await findAllByText('Okuma a');
+    const tab = getByRole('button', { name: 'Open side panel' });
+    expect(tab.getAttribute('aria-expanded')).toBe('false');
+    expect(tab.getAttribute('aria-controls')).toBe('bs-drawer-panel');
+    const panel = container.querySelector('#bs-drawer-panel') as HTMLElement;
+    expect(panel.tagName).toBe('ASIDE');
+    expect(panel.hasAttribute('inert')).toBe(true);
+    expect(container.querySelector('.bs-drawer')?.getAttribute('data-open')).toBeNull();
+  });
+
+  it('opens_moves_focus_into_the_panel_saves_the_setting_and_returns_focus_on_close', async () => {
+    const { container, findAllByText, getByRole, ipc } = renderDrawer([reading('a', 20, 0.5)]);
+    await findAllByText('Okuma a');
+    const tab = getByRole('button', { name: 'Open side panel' });
+    fireEvent.click(tab);
+    const panel = container.querySelector('#bs-drawer-panel') as HTMLElement;
+    await waitFor(() => expect(panel.hasAttribute('inert')).toBe(false));
+    expect(container.querySelector('.bs-drawer')?.getAttribute('data-open')).toBe('1');
+    expect(tab.getAttribute('aria-expanded')).toBe('true');
+    expect(tab.getAttribute('aria-label')).toBe('Close side panel');
+    await waitFor(() => expect(document.activeElement).toBe(within(panel).getByRole('button')));
+    await waitFor(() => expect(ipc.calls.setting_set).toBe(1));
+
+    fireEvent.click(within(panel).getByRole('button', { name: 'Close side panel' }));
+    await waitFor(() => expect(panel.hasAttribute('inert')).toBe(true));
+    expect(document.activeElement).toBe(tab);
+    await waitFor(() => expect(ipc.calls.setting_set).toBe(2));
+  });
+
+  it('esc_closes_the_open_drawer_and_returns_focus_to_the_tab', async () => {
+    const { container, findAllByText, getByRole } = renderDrawer([reading('a', 20, 0.5)]);
+    await findAllByText('Okuma a');
+    const tab = getByRole('button', { name: 'Open side panel' });
+    fireEvent.click(tab);
+    const panel = container.querySelector('#bs-drawer-panel') as HTMLElement;
+    await waitFor(() => expect(panel.hasAttribute('inert')).toBe(false));
+    fireEvent.keyDown(panel, { key: 'Escape' });
+    await waitFor(() => expect(panel.hasAttribute('inert')).toBe(true));
+    expect(document.activeElement).toBe(tab);
+  });
+
+  it('restores_the_open_state_from_the_saved_setting_without_stealing_focus', async () => {
+    const { container, findAllByText, findByRole } = renderDrawer([reading('a', 20, 0.5)], {
+      setting_get: async ({ key }) =>
+        key === 'library.drawer.open' ? { key, value_json: 'true', updated_at: 'x' } : null,
+    });
+    await findAllByText('Okuma a');
+    expect(await findByRole('button', { name: 'Close side panel', expanded: true })).toBeTruthy();
+    const panel = container.querySelector('#bs-drawer-panel') as HTMLElement;
+    await waitFor(() => expect(panel.hasAttribute('inert')).toBe(false));
+    expect(panel.contains(document.activeElement)).toBe(false);
+  });
+
+  it('is_not_drawn_in_the_minimal_theme', async () => {
+    const { findAllByText, container } = renderDrawer([reading('a', 20, 0.5)], {}, 'minimal-light');
+    await findAllByText('Okuma a');
+    expect(container.querySelector('.bs-drawer')).toBeNull();
   });
 });

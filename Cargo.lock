@@ -328,7 +328,7 @@ dependencies = [
 
 [[package]]
 name = "booksmith-adapters"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "booksmith-core",
  "crc32fast",
@@ -340,7 +340,7 @@ dependencies = [
 
 [[package]]
 name = "booksmith-ai"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "apple-native-keyring-store",
  "booksmith-core",
@@ -362,7 +362,7 @@ dependencies = [
 
 [[package]]
 name = "booksmith-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -374,7 +374,7 @@ dependencies = [
 
 [[package]]
 name = "booksmith-import"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "booksmith-core",
  "booksmith-store",
@@ -387,7 +387,7 @@ dependencies = [
 
 [[package]]
 name = "booksmith-store"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "booksmith-core",
  "booksmith-import",
@@ -400,7 +400,7 @@ dependencies = [
 
 [[package]]
 name = "booksmith-tauri"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "booksmith-adapters",
  "booksmith-ai",
