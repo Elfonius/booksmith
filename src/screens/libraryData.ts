@@ -90,7 +90,10 @@ export interface LibraryBook {
   quickHash: string;
 }
 
-/** Cover pool: the prototype's 24 covers + 8 spares + 7 new + 16 leather-bound smithy covers. */
+/**
+ * Cover pool: the prototype's 24 covers + 8 spares + 7 new + 16 leather-bound smithy covers
+ * + 16 article + 8 comic + 8 scenic covers (Codex 4x2 sheets, 2026-11-28).
+ */
 export const COVER_POOL = [
   'classicA-1',
   'classicA-2',
@@ -147,6 +150,38 @@ export const COVER_POOL = [
   'smithy-14',
   'smithy-15',
   'smithy-16',
+  'article-1',
+  'article-2',
+  'article-3',
+  'article-4',
+  'article-5',
+  'article-6',
+  'article-7',
+  'article-8',
+  'article-9',
+  'article-10',
+  'article-11',
+  'article-12',
+  'article-13',
+  'article-14',
+  'article-15',
+  'article-16',
+  'graphic-10',
+  'graphic-11',
+  'graphic-12',
+  'graphic-13',
+  'graphic-14',
+  'graphic-15',
+  'graphic-16',
+  'graphic-17',
+  'scenic-13',
+  'scenic-14',
+  'scenic-15',
+  'scenic-16',
+  'scenic-17',
+  'scenic-18',
+  'scenic-19',
+  'scenic-20',
 ] as const;
 
 /** FNV-1a 32-bit: seed → cover (prototype `BS.hash`). */
@@ -159,12 +194,31 @@ export function hashOf(value: string): number {
   return hash >>> 0;
 }
 
-/** Comic pool (cbz/cbr): the "graphic" family (including spares) and the comic cover. */
+/** Comic pool (cbz/cbr): the "graphic" family (including spares and the 8 new covers). */
 const COMIC_COVER_POOL: readonly string[] = COVER_POOL.filter((name) =>
   name.replace(/^spare\//, '').startsWith('graphic-'),
 );
-/** Text and article pool (txt/md): essay booklet and parchment. */
-const TEXT_COVER_POOL: readonly string[] = ['classicA-9', 'classicA-10'];
+/** Text and article pool (txt/md): essay booklet, parchment and the 16 article covers. */
+const TEXT_COVER_POOL: readonly string[] = [
+  'classicA-9',
+  'classicA-10',
+  'article-1',
+  'article-2',
+  'article-3',
+  'article-4',
+  'article-5',
+  'article-6',
+  'article-7',
+  'article-8',
+  'article-9',
+  'article-10',
+  'article-11',
+  'article-12',
+  'article-13',
+  'article-14',
+  'article-15',
+  'article-16',
+];
 /** Book pool (pdf/epub and unknown format): the remaining covers. */
 const BOOK_COVER_POOL: readonly string[] = COVER_POOL.filter(
   (name) => !COMIC_COVER_POOL.includes(name) && !TEXT_COVER_POOL.includes(name),

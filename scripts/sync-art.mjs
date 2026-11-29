@@ -18,7 +18,8 @@
  *    file `north-star/reader-art.css` -> `src/styles/reader-art.css`. The old 12x12
  *    `currentColor` mask family was dropped.
  *  - Covers: the 24 text-free covers the prototype uses + the 8 spare covers under `covers/spare/`
- *    (files are not moved; the source path is kept).
+ *    (files are not moved; the source path is kept) + the 2026-11-28 Codex sheets:
+ *    16 article, 8 comic and 8 scenic covers.
  *  - Scenes: diorama + empty library + reader strip, night and day.
  *  - Minimal Workshop item line icons: `art-v2/common/mono/mono-<item>.{svg,png}`, 10 items.
  *  - The Apprentice mascot: `art-v2/mascot/mascot-<pose>.png` (6 poses).
@@ -97,8 +98,29 @@ const NEW_COVERS = [
  */
 const SMITHY_COVERS = Array.from({ length: 16 }, (_, index) => `covers/smithy-${index + 1}.png`);
 
-/** The product's cover pool: the existing 24 + spare 8 + new 7 + Smithy 16; the target path is the source-relative path. */
-const COVER_POOL = [...COVERS, ...SPARE_COVERS, ...NEW_COVERS, ...SMITHY_COVERS];
+/**
+ * The 2026-11-28 Codex sheets (4x2, gray background) reduced with the same pipeline to
+ * 40x60, 28 colors, no dither: two article sheets, one comic sheet and one book sheet.
+ * On the book sheet the drawn frame was cropped away; the app adds its own leather/brass
+ * cover skin. Numbering continues from the largest existing file, so there is no collision.
+ */
+const ARTICLE_COVERS = Array.from({ length: 16 }, (_, index) => `covers/article-${index + 1}.png`);
+const COMIC_COVERS = Array.from({ length: 8 }, (_, index) => `covers/graphic-${index + 10}.png`);
+const SCENIC_COVERS = Array.from({ length: 8 }, (_, index) => `covers/scenic-${index + 13}.png`);
+
+/**
+ * The product's cover pool: the existing 24 + spare 8 + new 7 + Smithy 16 + 16 article
+ * + 8 comic + 8 scenic; the target path is the source-relative path.
+ */
+const COVER_POOL = [
+  ...COVERS,
+  ...SPARE_COVERS,
+  ...NEW_COVERS,
+  ...SMITHY_COVERS,
+  ...ARTICLE_COVERS,
+  ...COMIC_COVERS,
+  ...SCENIC_COVERS,
+];
 
 /** Empty-state scenes (80x80, transparent): Notes, Bookmarks, Collections, Statistics. */
 const EMPTY_SPRITES = [

@@ -27,6 +27,7 @@ Codex-generated sheets, masked from the flat background, downsampled (weighted b
 ### Covers
 - `covers/scenic-*`, `graphic-*`, `classicA-*`, `classicB-*`: 40x60, 28 colours, from Codex 4x2 cover sheets cut into cells and reduced with box downsampling and median-cut quantization. Cover pools: scenic and classic for books, graphic for comics, classic for text files.
 - `covers/smithy-1..16.png`: 40x60, 28 colours, transparent corners, 1 px dark outline. From two Codex 4x2 contact sheets (A = 1-8, B = 9-16). Flat front covers, no text, no spine or brass corners; a runtime `cover-skin` overlay adds those.
+- New sets article-1..16, graphic-10..17, scenic-13..20 reduced from Codex 4x2 sheets with the same pipeline.
 - `{day,night}/cover-skin.png`: 40x60 transparent leather overlay (spine, brass corner guards, embossed lines, thin inner frame); 8 colours, binary alpha. Hand-designed rule-based grid (`tools/cover-skin.mjs`, `tools/build-cover-skin.mjs`).
 
 ### Empty states and animation strips (`common/empty`, `common/anim`)

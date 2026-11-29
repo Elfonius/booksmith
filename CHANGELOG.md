@@ -6,6 +6,12 @@ All notable changes to BookSmith are recorded here. The format follows [Keep a C
 
 Nothing yet.
 
+## [0.1.2] - 2026-11-29
+
+### Added
+
+- 32 new pixel-art cover designs: 16 for articles (TXT/MD), 8 for comics, 8 for books, so covers repeat far less often.
+
 ## [0.1.1] - 2026-11-28
 
 ### Added
@@ -69,6 +75,7 @@ First public preview (early preview). Expect rough edges; the builds are unsigne
 - No auto-update; install newer builds manually.
 - License: Business Source License 1.1 (source-available); each version becomes Apache-2.0 on its change date. See `LICENSE`.
 
-[Unreleased]: https://github.com/Elfonius/booksmith/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/Elfonius/booksmith/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/Elfonius/booksmith/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/Elfonius/booksmith/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Elfonius/booksmith/releases/tag/v0.1.0

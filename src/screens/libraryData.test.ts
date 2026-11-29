@@ -128,19 +128,41 @@ describe('kapak seçimi (P2.1)', () => {
   });
 
   it('cover_follows_the_format_pool_and_is_stable', () => {
-    const comic = new Set(Array.from({ length: 500 }, (_, index) => coverFor(`c-${index}`, 'cbz')));
-    for (const cover of comic) expect(cover).toMatch(/\/(spare\/)?graphic-\d\.png$/);
-    expect(comic.size).toBe(9);
+    const comic = new Set(Array.from({ length: 800 }, (_, index) => coverFor(`c-${index}`, 'cbz')));
+    for (const cover of comic) expect(cover).toMatch(/\/(spare\/)?graphic-\d+\.png$/);
+    expect(comic.size).toBe(17);
     expect(comic.has('/art/covers/graphic-9.png')).toBe(true);
-    const text = new Set(Array.from({ length: 200 }, (_, index) => coverFor(`t-${index}`, 'text')));
-    expect([...text].sort()).toEqual(['/art/covers/classicA-10.png', '/art/covers/classicA-9.png']);
+    expect(comic.has('/art/covers/graphic-17.png')).toBe(true);
+    const text = new Set(Array.from({ length: 400 }, (_, index) => coverFor(`t-${index}`, 'text')));
+    expect([...text].sort()).toEqual([
+      '/art/covers/article-1.png',
+      '/art/covers/article-10.png',
+      '/art/covers/article-11.png',
+      '/art/covers/article-12.png',
+      '/art/covers/article-13.png',
+      '/art/covers/article-14.png',
+      '/art/covers/article-15.png',
+      '/art/covers/article-16.png',
+      '/art/covers/article-2.png',
+      '/art/covers/article-3.png',
+      '/art/covers/article-4.png',
+      '/art/covers/article-5.png',
+      '/art/covers/article-6.png',
+      '/art/covers/article-7.png',
+      '/art/covers/article-8.png',
+      '/art/covers/article-9.png',
+      '/art/covers/classicA-10.png',
+      '/art/covers/classicA-9.png',
+    ]);
     for (const format of ['pdf', 'epub']) {
       const book = new Set(
-        Array.from({ length: 500 }, (_, index) => coverFor(`b-${index}`, format)),
+        Array.from({ length: 2000 }, (_, index) => coverFor(`b-${index}`, format)),
       );
-      expect(book.has('/art/covers/graphic-9.png')).toBe(false);
+      expect(book.has('/art/covers/graphic-17.png')).toBe(false);
+      expect(book.has('/art/covers/article-1.png')).toBe(false);
       expect(book.has('/art/covers/classicA-9.png')).toBe(false);
       expect(book.has('/art/covers/scenic-9.png')).toBe(true);
+      expect(book.has('/art/covers/scenic-20.png')).toBe(true);
     }
     expect(coverFor('book-42', 'epub')).toBe(coverFor('book-42', 'epub'));
   });
@@ -180,7 +202,7 @@ describe('kapak seçimi (P2.1)', () => {
   });
 
   it('cover_pool_includes_the_8_spare_covers', () => {
-    expect(COVER_POOL).toHaveLength(55);
+    expect(COVER_POOL).toHaveLength(87);
     for (const name of [
       'spare/classicB-8',
       'spare/graphic-6',
@@ -193,6 +215,19 @@ describe('kapak seçimi (P2.1)', () => {
     ]) {
       expect(COVER_POOL).toContain(name);
     }
+  });
+
+  it('cover_pool_includes_the_32_new_codex_covers_without_duplicates', () => {
+    for (let index = 1; index <= 16; index += 1) {
+      expect(COVER_POOL).toContain(`article-${index}`);
+    }
+    for (let index = 10; index <= 17; index += 1) {
+      expect(COVER_POOL).toContain(`graphic-${index}`);
+    }
+    for (let index = 13; index <= 20; index += 1) {
+      expect(COVER_POOL).toContain(`scenic-${index}`);
+    }
+    expect(new Set(COVER_POOL).size).toBe(COVER_POOL.length);
   });
 
   it('mock_cards_use_distinct_covers_from_the_pool', () => {
