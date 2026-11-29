@@ -40,8 +40,8 @@ const DEFAULT_ROOT = join(REPO_ROOT, 'src');
 const DEFAULT_ALLOW = join(REPO_ROOT, 'scripts', 'product-token-allow.json');
 const DEFAULT_REASON = 'unreviewed (B8.8/B8.9)';
 const DEFAULT_DESCRIPTION =
-  'B0.10 ratchet tabanı (ürün src/). Her girdi: dosya + kural + mevcut sayı + gerekçe. Sayı artarsa ' +
-  'denetim başarısız olur; azalırsa girdi güncellenmelidir (node scripts/check-product-tokens.mjs --update-baseline).';
+  'Ratchet baseline for product src/. Each entry: file + rule + current count + reason. The check fails if a count ' +
+  'grows; when it shrinks, update the entry (node scripts/check-product-tokens.mjs --update-baseline).';
 
 export const RULES = [
   'color-literal',

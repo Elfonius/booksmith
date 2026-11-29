@@ -1,11 +1,23 @@
 {
-  "description": "B0.10 ratchet tabanı (ürün src/). Her girdi: dosya + kural + mevcut sayı + gerekçe. Sayı artarsa denetim başarısız olur; azalırsa girdi güncellenmelidir (node scripts/check-product-tokens.mjs --update-baseline).",
+  "description": "Ratchet baseline for product src/. Each entry: file + rule + current count + reason. The check fails if a count grows; when it shrinks, update the entry (node scripts/check-product-tokens.mjs --update-baseline).",
   "entries": [
     {
       "file": "src/readers/pdf/text-layer.css",
       "rule": "font-literal",
       "count": 1,
       "reason": "unreviewed (B8.8/B8.9): font-size pdf.js çalışma zamanı değişkenlerinden (--text-scale-factor, --font-height) türüyor; sabit aile/boyut değeri değil"
+    },
+    {
+      "file": "src/readers/comic/diagnostics.ts",
+      "rule": "embedded-text",
+      "count": 1,
+      "reason": "Developer diagnostics text copied by Copy diagnostics; intentionally English, not UI copy."
+    },
+    {
+      "file": "src/screens/diagReport.ts",
+      "rule": "embedded-text",
+      "count": 3,
+      "reason": "Developer diagnostics text copied by Copy diagnostics; intentionally English, not UI copy."
     },
     {
       "file": "src/screens/libraryData.ts",
