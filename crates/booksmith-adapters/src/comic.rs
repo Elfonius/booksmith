@@ -73,6 +73,12 @@ impl ComicSource {
         }
     }
 
+    /// Is this a solid RAR? Page access is then proportional to distance from the archive start
+    /// (used for diagnostics).
+    pub fn is_solid_rar(&self) -> bool {
+        matches!(self, Self::Cbr(source) if source.is_solid())
+    }
+
     /// Reads the image of the 0-based page.
     pub fn read_page(&self, page: usize) -> Result<PageImage, AdapterError> {
         match self {

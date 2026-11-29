@@ -45,9 +45,11 @@ describe('format dispatch', () => {
     const engine = { kind: 'comic' };
     comicOpen.openComic.mockReturnValue(engine);
     const call = vi.fn().mockResolvedValue(info);
-    await expect(openReaderEngine({ id: 'c1', format: 'cbz' }, { call })).resolves.toBe(engine);
+    await expect(openReaderEngine({ id: 'c1', format: 'cbz' }, { call })).resolves.toMatchObject(
+      engine,
+    );
     expect(call).toHaveBeenCalledWith('comic_info', { bookId: 'c1' });
-    expect(comicOpen.openComic).toHaveBeenCalledWith('c1', info);
+    expect(comicOpen.openComic).toHaveBeenCalledWith('c1', info, undefined, expect.any(Object));
   });
 
   it('opens a CBR with the same comic engine and the same comic_info call', async () => {
@@ -55,9 +57,11 @@ describe('format dispatch', () => {
     const engine = { kind: 'comic' };
     comicOpen.openComic.mockReturnValue(engine);
     const call = vi.fn().mockResolvedValue(info);
-    await expect(openReaderEngine({ id: 'r1', format: 'cbr' }, { call })).resolves.toBe(engine);
+    await expect(openReaderEngine({ id: 'r1', format: 'cbr' }, { call })).resolves.toMatchObject(
+      engine,
+    );
     expect(call).toHaveBeenCalledWith('comic_info', { bookId: 'r1' });
-    expect(comicOpen.openComic).toHaveBeenCalledWith('r1', info);
+    expect(comicOpen.openComic).toHaveBeenCalledWith('r1', info, undefined, expect.any(Object));
   });
 
   it('a DOCX is a text-format book: it opens through the text engine in Markdown mode', async () => {

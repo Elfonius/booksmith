@@ -13,10 +13,10 @@
  *
  * Memory and cancellation:
  * - Before decoding the image the size is read from the header; above `MAX_SOURCE_PIXELS` it is
- *   rejected with `image-too-large`. An image above `MAX_FULL_DECODE_PIXELS` is decoded
- *   to the target size (`resizeWidth/Height`); below it is fully decoded (so EXIF orientation and the real
- *   size stay correct), scaled to the screen-sized canvas and immediately
- *   `close()`d. The canvas pixel cap is `MAX_CANVAS_PIXELS`.
+ *   rejected with `image-too-large`. A page is decoded at the display size (the canvas backing size,
+ *   with the long edge capped at `MAX_DECODE_EDGE`); when the natural image already fits, it is
+ *   fully decoded so EXIF orientation and the real size stay correct. The result is scaled to the
+ *   screen-sized canvas and immediately `close()`d. The canvas pixel cap is `MAX_CANVAS_PIXELS`.
  * - Drawing is cancelled with an `AbortSignal`: the fetch is cut, the decoded
  *   image is released, nothing is added to the host.
  * - A small byte cache (≤ 6 pages, ≤ 32 MiB) protects zoom redraws and thumbnail/page collisions
@@ -61,6 +61,17 @@ export const POINTS_PER_PIXEL = 0.75;
 export const MAX_SOURCE_PIXELS = 150_000_000;
 /** An image above this pixel count is decoded to the target size; below it is fully decoded (≈ 25 MP). */
 export const MAX_FULL_DECODE_PIXELS = 25_000_000;
+/**
+ * A thumbnail above this pixel count is decoded at the target size instead of fully: a dozen live
+ * thumbnails at 4-25 MP would otherwise mean hundreds of MB of RGBA bitmaps.
+ */
+export const THUMBNAIL_FULL_DECODE_PIXELS = 2_000_000;
+/**
+ * A page image is never decoded larger than the screen needs: the target is the canvas (screen x
+ * DPR) size, and its long edge is capped here, so the bitmap sent to the GPU and kept in memory does
+ * not depend on the page's full resolution.
+ */
+export const MAX_DECODE_EDGE = 4096;
 /** Byte cache limits. */
 export const PAGE_CACHE_MAX_ENTRIES = 6;
 export const PAGE_CACHE_MAX_BYTES = 32 * 1024 * 1024;
@@ -224,6 +235,40 @@ function validatePageCount(count: number): number {
 }
 
 /**
+ * Decode target for the page image: only shrinks (the canvas backing size), with the long edge
+ * capped at `MAX_DECODE_EDGE`. Returns `null` (full decode) when the natural size already fits.
+ */
+export function decodeTargetFor(
+  natural: { width: number; height: number },
+  backing: { width: number; height: number },
+): { width: number; height: number } | null {
+  let width = Math.min(backing.width, natural.width);
+  let height = Math.min(backing.height, natural.height);
+  const longEdge = Math.max(width, height);
+  if (longEdge > MAX_DECODE_EDGE) {
+    const factor = MAX_DECODE_EDGE / longEdge;
+    width = Math.max(1, Math.floor(width * factor));
+    height = Math.max(1, Math.floor(height * factor));
+  }
+  if (width >= natural.width && height >= natural.height) return null;
+  return { width: Math.max(1, width), height: Math.max(1, height) };
+}
+
+/** Page load measurement (for the diagnostic log; no paths or titles). */
+export interface PageMetrics {
+  page: number;
+  bytes: number;
+  width: number;
+  height: number;
+  decodeMs: number;
+}
+
+/** Optional observers (diagnostics); they do not change engine behavior. */
+export interface ComicEngineHooks {
+  onPageMetrics?(metrics: PageMetrics): void;
+}
+
+/**
  * Opens a CBZ. `info` is the Rust `comic_info` response (the caller does the IPC; the engine knows
  * nothing about IPC). Page images come via `bsasset`.
  */
@@ -231,6 +276,7 @@ export function openComic(
   bookId: string,
   info: ComicOpenInfo,
   deps: ComicEngineDeps = DEFAULT_DEPS,
+  hooks: ComicEngineHooks = {},
 ): OpenedComic {
   const base = bsassetUrl(bookId);
   const pageCount = validatePageCount(info.page_count);
@@ -265,12 +311,13 @@ export function openComic(
   const decodePage = async (
     page: PageBytes,
     wanted: { width: number; height: number } | null,
+    fullDecodePixels: number = MAX_FULL_DECODE_PIXELS,
   ): Promise<DecodedImage> => {
     const size = readImageSize(page.bytes);
     if (size !== null && size.width * size.height > MAX_SOURCE_PIXELS) {
       throw new ReaderEngineError('image-too-large', 'The page image has too many pixels.');
     }
-    const oversize = size !== null && size.width * size.height > MAX_FULL_DECODE_PIXELS;
+    const oversize = size !== null && size.width * size.height > fullDecodePixels;
     return deps.decode(page, oversize && wanted !== null ? wanted : null);
   };
 
@@ -308,7 +355,9 @@ export function openComic(
       let image: DecodedImage | null = null;
       try {
         let natural = headerSize;
-        if (natural === null || natural.width * natural.height <= MAX_FULL_DECODE_PIXELS) {
+        const decodeStartedAt = performance.now();
+        if (natural === null) {
+          // The header could not be read: get the real size from a full decode.
           image = await decodePage(page, null);
           natural = { width: image.width, height: image.height };
         }
@@ -326,10 +375,18 @@ export function openComic(
         const cssHeight = basePoints.height * scale;
         const backing = canvasBackingSize(cssWidth, cssHeight, dpr);
         if (image === null) {
-          // A very large image: decode to the target size (memory cap = canvas size).
-          image = await decodePage(page, { width: backing.width, height: backing.height });
+          // Never decode more than the screen needs (target = canvas size, long edge <= MAX_DECODE_EDGE).
+          const target = decodeTargetFor(natural, backing);
+          image = await decodePage(page, target, target === null ? MAX_FULL_DECODE_PIXELS : 0);
           throwIfAborted(signal);
         }
+        hooks.onPageMetrics?.({
+          page: pageNumber,
+          bytes: page.bytes.length,
+          width: natural.width,
+          height: natural.height,
+          decodeMs: Math.round(performance.now() - decodeStartedAt),
+        });
 
         const container = document.createElement('div');
         container.className = 'bs-page bs-page-comic';
@@ -391,7 +448,7 @@ export function openComic(
       let image: DecodedImage | null = null;
       try {
         let natural = header;
-        if (natural === null || natural.width * natural.height <= MAX_FULL_DECODE_PIXELS) {
+        if (natural === null || natural.width * natural.height <= THUMBNAIL_FULL_DECODE_PIXELS) {
           image = await decodePage(page, null);
           natural = { width: image.width, height: image.height };
         }
@@ -401,7 +458,13 @@ export function openComic(
         const cssHeight = Math.max(1, Math.round((cssWidth * natural.height) / natural.width));
         // A thumbnail is low scale: dpr 1, no layers.
         const width = Math.max(1, Math.round(cssWidth));
-        if (image === null) image = await decodePage(page, { width, height: cssHeight });
+        if (image === null) {
+          image = await decodePage(
+            page,
+            { width, height: cssHeight },
+            THUMBNAIL_FULL_DECODE_PIXELS,
+          );
+        }
         throwIfAborted(signal);
         canvas.width = width;
         canvas.height = cssHeight;

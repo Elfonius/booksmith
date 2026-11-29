@@ -63,6 +63,7 @@ import { DataSection } from './settings/DataSection';
 import { NotebookMirrorSection } from './settings/NotebookMirrorSection';
 import { LicenseBody, ThirdPartyBody, useLegalNotices } from './settings/ThirdPartyLicenses';
 import { Mascot } from './Mascot';
+import { HW_ACCEL_SETTING_KEY, clientReport } from './diagReport';
 import { readAnimations, writeAnimations } from '../shell/animations';
 import { readQuietReading, writeQuietReading } from './reader/useQuietChrome';
 import { readSingleKeys, writeSingleKeys } from './reader/singleKeys';
@@ -391,6 +392,38 @@ function useWorkshopEnabled(ipc: Ipc): [boolean, (next: boolean) => void] {
   return [enabled, change];
 }
 
+/**
+ * Hardware acceleration: the `app.hardwareAcceleration` setting, on by default. Rust reads it at
+ * startup (WebView2 flags); a change needs a restart, so `changed` drives a visible note.
+ */
+function useHardwareAcceleration(ipc: Ipc): [boolean, (next: boolean) => void, boolean] {
+  const [enabled, setEnabled] = useState(true);
+  const [changed, setChanged] = useState(false);
+  useEffect(() => {
+    let active = true;
+    void ipc.call('setting_get', { key: HW_ACCEL_SETTING_KEY }).then(
+      (row) => {
+        if (active && row !== null) setEnabled(row.value_json.trim() !== 'false');
+      },
+      () => undefined,
+    );
+    return () => {
+      active = false;
+    };
+  }, [ipc]);
+  const change = (next: boolean): void => {
+    setEnabled(next);
+    setChanged(true);
+    void ipc
+      .call('setting_set', { key: HW_ACCEL_SETTING_KEY, valueJson: next ? 'true' : 'false' })
+      .catch(() => {
+        setEnabled(!next);
+        setChanged(false);
+      });
+  };
+  return [enabled, change, changed];
+}
+
 function Appearance({
   ipc,
   theme,
@@ -401,6 +434,7 @@ function Appearance({
   const resolvedAuto = resolveReadingTheme(theme, 'auto');
   const [animations, setAnimations] = useState<boolean>(() => readAnimations());
   const [workshopOn, setWorkshopOn] = useWorkshopEnabled(ipc);
+  const [hwAccel, setHwAccel, hwChanged] = useHardwareAcceleration(ipc);
   const sound = useAppAmbience();
   const soundOn = sound.status === 'on' || sound.status === 'starting' || sound.status === 'paused';
   return (
@@ -520,6 +554,25 @@ function Appearance({
             onChange={() => getAppAmbience().toggle()}
           />
         </Row>
+      </Section>
+
+      <Section title={t('settings.hw.h')} description={t('settings.hw.d')}>
+        <Row
+          label={t('settings.hw.row')}
+          description={t('settings.hw.rowd')}
+          note={t('settings.hw.safe')}
+          id="bs-se-hw"
+        >
+          <Toggle
+            labelledBy="bs-se-hw-l"
+            describedBy="bs-se-hw-d"
+            checked={hwAccel}
+            onChange={setHwAccel}
+          />
+        </Row>
+        <p className="bs-mi-row-note" role="status" aria-live="polite">
+          {hwChanged ? t('settings.hw.restart') : ''}
+        </p>
       </Section>
     </>
   );
@@ -2159,6 +2212,31 @@ function creditText(value: string | { key: MessageKey }): string {
   return typeof value === 'string' ? value : t(value.key);
 }
 
+function DiagnosticsSection({ ipc }: { ipc: Ipc }): ReactNode {
+  const [status, setStatus] = useState('');
+  const copy = async (): Promise<void> => {
+    try {
+      const row = await ipc.call('setting_get', { key: HW_ACCEL_SETTING_KEY });
+      const enabled = row === null || row.value_json.trim() !== 'false';
+      const report = await ipc.call('diag_report', { client: clientReport(enabled) });
+      await navigator.clipboard.writeText(report);
+      setStatus(t('settings.diag.done'));
+    } catch {
+      setStatus(t('settings.diag.failed'));
+    }
+  };
+  return (
+    <Section title={t('settings.diag.h')} description={t('settings.diag.d')}>
+      <button type="button" className="bs-btn bs-btn-plate" onClick={() => void copy()}>
+        {t('settings.diag.copy')}
+      </button>
+      <p className="bs-mi-row-note" role="status" aria-live="polite">
+        {status}
+      </p>
+    </Section>
+  );
+}
+
 function AboutTab({ ipc }: { ipc: Ipc }): ReactNode {
   const [info, setInfo] = useState<AppInfo | null>(null);
   const legal = useLegalNotices();
@@ -2208,6 +2286,8 @@ function AboutTab({ ipc }: { ipc: Ipc }): ReactNode {
           ))}
         </ul>
       </Section>
+
+      <DiagnosticsSection ipc={ipc} />
 
       <Section title={t('settings.about.welcome.h')} description={t('settings.about.welcome.d')}>
         <button type="button" className="bs-btn bs-btn-plate" onClick={() => requestOnboarding()}>

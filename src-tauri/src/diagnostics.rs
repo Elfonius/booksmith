@@ -89,6 +89,19 @@ pub fn error(message: &str) {
     write_line("ERROR", message);
 }
 
+/// Writes an informational line to the log (diagnostic measurements); the privacy filter is applied.
+pub fn info(message: &str) {
+    write_line("INFO", message);
+}
+
+/// Path of the installed log file (`None` if not installed).
+pub fn log_file_path() -> Option<PathBuf> {
+    match LOG_PATH.read() {
+        Ok(slot) => slot.clone(),
+        Err(poisoned) => poisoned.into_inner().clone(),
+    }
+}
+
 /// Writes a warning message to the log; the privacy filter is applied.
 pub fn warn(message: &str) {
     write_line("WARN", message);

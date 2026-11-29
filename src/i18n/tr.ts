@@ -1666,6 +1666,25 @@ export const tr: Record<MessageKey, string> = {
   'wk.today.welcome': 'Atölyene hoş geldin.',
   'wk.today.go': "Atölye'ye bak",
   'wk.today.close': 'Bugünlük gizle',
+  'settings.hw.h': 'Donanım ivmesi',
+  'settings.hw.d':
+    'Uygulamayı ekran kartının çizmesini sağlar. Uygulama donuyor ya da çok bellek kullanıyorsa kapat.',
+  'settings.hw.row': 'Donanım ivmesini kullan',
+  'settings.hw.rowd':
+    'Varsayılan olarak açık. Değişiklik BookSmith’i yeniden başlattıktan sonra geçerli olur.',
+  'settings.hw.restart': 'Bu değişikliği uygulamak için BookSmith’i yeniden başlat.',
+  'settings.hw.safe':
+    'Bir çizgi roman okurken BookSmith düzgün kapanmadıysa bunu kapatmayı bir kez önerir. Kendiliğinden hiçbir şey değişmez.',
+  'settings.diag.h': 'Tanılama',
+  'settings.diag.d':
+    'Kısa bir raporu (sürümler, ekran kartı, pencere boyutu ve son günlük satırları) panoya kopyalar. Dosya yolu ya da başlık yok. Hiçbir yere gönderilmez.',
+  'settings.diag.copy': 'Tanılamayı kopyala',
+  'settings.diag.done': 'Tanılama kopyalandı.',
+  'settings.diag.failed': 'Tanılama kopyalanamadı.',
+  'safe.offer':
+    'BookSmith geçen sefer düzgün kapanmadı. Donanım ivmesini kapatmak yardımcı olabilir.',
+  'safe.offer.action': 'Kapat',
+  'safe.offer.done': 'Donanım ivmesi kapalı. Uygulamak için BookSmith’i yeniden başlat.',
   'settings.workshop.h': 'Atölye hayatı',
   'settings.workshop.d':
     'Geri dönen alıntılar, Dövüldü bölümü ve günün selamı. Hiçbir şey geri alınmaz. Kapatırsan Atölye yalnız sahne ve ses olarak kalır.',

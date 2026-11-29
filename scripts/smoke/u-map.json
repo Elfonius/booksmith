@@ -207,7 +207,7 @@
         "expectSignatures": ["icon-size.glyph-height"],
         "since": "U1",
         "themes": ["minimal-light", "minimal-dark"],
-        "why": "icon-size bir maske-ikon sözleşmesidir (tek renkli currentColor/mask-image); Smithy'nin çok renkli 16×16 sprite'ları ayrı sanat ailesidir ve mürekkep boyu farkı tasarım bulgusudur (docs/bugs.md), ölçüm kapsamı dışıdır."
+        "why": "icon-size bir maske-ikon sözleşmesidir (tek renkli currentColor/mask-image); Smithy'nin çok renkli 16×16 sprite'ları ayrı sanat ailesidir ve mürekkep boyu farkı tasarım bulgusudur, ölçüm kapsamı dışıdır."
       }
     ],
     "steps": [{ "id": "53", "expectSignatures": ["53.icon-only-title:back"], "since": "U1" }]

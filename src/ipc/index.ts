@@ -2285,6 +2285,11 @@ ${tr['cirak.kind.question']}`,
     },
     // The close bridge is in Rust; the mock has no window, so this is a no-op.
     close_ready: () => null,
+    diag_reader_session: () => null,
+    diag_safe_mode_hint: () => false,
+    diag_log: () => null,
+    diag_report: (args) => `BookSmith (mock)
+${args?.client ?? ''}`,
     search_annotations: (args) => {
       const query = args?.query ?? '';
       if (utf8Length(query) > SEARCH_QUERY_MAX_BYTES) {

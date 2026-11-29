@@ -650,4 +650,12 @@ export interface CallMap {
    * Ignored if called outside a wait.
    */
   close_ready: { args: void; result: null };
+  /** Marks the comic reader as open or cleanly closed (used for the safe-mode offer). */
+  diag_reader_session: { args: { active: boolean }; result: null };
+  /** Returns `true` once if the previous session ended while the reader was open. */
+  diag_safe_mode_hint: { args: void; result: boolean };
+  /** Writes front-end measurement lines to the local log (bounded; no paths or titles). */
+  diag_log: { args: { lines: string[] }; result: null };
+  /** Copyable diagnostic text: client section + version/OS/WebView2 + the last log lines. */
+  diag_report: { args: { client: string }; result: string };
 }

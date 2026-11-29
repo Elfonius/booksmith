@@ -8,7 +8,7 @@
 
   /* ---------------------------------------------------------------- preferences (only "remember": localStorage; a status is returned so that failure can be made visible) */
   var DEFAULTS = {
-    accel: true, quiet: true, anim: true, workshop: true, hereMarker: true, sfx: false, ambience: 'off', volume: 30, focusMin: 25, readMode: 'scroll', readWheel: 'scroll', pageAnim: 'soft', edgeTurn: true,
+    accel: true, quiet: true, anim: true, workshop: true, hwaccel: true, hereMarker: true, sfx: false, ambience: 'off', volume: 30, focusMin: 25, readMode: 'scroll', readWheel: 'scroll', pageAnim: 'soft', edgeTurn: true,
     readFont: 'serif', readSize: 100, dups: 'skip', coverGen: true, coverExt: true, relink: true, autoUpdate: false, motion: 'system', contrast: false, uiScale: 100, ring: 'standard',
   };
   var failSave = false;   // ?state=error : a "settings save failed" sample

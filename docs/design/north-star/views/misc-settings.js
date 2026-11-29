@@ -40,6 +40,7 @@
       sec(t('set.anim'), t('set.anim.d'), [M.row(t('set.anim.row'), t('set.anim.rowd'), function (id) { return M.toggle(P.get('anim'), function (v) { pref('anim', v); }, { labelledby: id, fk: 'anim' }); })]),
       sec(t('settings.workshop.h'), t('settings.workshop.d'), [M.row(t('settings.workshop.row'), t('settings.workshop.rowd'), function (id) { return M.toggle(P.get('workshop'), function (v) { pref('workshop', v); }, { labelledby: id, fk: 'workshop' }); })]),
       sec(t('settings.sound.h'), t('settings.sound.d'), [M.row(t('settings.sound.row'), null, function (id) { return M.toggle(BS.ambient.isOn(), function () { BS.ambient.toggle(); }, { labelledby: id, fk: 'sound' }); })]),
+      sec(t('set.hw.h'), t('set.hw.d'), [M.row(t('set.hw.row'), t('set.hw.rowd'), function (id) { return M.toggle(P.get('hwaccel'), function (v) { pref('hwaccel', v); }, { labelledby: id, fk: 'hwaccel' }); }), el('p.se-hd', { role: 'note' }, t('set.hw.restart')), el('p.se-hd', { role: 'note' }, t('set.hw.safe'))]),
       sec(t('te.set.h'), t('te.set.d'), [M.row(t('te.set.open'), t('te.set.open.d'), btn(t('te.set.open.go'), function () { BS.go('themes'); }, { icon: 'palette', fk: 'themes' }))]),
     ];
   }
@@ -228,6 +229,7 @@
       sec(t('set.about.lic'), null, [el('p.se-hd', t('set.about.lic.d')), el('div.se-lic-act', btn(t('set.about.lic.read'), readLicense, { icon: 'book', fk: 'readlic' }))]),
       sec(t('set.about.third'), t('set.about.third.d'), [el('table.se-table.lic', { 'aria-label': t('set.about.third') }, el('thead', el('tr', el('th', { scope: 'col' }, t('set.about.col.pkg')), el('th', { scope: 'col' }, t('set.about.col.lic')), el('th', { scope: 'col' }, t('set.about.col.use')))), el('tbody', lics)), el('p.se-hd', t('set.about.third.more'))]),
       sec(t('set.about.tp'), t('set.about.tp.d'), thirdParty()),
+      sec(t('set.diag.h'), t('set.diag.d'), [el('div.se-lic-act', btn(t('set.diag.copy'), function () { ui.toast && ui.toast(t('set.diag.done')); }, { icon: 'book', fk: 'diag' }))]),
       sec(t('set.about.art.h'), null, [el('p.se-hd', t('set.about.art'))]),
       sec(t('set.about.priv'), null, [el('p.se-hd', t('set.net.statement'))]),
     ];

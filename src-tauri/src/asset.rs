@@ -18,7 +18,7 @@ use std::fs::File;
 use std::io::{self, Read, Seek, SeekFrom};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
-use std::time::SystemTime;
+use std::time::{Duration, Instant, SystemTime};
 
 use booksmith_adapters::AdapterError;
 use booksmith_adapters::comic::ComicSource;
@@ -28,8 +28,12 @@ use booksmith_store::books::book_by_id;
 use booksmith_store::store::open_trusted as open_store;
 use rusqlite::Connection;
 
+use crate::diagnostics;
 use crate::paths::{PathGate, PathKind, gate_path, long_path};
 use crate::protocol::{BookBytes, MAX_RESPONSE_BYTES, PageBytes};
+
+/// A comic page read slower than this is written to the diagnostics log.
+const SLOW_PAGE_LOG_AFTER: Duration = Duration::from_millis(1500);
 
 /// Passes the DB path through the same gate before any I/O. A
 /// UNC/device/ADS/mapped-drive path coming from a malicious backup never reaches the byte source.
@@ -64,6 +68,9 @@ pub struct StoreBookBytes {
     db_path: PathBuf,
     /// The most recently opened CBZ (single-entry cache; page reads do not hold the lock).
     comic: Mutex<Option<CachedComic>>,
+    /// Deduplicates directory parsing: on "continue reading", concurrent first page and thumbnail
+    /// requests must not open the same archive N times.
+    comic_open: Mutex<()>,
     /// The most recently opened EPUB (single-entry cache; image reads do not hold the lock).
     epub: Mutex<Option<CachedEpub>>,
 }
@@ -79,6 +86,7 @@ impl StoreBookBytes {
             db: Mutex::new(conn),
             db_path: db_path.to_path_buf(),
             comic: Mutex::new(None),
+            comic_open: Mutex::new(()),
             epub: Mutex::new(None),
         })
     }
@@ -112,13 +120,23 @@ impl StoreBookBytes {
         let resolved = long_path(&checked);
         let metadata = std::fs::metadata(&resolved)?;
         let (len, modified) = (metadata.len(), metadata.modified().ok());
-        if let Ok(guard) = self.comic.lock()
-            && let Some(cached) = guard.as_ref()
-            && cached.id == id
-            && cached.len == len
-            && cached.modified == modified
-        {
-            return Ok(Arc::clone(&cached.source));
+        let cached = |this: &Self| {
+            if let Ok(guard) = this.comic.lock()
+                && let Some(cached) = guard.as_ref()
+                && cached.id == id
+                && cached.len == len
+                && cached.modified == modified
+            {
+                return Some(Arc::clone(&cached.source));
+            }
+            None
+        };
+        if let Some(source) = cached(self) {
+            return Ok(source);
+        }
+        let _open = self.comic_open.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some(source) = cached(self) {
+            return Ok(source);
         }
         let source = Arc::new(ComicSource::open(&resolved).map_err(adapter_io_error)?);
         if let Ok(mut guard) = self.comic.lock() {
@@ -211,10 +229,21 @@ impl BookBytes for StoreBookBytes {
         if page == 0 {
             return Err(io::Error::from(io::ErrorKind::InvalidInput));
         }
+        let started = Instant::now();
         let source = self.comic_source(id, &path)?;
         let image = source
             .read_page((page - 1) as usize)
             .map_err(adapter_io_error)?;
+        let elapsed = started.elapsed();
+        if elapsed >= SLOW_PAGE_LOG_AFTER {
+            // A slow page usually means re-decoding from the start of a solid RAR. No path or name.
+            diagnostics::warn(&format!(
+                "slow comic page: page {page}, {} bytes, {} ms, solid rar {}",
+                image.bytes.len(),
+                elapsed.as_millis(),
+                source.is_solid_rar()
+            ));
+        }
         Ok(PageBytes {
             mime: image.mime,
             bytes: image.bytes,

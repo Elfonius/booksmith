@@ -6,6 +6,18 @@ All notable changes to BookSmith are recorded here. The format follows [Keep a C
 
 Nothing yet.
 
+## [0.1.3] - 2026-11-29
+
+### Added
+
+- Hardware acceleration setting (Settings, Appearance).
+- A one-time offer to turn hardware acceleration off after an unclean exit while reading a comic.
+- "Copy diagnostics" in Settings, About (local only, no paths or titles).
+
+### Fixed
+
+- Large comic archives (CBR) could freeze the app and use excessive memory when resuming from the Reading screen: page decoding is now serialized and cached within a memory budget, and pages are decoded at display size.
+
 ## [0.1.2] - 2026-11-29
 
 ### Added
@@ -75,7 +87,8 @@ First public preview (early preview). Expect rough edges; the builds are unsigne
 - No auto-update; install newer builds manually.
 - License: Business Source License 1.1 (source-available); each version becomes Apache-2.0 on its change date. See `LICENSE`.
 
-[Unreleased]: https://github.com/Elfonius/booksmith/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/Elfonius/booksmith/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/Elfonius/booksmith/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/Elfonius/booksmith/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/Elfonius/booksmith/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Elfonius/booksmith/releases/tag/v0.1.0

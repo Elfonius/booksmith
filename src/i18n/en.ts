@@ -1674,6 +1674,24 @@ export const en = {
   'wk.today.welcome': 'Welcome to your workshop.',
   'wk.today.go': 'Look in on the workshop',
   'wk.today.close': 'Hide for today',
+  'settings.hw.h': 'Hardware acceleration',
+  'settings.hw.d':
+    'Lets your graphics card draw the app. Turn it off if the app freezes or uses a lot of memory.',
+  'settings.hw.row': 'Use hardware acceleration',
+  'settings.hw.rowd': 'On by default. Changing it takes effect after you restart BookSmith.',
+  'settings.hw.restart': 'Restart BookSmith to apply this change.',
+  'settings.hw.safe':
+    'If BookSmith did not close cleanly while you were reading a comic, it offers to turn this off once. It never changes by itself.',
+  'settings.diag.h': 'Diagnostics',
+  'settings.diag.d':
+    'Copies a short report (versions, graphics adapter, window size and recent log lines) to your clipboard. No file paths or titles. Nothing is sent anywhere.',
+  'settings.diag.copy': 'Copy diagnostics',
+  'settings.diag.done': 'Diagnostics copied.',
+  'settings.diag.failed': 'Could not copy the diagnostics.',
+  'safe.offer':
+    'BookSmith did not close cleanly last time. Turning off hardware acceleration may help.',
+  'safe.offer.action': 'Turn it off',
+  'safe.offer.done': 'Hardware acceleration is off. Restart BookSmith to apply this.',
   'settings.workshop.h': 'Workshop life',
   'settings.workshop.d':
     'Returning quotes, the Forged section and the daily greeting. Nothing is ever taken away. Turned off, the Workshop keeps only the scene and the sound.',

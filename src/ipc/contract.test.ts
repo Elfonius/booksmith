@@ -1353,8 +1353,9 @@ describe('komut sözleşmesi (A11)', () => {
     // 6 Rust pickers/test hooks + `ai_enabled_set` give 112.
     // The drag-and-drop test hook (`test_simulate_drop`) gives 113.
     // The Apprentice chat memory (`ai_memory_context`) gives 114.
-    expect(rust, 'Rust komut sayısı').toHaveLength(114);
-    expect(ts, 'CallMap komut sayısı').toHaveLength(114);
+    // The diagnostic commands (`diag_*`) add 4, giving 118.
+    expect(rust, 'Rust komut sayısı').toHaveLength(118);
+    expect(ts, 'CallMap komut sayısı').toHaveLength(118);
 
     expect(new Set(rust).size, 'Rust listesinde yinelenen komut').toBe(rust.length);
     expect(new Set(ts).size, 'CallMap içinde yinelenen anahtar').toBe(ts.length);

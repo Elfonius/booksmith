@@ -37,6 +37,7 @@ import { errorKeyOf } from './ipc/errorKey';
 import { AppShell } from './shell/AppShell';
 import { useAppAmbienceBinding } from './shell/AmbientSound';
 import { isViewAvailable } from './shell/Sidebar';
+import { HW_ACCEL_SETTING_KEY } from './screens/diagReport';
 import { useToast } from './shell/ui';
 import { isViewName, type Navigate, type ViewName } from './shell/types';
 import { CloseFlushBridge } from './shell/CloseFlushBridge';
@@ -208,6 +209,45 @@ export function OpenRequests({
     };
   }, [ipc, mock, navigate, toast]);
 
+  return null;
+}
+
+/** How long the safe-mode offer stays on screen (hover/focus keeps it). */
+const SAFE_OFFER_MS = 30_000;
+
+/**
+ * Safe-mode offer: if the previous session ended while the comic reader was open (the Rust session
+ * marker), show a one-time notification with a "turn hardware acceleration off" action.
+ * Nothing changes unless the user presses it; the change takes effect after a restart.
+ */
+export function SafeModeOffer({ ipc }: { ipc: Ipc }): ReactNode {
+  const toast = useToast();
+  useEffect(() => {
+    let active = true;
+    void (async () => {
+      try {
+        const unclean = await ipc.call('diag_safe_mode_hint');
+        if (!active || !unclean) return;
+        const row = await ipc.call('setting_get', { key: HW_ACCEL_SETTING_KEY });
+        if (!active || (row !== null && row.value_json.trim() === 'false')) return;
+        toast(t('safe.offer'), {
+          label: t('safe.offer.action'),
+          ttlMs: SAFE_OFFER_MS,
+          onAction: () => {
+            void ipc
+              .call('setting_set', { key: HW_ACCEL_SETTING_KEY, valueJson: 'false' })
+              .then(() => toast(t('safe.offer.done')))
+              .catch(() => undefined);
+          },
+        });
+      } catch {
+        // The diagnostic suggestion is optional; a failure is not the user's concern.
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [ipc, toast]);
   return null;
 }
 
@@ -421,6 +461,7 @@ export function App(): ReactNode {
         onLanguage={changeLanguage}
       />
       <OpenRequests ipc={ipc} mock={mock} navigate={navigate} />
+      <SafeModeOffer ipc={ipc} />
       <CloseFlushBridge ipc={ipc} />
     </AppShell>
   );

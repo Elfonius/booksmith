@@ -479,7 +479,7 @@ fn changing_one_book_only_renders_and_writes_that_single_file() {
 }
 
 #[test]
-#[ignore = "synthetic 1000 books / 10 000 marks measurement (docs/metrics.md)"]
+#[ignore = "synthetic 1000 books / 10 000 marks measurement"]
 fn synthetic_mirror_benchmark_1000_books_10000_marks() {
     let dir = tempfile::tempdir().expect("temp dir");
     let mut conn = booksmith_store::open(&dir.path().join("booksmith.db")).expect("open");

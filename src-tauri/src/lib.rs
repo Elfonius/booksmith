@@ -1,5 +1,5 @@
 //! BookSmith Tauri shell: single window, IPC commands (the `generate_handler!` list
-//! is the single source of truth; 76 commands): opening books/library (`library`), notes/progress/search
+//! is the single source of truth; 80 commands): opening books/library (`library`), notes/progress/search
 //! (`reader`), comics (`comic`), text (`text`), file export/import and backup list (`data_files`), shelves
 //! (`shelves`), reading sessions (`sessions`), settings and book preferences
 //! (`settings`), the Apprentice notebook and file mirror (`memory`), the close bridge
@@ -31,6 +31,7 @@ pub mod asset;
 pub mod close_guard;
 pub mod comic;
 pub mod data_files;
+pub mod diag;
 pub mod diagnostics;
 pub mod drop_import;
 pub mod epub;
@@ -135,8 +136,7 @@ fn open_library(
 
 /// wry's default WebView2 flags (`additional_browser_args` REPLACES them;
 /// wry 0.57.1 `webview2/mod.rs`): prepended so they are not lost.
-const WRY_DEFAULT_BROWSER_ARGS: &str =
-    "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection";
+const WRY_DEFAULT_BROWSER_ARGS: &str = diag::WRY_DEFAULT_BROWSER_ARGS;
 
 /// Test hook: CDP flags. `None` if the gate (`BOOKSMITH_TEST_ROOT`) is off or the port
 /// is not a valid number in the range 1024..=65535. The address is always 127.0.0.1.
@@ -161,6 +161,9 @@ pub(crate) fn finish_setup(
     bytes: asset::StoreBookBytes,
 ) -> Result<(), Box<dyn std::error::Error>> {
     app.manage(protocol::AssetBooks::new(Arc::new(bytes)));
+    // Hardware acceleration setting: WebView2 flags are read while the window is built.
+    #[cfg_attr(not(windows), allow(unused_variables))]
+    let hardware_acceleration = diag::hardware_acceleration_enabled(&conn);
     app.manage(library::AppState::new(conn));
     // Notebook Markdown mirror: while the setting is off the thread writes nothing.
     notebook::spawn_mirror_worker(app.clone());
@@ -198,7 +201,8 @@ pub(crate) fn finish_setup(
         // `BOOKSMITH_TEST_CDP_PORT` is present, CDP opens on 127.0.0.1 only (smoke harness).
         let gate_active = app.state::<grants::Grants>().test_root().is_some();
         let cdp_port = std::env::var("BOOKSMITH_TEST_CDP_PORT").ok();
-        if let Some(args) = test_cdp_browser_args(gate_active, cdp_port.as_deref()) {
+        let cdp_args = test_cdp_browser_args(gate_active, cdp_port.as_deref());
+        if let Some(args) = diag::browser_args(hardware_acceleration, cdp_args.as_deref()) {
             builder = builder.additional_browser_args(&args);
         }
     }
@@ -218,6 +222,8 @@ pub(crate) fn finish_setup(
 pub fn run() {
     // The local error log and panic hook are set up first: later startup errors are written too.
     diagnostics::init();
+    // Did the previous session end while the comic reader was open? (safe-mode suggestion)
+    diag::init_session();
     // Authenticated single instance. The second instance exits without opening a window/DB.
     if single_instance::claim() == single_instance::Instance::Secondary {
         single_instance::forward_and_exit();
@@ -233,6 +239,10 @@ pub fn run() {
         .manage(epub::EpubCache::default())
         .manage(import_roots::RootsState::default())
         .on_window_event(|window, event| {
+            if matches!(event, tauri::WindowEvent::Destroyed) {
+                // Clean shutdown: clear the reader session marker.
+                diag::set_reader_session(false);
+            }
             if let tauri::WindowEvent::CloseRequested { api, .. } = event {
                 close_guard::handle_close_requested(window, api);
             }
@@ -442,7 +452,11 @@ pub fn run() {
             ai::ai_complete,
             ai::ai_cancel,
             ai::ai_memory_context,
-            close_guard::close_ready
+            close_guard::close_ready,
+            diag::diag_reader_session,
+            diag::diag_safe_mode_hint,
+            diag::diag_log,
+            diag::diag_report
         ])
         .run(tauri::generate_context!())
         // If Tauri itself cannot start (e.g. no WebView2) there is no window and no

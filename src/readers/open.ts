@@ -77,7 +77,19 @@ export async function openReaderEngine(book: OpenableBook, ipc: EngineIpc): Prom
       // Rust recognizes the archive (page count, ComicInfo); page bytes stream from the protocol.
       const info = await ipc.call('comic_info', { bookId: book.id });
       const { openComic } = await import('./comic/engine');
-      return openComic(book.id, info);
+      const { startComicDiagnostics } = await import('./comic/diagnostics');
+      // Page/heap measurements go to the local log; the session marker is cleared on a clean close.
+      const diagnostics = startComicDiagnostics(ipc);
+      const opened = openComic(book.id, info, undefined, {
+        onPageMetrics: (metrics) => diagnostics.onPageMetrics(metrics),
+      });
+      return {
+        ...opened,
+        close: async () => {
+          diagnostics.stop();
+          await opened.close();
+        },
+      };
     }
     case 'text': {
       // Rust recognizes the file once; page text arrives one at a time over typed IPC.

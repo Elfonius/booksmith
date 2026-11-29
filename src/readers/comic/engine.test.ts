@@ -6,15 +6,19 @@ import { describe, expect, it, vi } from 'vitest';
 import { ReaderEngineError, isTextEngine } from '../engine';
 import {
   COMIC_CAPABILITIES,
+  MAX_DECODE_EDGE,
   MAX_FULL_DECODE_PIXELS,
   MAX_SOURCE_PIXELS,
   PAGE_CACHE_MAX_ENTRIES,
   POINTS_PER_PIXEL,
+  THUMBNAIL_FULL_DECODE_PIXELS,
+  decodeTargetFor,
   openComic,
   type ComicEngineDeps,
   type ComicOpenInfo,
   type DecodedImage,
   type PageBytes,
+  type PageMetrics,
 } from './engine';
 
 const be32 = (value: number): number[] => [
@@ -275,7 +279,7 @@ describe('renderPageView', () => {
     expect(decodes).toHaveLength(0);
   });
 
-  it('decodes a very large page straight to the display size, a normal one in full', async () => {
+  it('decodes every page at no more than the display size', async () => {
     const side = Math.ceil(Math.sqrt(MAX_FULL_DECODE_PIXELS)) + 50; // ≈ 5,050 px square
     const big = harness(() => ({ width: side, height: side }));
     const bigComic = openComic('book-1', INFO, big.deps);
@@ -293,7 +297,42 @@ describe('renderPageView', () => {
     await smallComic.renderPageView(document.createElement('div'), 1, {
       fit: { width: 400, height: 400 },
     });
-    expect(small.decodes[0]?.target).toBeNull();
+    // A 1200x1800 page fits a 266x400 canvas: decode at screen size, not full size.
+    expect(small.decodes[0]?.target).toEqual({ width: 266, height: 400 });
+
+    // The target is never larger than the natural size (no upscaling).
+    const tiny = harness(() => ({ width: 100, height: 150 }));
+    const tinyComic = openComic('book-1', INFO, tiny.deps);
+    await tinyComic.renderPageView(document.createElement('div'), 1, {
+      fit: { width: 400, height: 400 },
+    });
+    const tinyTarget = tiny.decodes[0]?.target;
+    expect(tinyTarget === null || (tinyTarget?.width ?? 0) <= 100).toBe(true);
+  });
+
+  it('caps the decode target long edge and reports page metrics', async () => {
+    const { deps, decodes } = harness(() => ({ width: 6000, height: 9000 }));
+    const seen: PageMetrics[] = [];
+    const comic = openComic('book-1', INFO, deps, { onPageMetrics: (m) => seen.push(m) });
+    await comic.renderPageView(document.createElement('div'), 2, {
+      fit: { width: 3000, height: 6000 },
+    });
+    const target = decodes[0]?.target;
+    expect(target).not.toBeNull();
+    expect(Math.max(target?.width ?? 0, target?.height ?? 0)).toBeLessThanOrEqual(MAX_DECODE_EDGE);
+    expect(decodes[0]?.closed).toBe(true);
+    expect(seen).toHaveLength(1);
+    expect(seen[0]).toMatchObject({ page: 2, width: 6000, height: 9000 });
+  });
+
+  it('decodeTargetFor only ever shrinks and never exceeds the edge cap', () => {
+    expect(decodeTargetFor({ width: 800, height: 1200 }, { width: 800, height: 1200 })).toBeNull();
+    expect(decodeTargetFor({ width: 800, height: 1200 }, { width: 400, height: 600 })).toEqual({
+      width: 400,
+      height: 600,
+    });
+    const huge = decodeTargetFor({ width: 9000, height: 12000 }, { width: 5000, height: 7000 });
+    expect(Math.max(huge?.width ?? 0, huge?.height ?? 0)).toBe(MAX_DECODE_EDGE);
   });
 });
 
@@ -308,6 +347,17 @@ describe('renderThumbnail and close', () => {
     expect(canvas.width).toBe(90);
     expect(canvas.height).toBe(135);
     expect(painted).toEqual([{ width: 90, height: 135 }]);
+  });
+
+  it('decodes a large page to the thumbnail size instead of a full-size bitmap', async () => {
+    // 4000 x 6000 = 24 MP: a full decode would be ≈ 96 MB RGBA, so decode at 90 px wide.
+    const { deps, decodes } = harness(() => ({ width: 4000, height: 6000 }));
+    expect(4000 * 6000).toBeGreaterThan(THUMBNAIL_FULL_DECODE_PIXELS);
+    const comic = openComic('book-1', INFO, deps);
+    await comic.renderThumbnail(1, document.createElement('canvas'), { width: 90 });
+    expect(decodes).toHaveLength(1);
+    expect(decodes[0]?.target).toEqual({ width: 90, height: 135 });
+    expect(decodes[0]?.closed).toBe(true);
   });
 
   it('a closed engine refuses further renders and aborts the one in flight', async () => {

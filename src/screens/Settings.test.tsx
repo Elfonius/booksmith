@@ -1060,6 +1060,48 @@ describe('Settings', () => {
   });
 });
 
+describe('Settings: hardware acceleration and diagnostics', () => {
+  beforeEach(() => setLanguage('en'));
+  afterEach(() => {
+    cleanup();
+    setLanguage('en');
+  });
+
+  it('hardware_acceleration_defaults_on_writes_the_setting_and_asks_for_a_restart', async () => {
+    const ipc = createMockIpc();
+    setup({ ipc });
+    const toggle = await screen.findByRole('switch', { name: 'Use hardware acceleration' });
+    expect(toggle.getAttribute('aria-checked')).toBe('true');
+    expect(screen.queryByText('Restart BookSmith to apply this change.')).toBeNull();
+    fireEvent.click(toggle);
+    await waitFor(async () =>
+      expect((await ipc.call('setting_get', { key: 'app.hardwareAcceleration' }))?.value_json).toBe(
+        'false',
+      ),
+    );
+    expect(await screen.findByText('Restart BookSmith to apply this change.')).toBeTruthy();
+    expect(
+      screen
+        .getByRole('switch', { name: 'Use hardware acceleration' })
+        .getAttribute('aria-checked'),
+    ).toBe('false');
+  });
+
+  it('copy_diagnostics_puts_the_report_on_the_clipboard', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    const ipc = createMockIpc();
+    setup({ ipc });
+    fireEvent.click(tab('About'));
+    fireEvent.click(await screen.findByRole('button', { name: 'Copy diagnostics' }));
+    await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1));
+    const text = String(writeText.mock.calls[0]?.[0]);
+    expect(text).toContain('Hardware acceleration setting: on');
+    expect(text).toContain('DPR:');
+    expect(await screen.findByText('Diagnostics copied.')).toBeTruthy();
+  });
+});
+
 describe('Ayarlar > Görünüm: Atölye hayatı ve ortam sesi (ADR-046)', () => {
   beforeEach(() => setLanguage('en'));
   afterEach(() => {
