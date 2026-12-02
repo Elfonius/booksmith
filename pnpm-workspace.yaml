@@ -3,3 +3,6 @@
 # bir ayar gerekmedi; lint için TypeScript 6 yan yana kurulumu `typescript6`
 # takma adıyla `package.json` devDependencies içindedir ve yalnız
 # `eslint.config.js` içinde çözülür.
+
+overrides:
+  cross-spawn: "^7.1.0"
