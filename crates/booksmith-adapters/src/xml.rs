@@ -246,6 +246,12 @@ fn parse_text_mode(xml: &str, strict: bool) -> Option<XmlElement> {
         rest = &rest[end + 1..];
         if let Some(close) = raw.strip_prefix('/') {
             let name = close.trim();
+            // Ignore a close tag with no matching open element: in lenient mode a
+            // void `<meta>`/`<link>` leaves its `</meta>` behind, which must not
+            // unwind the stack (metadata, package) and orphan manifest/spine.
+            if !stack.iter().any(|element| element.name == name) {
+                continue;
+            }
             while let Some(element) = stack.pop() {
                 let matched = element.name == name;
                 attach(&mut stack, &mut root, element);
@@ -463,6 +469,40 @@ mod tests {
         let doc = parse(b"<a><b></a>").expect("best effort");
         assert_eq!(doc.local_name(), "a");
         assert!(doc.find("b").is_some());
+    }
+
+    #[test]
+    fn stray_close_tag_after_void_meta_keeps_tree() {
+        let doc = parse_text(
+            r#"<package><metadata><meta property="dcterms:modified">2024</meta><dc:title>T</dc:title></metadata><manifest><item id="a" href="a.xhtml"/></manifest><spine><itemref idref="a"/></spine></package>"#,
+        )
+        .expect("xml");
+        assert_eq!(doc.local_name(), "package");
+        assert!(doc.child("manifest").is_some());
+        assert!(doc.child("spine").is_some());
+        assert_eq!(
+            doc.child("metadata")
+                .expect("metadata")
+                .child("title")
+                .expect("title")
+                .text_content(),
+            "T"
+        );
+    }
+
+    #[test]
+    fn unmatched_close_tag_is_ignored() {
+        let doc = parse_text("<a><b>x</c></b><d/></a>").expect("xml");
+        let names: Vec<&str> = doc
+            .children
+            .iter()
+            .filter_map(|node| match node {
+                XmlNode::Element(element) => Some(element.local_name()),
+                XmlNode::Text(_) => None,
+            })
+            .collect();
+        assert_eq!(names, ["b", "d"]);
+        assert_eq!(doc.child("b").expect("b").text_content(), "x");
     }
 
     #[test]

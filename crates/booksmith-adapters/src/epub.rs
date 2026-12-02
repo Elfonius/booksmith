@@ -1046,6 +1046,31 @@ mod tests {
         builder
     }
 
+    /// EPUB 3 package whose `dcterms:modified` meta is written with a closing tag.
+    fn epub3_with_closed_meta_property() -> ZipBuilder {
+        let mut builder = ZipBuilder::new();
+        builder.stored("mimetype", EPUB_MIMETYPE.as_bytes());
+        builder.stored(
+            "META-INF/container.xml",
+            br#"<?xml version="1.0"?><container><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>"#,
+        );
+        let opf = r#"<?xml version="1.0"?><package version="3.0"><metadata><dc:title>Title</dc:title><meta property="dcterms:modified">2024-01-01T00:00:00Z</meta></metadata><manifest><item id="c1" href="ch1.xhtml" media-type="application/xhtml+xml"/></manifest><spine><itemref idref="c1"/></spine></package>"#;
+        builder.stored("OEBPS/content.opf", opf.as_bytes());
+        builder.stored(
+            "OEBPS/ch1.xhtml",
+            b"<html><body><h1>One</h1><p>Text.</p></body></html>",
+        );
+        builder
+    }
+
+    #[test]
+    fn epub3_closed_meta_property_keeps_manifest_and_spine() {
+        let (_dir, path) = write_epub(&epub3_with_closed_meta_property());
+        let source = EpubSource::open(&path).expect("closed meta property opens");
+        assert_eq!(source.metadata().title.as_deref(), Some("Title"));
+        assert_eq!(source.chapter_count(), 1);
+    }
+
     #[test]
     fn opens_epub3_metadata_spine_outline_and_image() {
         let (_dir, path) = write_epub(&epub3());
