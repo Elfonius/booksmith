@@ -5,4 +5,4 @@
 # `eslint.config.js` içinde çözülür.
 
 overrides:
-  cross-spawn: "^7.1.0"
+  cross-spawn: '^7.1.0'
