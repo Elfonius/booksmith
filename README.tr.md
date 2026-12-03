@@ -15,6 +15,7 @@ PDF, EPUB, çizgiroman ve notların için yerel-öncelikli bir masaüstü okuyuc
 
 [English](README.md) | **Türkçe**
 
+[![Microsoft Store'dan indir](https://img.shields.io/badge/Microsoft%20Store-%C4%B0ndir-2b5d8c?style=for-the-badge&logo=microsoft&logoColor=white)](https://apps.microsoft.com/detail/9NHTHBG727ZH)
 [![Windows için indir](https://img.shields.io/badge/Windows%20i%C3%A7in%20indir-4b6a78?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.4_x64-setup.exe)
 [![macOS için indir](https://img.shields.io/badge/macOS%20i%C3%A7in%20indir-8a5a2b?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.4_universal.dmg)
 [![Linux .deb indir](https://img.shields.io/badge/Linux%20.deb%20indir-c28a2c?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.4_amd64.deb)
@@ -128,16 +129,19 @@ BookSmith bütün okumalarını tek ve sakin bir yerde toplar. Bir kitabı aç, 
 
 ## İndirme ve kurulum
 
-[Sürümler sayfasındaki](https://github.com/Elfonius/booksmith/releases) her sürüm, projenin [sürüm iş akışı](.github/workflows/release.yml) tarafından derlenmiş her sistem için bir paket ve bir `SHA256SUMS.txt` dosyası içerir: Windows kurulum dosyası (`.exe`), macOS disk görüntüsü (`.dmg`) ve Linux paketleri (`.deb` ve `.AppImage`). Bu erken bir önizlemedir ve paketler **kod imzalı değildir**; bu yüzden işletim sistemin ilk açılışta seni uyaracaktır. İndirdiğin dosyayı doğrulamak için SHA-256 değerini `SHA256SUMS.txt` ile karşılaştır (Windows'ta `Get-FileHash <dosya> -Algorithm SHA256`, macOS ve Linux'ta `shasum -a 256 <dosya>`).
+[Sürümler sayfasındaki](https://github.com/Elfonius/booksmith/releases) her sürüm, projenin [sürüm iş akışı](.github/workflows/release.yml) tarafından derlenmiş her sistem için bir paket ve bir `SHA256SUMS.txt` dosyası içerir: Windows kurulum dosyası (`.exe`), macOS disk görüntüsü (`.dmg`) ve Linux paketleri (`.deb` ve `.AppImage`). Bu erken bir önizlemedir ve GitHub kurulum paketleri **kod imzalı değildir**; bu yüzden işletim sistemin ilk açılışta seni uyaracaktır. İndirdiğin dosyayı doğrulamak için SHA-256 değerini `SHA256SUMS.txt` ile karşılaştır (Windows'ta `Get-FileHash <dosya> -Algorithm SHA256`, macOS ve Linux'ta `shasum -a 256 <dosya>`).
 
-Doğrudan indirme bağlantıları (v0.1.4):
+İndirmeler (v0.1.4):
 
+- Windows (önerilen): [Microsoft Store — BookSmith Reader](https://apps.microsoft.com/detail/9NHTHBG727ZH)
 - Windows: [`BookSmith_0.1.4_x64-setup.exe`](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.4_x64-setup.exe)
 - macOS: [`BookSmith_0.1.4_universal.dmg`](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.4_universal.dmg)
 - Linux: [`BookSmith_0.1.4_amd64.deb`](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.4_amd64.deb) ya da [`BookSmith_0.1.4_amd64.AppImage`](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.4_amd64.AppImage)
 - Sağlama toplamları: [`SHA256SUMS.txt`](https://github.com/Elfonius/booksmith/releases/latest/download/SHA256SUMS.txt)
 
-**Windows 11** (`BookSmith_0.1.4_x64-setup.exe`)
+**Microsoft Store (önerilen).** Windows'ta [Microsoft Store'dan BookSmith Reader](https://apps.microsoft.com/detail/9NHTHBG727ZH) kur. Store kopyası Microsoft tarafından imzalanır, bu yüzden SmartScreen uyarı vermez ve güncellemeler Store'dan gelir. Verilerini `%APPDATA%\BookSmith-Store` altında tutar; kurulum dosyasıyla kurulan kopyadan ayrıdır. Notları iki kopya arasında Notebook JSON dışa ve içe aktarımıyla taşı.
+
+**Windows 11 kurulum dosyası** (`BookSmith_0.1.4_x64-setup.exe`)
 
 1. Kurulum dosyasını çalıştır. Mevcut kullanıcı için kurulur, yönetici hakkı gerekmez.
 2. SmartScreen "Windows bilgisayarınızı korudu" derse **Daha fazla bilgi → Yine de çalıştır**'ı seç.
@@ -192,7 +196,7 @@ pnpm tauri build  # üretim derlemesi ve kurulum paketleri
 
 BookSmith bir **erken önizlemedir (v0.1.4)**. Kullanılabilir, ama pürüzler olabilir. Ayrıntılar için [değişiklik günlüğüne](CHANGELOG.md) bak.
 
-- **İmzasız kurulum paketleri.** Windows SmartScreen ve macOS Gatekeeper uyarı verir; yukarıdaki adımlara bak.
+- **İmzasız kurulum paketleri.** GitHub kurulum dosyaları kod imzalı değildir: Windows SmartScreen ve macOS Gatekeeper uyarı verir. Windows'taki Microsoft Store sürümü Microsoft tarafından imzalanır ve uyarı vermez.
 - **macOS ve Linux daha az denendi.** Paketler sürüm iş akışıyla derleniyor, ama şimdiye kadarki testlerin çoğu Windows 11'de yapıldı.
 - **Otomatik güncelleme yok.** Yeni sürümleri elle kur.
 - **Çırak (yapay zekâ) isteğe bağlıdır, varsayılan olarak kapalıdır ve pürüzleri vardır.** Senin getireceğin bir sağlayıcı ve anahtar gerektirir.

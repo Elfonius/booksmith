@@ -15,6 +15,7 @@ A local-first desktop reader for your PDFs, EPUBs, comics and notes.
 
 **English** | [Türkçe](README.tr.md)
 
+[![Get it from Microsoft Store](https://img.shields.io/badge/Microsoft%20Store-Get%20it-2b5d8c?style=for-the-badge&logo=microsoft&logoColor=white)](https://apps.microsoft.com/detail/9NHTHBG727ZH)
 [![Download for Windows](https://img.shields.io/badge/Download%20for%20Windows-4b6a78?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.4_x64-setup.exe)
 [![Download for macOS](https://img.shields.io/badge/Download%20for%20macOS-8a5a2b?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.4_universal.dmg)
 [![Download for Linux .deb](https://img.shields.io/badge/Download%20for%20Linux%20.deb-c28a2c?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.4_amd64.deb)
@@ -126,16 +127,19 @@ BookSmith keeps all your reading in one quiet place. Open a book, read, highligh
 
 ## Download & install
 
-Every release on the [Releases page](https://github.com/Elfonius/booksmith/releases) lists one package per system, built by the project's [release workflow](.github/workflows/release.yml), together with a `SHA256SUMS.txt` file: a Windows installer (`.exe`), a macOS disk image (`.dmg`) and Linux packages (`.deb` and `.AppImage`). This is an early preview and the installers are **not code-signed**, so your operating system will warn you the first time. To check a download, compare its SHA-256 with `SHA256SUMS.txt` (`Get-FileHash <file> -Algorithm SHA256` on Windows, `shasum -a 256 <file>` on macOS and Linux).
+Every release on the [Releases page](https://github.com/Elfonius/booksmith/releases) lists one package per system, built by the project's [release workflow](.github/workflows/release.yml), together with a `SHA256SUMS.txt` file: a Windows installer (`.exe`), a macOS disk image (`.dmg`) and Linux packages (`.deb` and `.AppImage`). This is an early preview and the GitHub installers are **not code-signed**, so your operating system will warn you the first time. To check a download, compare its SHA-256 with `SHA256SUMS.txt` (`Get-FileHash <file> -Algorithm SHA256` on Windows, `shasum -a 256 <file>` on macOS and Linux).
 
-Direct downloads (v0.1.4):
+Downloads (v0.1.4):
 
+- Windows (recommended): [Microsoft Store — BookSmith Reader](https://apps.microsoft.com/detail/9NHTHBG727ZH)
 - Windows: [`BookSmith_0.1.4_x64-setup.exe`](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.4_x64-setup.exe)
 - macOS: [`BookSmith_0.1.4_universal.dmg`](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.4_universal.dmg)
 - Linux: [`BookSmith_0.1.4_amd64.deb`](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.4_amd64.deb) or [`BookSmith_0.1.4_amd64.AppImage`](https://github.com/Elfonius/booksmith/releases/latest/download/BookSmith_0.1.4_amd64.AppImage)
 - Checksums: [`SHA256SUMS.txt`](https://github.com/Elfonius/booksmith/releases/latest/download/SHA256SUMS.txt)
 
-**Windows 11** (`BookSmith_0.1.4_x64-setup.exe`)
+**Microsoft Store (recommended).** On Windows, install [BookSmith Reader from the Microsoft Store](https://apps.microsoft.com/detail/9NHTHBG727ZH). The Store copy is signed by Microsoft, so SmartScreen does not warn, and updates come from the Store. It keeps its data in `%APPDATA%\BookSmith-Store`, separate from the installer copy. Move notes between the copies with Notebook JSON export and import.
+
+**Windows 11 installer** (`BookSmith_0.1.4_x64-setup.exe`)
 
 1. Run the installer. It installs for the current user and needs no administrator rights.
 2. If SmartScreen shows "Windows protected your PC", choose **More info → Run anyway**.
@@ -186,7 +190,7 @@ pnpm tauri build  # production build and installers
 
 BookSmith is an **early preview (v0.1.4)**. It is usable, but expect rough edges. See the [changelog](CHANGELOG.md) for details.
 
-- **Unsigned installers.** Windows SmartScreen and macOS Gatekeeper will warn; see the steps above.
+- **Unsigned installers.** The GitHub installers are not code-signed: Windows SmartScreen and macOS Gatekeeper will warn. The Microsoft Store version on Windows is signed by Microsoft and does not warn.
 - **macOS and Linux are less tested.** Packages are built by the release workflow, but most of the testing so far has been on Windows 11.
 - **No auto-update.** Install newer builds manually.
 - **Apprentice (AI) is optional, off by default and has rough edges.** It needs a provider and key that you supply.
