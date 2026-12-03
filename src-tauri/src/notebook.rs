@@ -6,7 +6,7 @@
 //! ## Markdown mirror
 //!
 //! Off by default in Settings (the `notebook.mirror` setting). When on, all marks are written as one `.md` per book
-//! under `%APPDATA%\BookSmith\Defter\` (no new export permission needed: it is the data directory).
+//! under `%APPDATA%\BookSmith\Defter\` (`BookSmith-Store` in the packaged build; no new export permission needed: it is the data directory).
 //! The content is the same as the export Markdown (`booksmith_core::export::to_markdown`); only bookmarks
 //! are dropped and the for-later note is added to the front matter. Writing:
 //!
@@ -51,8 +51,6 @@ use crate::library::{AppState, lock_db, make_ipc_error, valid_book_id, with_db};
 pub const MIRROR_SETTING: &str = "notebook.mirror";
 /// Folder name of the mirror under the data directory.
 pub const MIRROR_DIR: &str = "Defter";
-/// Folder name shown in the UI (no full path).
-const MIRROR_DISPLAY: &str = "BookSmith/Defter";
 /// Front matter line showing the file belongs to this app.
 const MIRROR_MARKER: &str = "source: booksmith-defter";
 const TMP_PREFIX: &str = ".bs-tmp-";
@@ -248,7 +246,7 @@ impl MirrorState {
         NotebookMirrorStatus {
             enabled,
             state: state.to_owned(),
-            folder: MIRROR_DISPLAY.to_owned(),
+            folder: format!("{}/{}", crate::app_dir::dir_name(), MIRROR_DIR),
             files,
             last_ok_at: inner.last_ok_at.clone(),
             last_error: if enabled {

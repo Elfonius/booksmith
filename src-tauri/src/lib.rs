@@ -13,8 +13,9 @@
 //! Responsibilities: Tauri commands, events, custom protocol, security.
 //! Payload types are defined in `booksmith-core::ipc` (ADR-011: single source).
 //! Protocol rules live in the `protocol` module as pure functions.
-//! The database is opened at app startup from `%APPDATA%\BookSmith\booksmith.db`
-//! and run through migrations; `bsasset`
+//! The database is opened at app startup from `%APPDATA%\BookSmith\booksmith.db` (or
+//! `%APPDATA%\BookSmith-Store\booksmith.db` when the Microsoft Store MSIX copy runs); see
+//! [`app_dir`] for the package check. It is run through migrations, and `bsasset`
 //! resolves bytes from this DB (`asset::StoreBookBytes`).
 
 use std::borrow::Cow;
@@ -27,6 +28,7 @@ use booksmith_store::OpenFailure;
 use tauri::{AppHandle, Emitter, Manager, WebviewUrl, WebviewWindowBuilder};
 
 pub mod ai;
+pub mod app_dir;
 pub mod asset;
 pub mod close_guard;
 pub mod comic;
@@ -193,7 +195,7 @@ pub(crate) fn finish_setup(
         };
         // Keep WebView2 data under the app's own local data folder.
         let data_directory = PathBuf::from(local_app_data)
-            .join("BookSmith")
+            .join(app_dir::dir_name())
             .join("webview2");
         std::fs::create_dir_all(&data_directory)?;
         builder = builder.data_directory(data_directory);
@@ -286,7 +288,8 @@ pub fn run() {
             });
         })
         .setup(|app| {
-            // Library database: %APPDATA%\BookSmith. It is opened before the window
+            // Library database: %APPDATA%\BookSmith, or BookSmith-Store in the packaged build.
+            // It is opened before the window
             // is built and put in state: the first `bsasset` request
             // (while the webview loads) finds the DB ready.
             #[cfg(windows)]

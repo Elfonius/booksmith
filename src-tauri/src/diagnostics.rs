@@ -1,8 +1,10 @@
-//! Local error log: `%LOCALAPPDATA%\BookSmith\logs\booksmith.log`.
+//! Local error log: `%LOCALAPPDATA%\BookSmith\logs\booksmith.log` (or the
+//! `BookSmith-Store` folder when the app runs from the MSIX package).
 //!
 //! Rules: the app writes only under `%APPDATA%\BookSmith` and
-//! `%LOCALAPPDATA%\BookSmith`; the log contains no book content, note text, API key or full
-//! user path. The line format is `UTC RFC3339 + level + short message`. When the file exceeds 1 MB
+//! `%LOCALAPPDATA%\BookSmith` (the `BookSmith-Store` names in the packaged build); the log
+//! contains no book content, note text, API key or full user path. The line format is
+//! `UTC RFC3339 + level + short message`. When the file exceeds 1 MB
 //! it rotates to `booksmith.log.1` (at most two files). The panic hook writes the message and location,
 //! then calls the default hook. A write failure does not crash the app; it is silently skipped.
 //!
@@ -15,8 +17,6 @@ use std::path::{Path, PathBuf};
 use std::sync::{Mutex, Once, RwLock};
 use std::time::{SystemTime, UNIX_EPOCH};
 
-/// App data root (`%LOCALAPPDATA%\BookSmith`).
-const APP_DIR: &str = "BookSmith";
 /// Log subdirectory (`logs`).
 const LOG_DIR: &str = "logs";
 /// Active log file.
@@ -34,7 +34,10 @@ static WRITE_LOCK: Mutex<()> = Mutex::new(());
 
 /// Builds the log file path from the `%LOCALAPPDATA%` value (does no I/O).
 pub fn log_path(local_app_data: &Path) -> PathBuf {
-    local_app_data.join(APP_DIR).join(LOG_DIR).join(LOG_FILE)
+    local_app_data
+        .join(crate::app_dir::dir_name())
+        .join(LOG_DIR)
+        .join(LOG_FILE)
 }
 
 /// Sets up the log and panic hook at app startup. If the platform log directory
@@ -57,7 +60,7 @@ fn default_log_path() -> Option<PathBuf> {
             PathBuf::from(home)
                 .join("Library")
                 .join("Logs")
-                .join(APP_DIR)
+                .join(crate::app_dir::dir_name())
                 .join(LOG_FILE)
         })
     }

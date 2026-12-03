@@ -63,7 +63,7 @@ pub const RECENT_BOOKS_LIMIT: u32 = 20;
 /// by the returned `items.len()` and stops once it reaches `total`.
 pub const LIBRARY_PAGE_MAX: u32 = 500;
 
-/// App data directories: `%APPDATA%\BookSmith`.
+/// App data directories: `%APPDATA%\BookSmith` (or `BookSmith-Store` in the packaged build).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DataPaths {
     pub root: PathBuf,
@@ -73,7 +73,7 @@ pub struct DataPaths {
 
 /// Builds the data directories from the `%APPDATA%` value; performs no I/O.
 pub fn data_paths(app_data: &OsStr) -> DataPaths {
-    let root = PathBuf::from(app_data).join("BookSmith");
+    let root = PathBuf::from(app_data).join(crate::app_dir::dir_name());
     DataPaths {
         db: root.join("booksmith.db"),
         backups: root.join("backups"),

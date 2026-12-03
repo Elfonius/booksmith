@@ -1,7 +1,7 @@
 //! Apprentice notebook commands and the file mirror.
 //!
-//! The DB is the source; the Markdown mirror under `%APPDATA%\BookSmith\cirak\` is a
-//! readable copy. The write order is:
+//! The DB is the source; the Markdown mirror under `%APPDATA%\BookSmith\cirak\` (`BookSmith-Store` in
+//! the packaged build) is a readable copy. The write order is:
 //! (1) the store writes `sync_state='db_ahead'` in a single transaction, (2) commit,
 //! (3) a temp file in the same directory + `fsync` + `rename`, (4)
 //! `file_hash`/`file_mtime_ns` + `in_sync`. If a crash happens between 2 and 4,
@@ -53,7 +53,6 @@ const SCHEMA_FILE: &str = "SCHEMA.md";
 const INDEX_FILE: &str = "_index.md";
 const LOG_FILE: &str = "_log.md";
 const RULES_FILE: &str = "kurallar.md";
-const FOLDER_DISPLAY: &str = "BookSmith/cirak";
 const MAX_MIRROR_BYTES: u64 = 256 * 1024;
 
 fn invalid(message: impl Into<String>) -> IpcError {
@@ -1360,7 +1359,12 @@ pub async fn mem_reconcile(state: State<'_, AppState>) -> Result<MemReconcileRep
 
 #[tauri::command]
 pub async fn mem_export_folder_path() -> Result<String, IpcError> {
-    Ok(FOLDER_DISPLAY.to_owned())
+    Ok(folder_display())
+}
+
+/// The mirror folder label shown to the user: the app data folder plus `cirak`, never a full path.
+fn folder_display() -> String {
+    format!("{}/{}", crate::app_dir::dir_name(), CIRAK)
 }
 
 const SCHEMA_MD: &str = r#"# Çırağın defteri — biçim
@@ -1649,9 +1653,10 @@ mod tests {
 
     #[test]
     fn folder_path_has_no_user_directory() {
-        assert_eq!(FOLDER_DISPLAY, "BookSmith/cirak");
-        assert!(!FOLDER_DISPLAY.contains("C:"));
-        assert!(!FOLDER_DISPLAY.contains('\\'));
+        let folder = folder_display();
+        assert_eq!(folder, "BookSmith/cirak");
+        assert!(!folder.contains("C:"));
+        assert!(!folder.contains('\\'));
     }
 
     #[test]

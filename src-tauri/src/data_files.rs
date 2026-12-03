@@ -236,13 +236,14 @@ pub fn backups_list_in(backups_dir: &Path) -> Result<Vec<BackupSummary>, IpcErro
         .collect())
 }
 
-/// App data roots: `%APPDATA%\BookSmith`, `%LOCALAPPDATA%\BookSmith` and
-/// the open database's directory. The canonical comparison is done at call time.
+/// App data roots: `%APPDATA%\BookSmith`, `%LOCALAPPDATA%\BookSmith`
+/// (`BookSmith-Store` in the packaged build) and the open database's directory.
+/// The canonical comparison is done at call time.
 fn app_data_roots(state: &State<'_, AppState>) -> Vec<PathBuf> {
     let mut roots = Vec::new();
     for variable in ["APPDATA", "LOCALAPPDATA"] {
         if let Some(value) = std::env::var_os(variable) {
-            roots.push(PathBuf::from(value).join("BookSmith"));
+            roots.push(PathBuf::from(value).join(crate::app_dir::dir_name()));
         }
     }
     let conn = lock_db(&state.db);
