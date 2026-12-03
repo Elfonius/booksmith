@@ -1,0 +1,77 @@
+name: store
+
+# Builds the unsigned MSIX that is uploaded to the Microsoft Store.
+#
+# This is a separate workflow from release.yml on purpose. The Microsoft Store
+# re-signs the package after certification, so this artifact is intentionally
+# unsigned. It is not attached to a GitHub release: an unsigned MSIX is not
+# installable by end users, and the GitHub release carries the unsigned NSIS
+# installer instead. This workflow only runs on demand and only reads the
+# repository; it never creates, edits or uploads a release.
+#
+# Run it from Actions > store > Run workflow with a tag or branch. Download the
+# store-msix artifact and upload the .msix file in Partner Center.
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Tag or branch to package, for example v0.1.4"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: "24"
+  # Partner Center > Product identity. These identifiers are public, not secrets.
+  MSIX_IDENTITY_NAME: "Elfonius.BookSmithReader"
+  MSIX_PUBLISHER: "CN=AB236934-FF3B-4497-8B97-C2F238F56AD0"
+  MSIX_PUBLISHER_DISPLAY_NAME: "Elfonius"
+
+jobs:
+  msix:
+    name: Windows MSIX (Store upload)
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: pnpm/action-setup@v6.1.0
+      # release.yml does not install a Rust toolchain: its Windows job uses the
+      # runner image's preinstalled stable Rust. Keep the same method and only
+      # record the version so a toolchain change is visible in the log.
+      - name: Show Rust toolchain
+        run: |
+          rustc --version
+          cargo --version
+      - name: Install JS dependencies
+        run: pnpm install --frozen-lockfile
+      # Cargo.toml is a workspace at the repository root and src-tauri/Cargo.toml
+      # names the binary booksmith-tauri, so Cargo writes to
+      # target/release/booksmith-tauri.exe.
+      - name: Build unsigned Windows executable (no bundle)
+        run: pnpm tauri build --no-bundle
+      - name: Pack unsigned MSIX for the Microsoft Store
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File scripts\store\pack-msix.ps1 `
+            -ExePath target\release\booksmith-tauri.exe `
+            -OutDir target\msix `
+            -IdentityName "${{ env.MSIX_IDENTITY_NAME }}" `
+            -Publisher "${{ env.MSIX_PUBLISHER }}" `
+            -PublisherDisplayName "${{ env.MSIX_PUBLISHER_DISPLAY_NAME }}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Upload MSIX
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: store-msix
+          path: 'target\msix\*.msix'
+          if-no-files-found: error
+          retention-days: 7
