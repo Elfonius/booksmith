@@ -10,7 +10,12 @@ const template = readFileSync(TEMPLATE_URL, 'utf8');
 const script = readFileSync(SCRIPT_URL, 'utf8');
 
 const FILE_TYPES = ['.pdf', '.epub', '.cbz', '.cbr', '.txt', '.md', '.docx'];
-const PLACEHOLDERS = ['{{IDENTITY_NAME}}', '{{PUBLISHER}}', '{{PUBLISHER_DISPLAY_NAME}}', '{{VERSION}}'];
+const PLACEHOLDERS = [
+  '{{IDENTITY_NAME}}',
+  '{{PUBLISHER}}',
+  '{{PUBLISHER_DISPLAY_NAME}}',
+  '{{VERSION}}',
+];
 
 /**
  * A deliberately small well-formedness check: scan every tag, ignore the XML
@@ -47,9 +52,18 @@ test('the manifest template is well-formed XML by simple tag balance', () => {
 });
 
 test('the manifest declares the required namespaces and x64 architecture', () => {
-  assert.match(template, /xmlns="http:\/\/schemas\.microsoft\.com\/appx\/manifest\/foundation\/windows10"/);
-  assert.match(template, /xmlns:uap="http:\/\/schemas\.microsoft\.com\/appx\/manifest\/uap\/windows10"/);
-  assert.match(template, /xmlns:rescap="http:\/\/schemas\.microsoft\.com\/appx\/manifest\/foundation\/windows10\/restrictedcapabilities"/);
+  assert.match(
+    template,
+    /xmlns="http:\/\/schemas\.microsoft\.com\/appx\/manifest\/foundation\/windows10"/,
+  );
+  assert.match(
+    template,
+    /xmlns:uap="http:\/\/schemas\.microsoft\.com\/appx\/manifest\/uap\/windows10"/,
+  );
+  assert.match(
+    template,
+    /xmlns:rescap="http:\/\/schemas\.microsoft\.com\/appx\/manifest\/foundation\/windows10\/restrictedcapabilities"/,
+  );
   assert.match(template, /IgnorableNamespaces="[^"]*\buap\b[^"]*\brescap\b[^"]*"/);
   assert.match(template, /<Identity\b[^>]*ProcessorArchitecture="x64"/);
 });
@@ -93,5 +107,8 @@ test('the manifest uses full-trust desktop entry point and only runFullTrust', (
 test('the packaging script does not sign or install anything', () => {
   assert.doesNotMatch(script, /signtool/i);
   assert.doesNotMatch(script, /cert/i);
-  assert.doesNotMatch(script, /Add-AppxPackage|New-SelfSignedCertificate|Import-PfxCertificate|certutil/i);
+  assert.doesNotMatch(
+    script,
+    /Add-AppxPackage|New-SelfSignedCertificate|Import-PfxCertificate|certutil/i,
+  );
 });
